@@ -1,0 +1,137 @@
+{
+  "db": "/home/zhangyang/.local/share/opencode/opencode.db",
+  "stages": [
+    {
+      "stage": "evo-rtl (全流程 TOTAL)",
+      "session": null,
+      "window": "auto",
+      "exclude_session": [],
+      "hector_log": [
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/hector_fma_baseline_orig_v0.log",
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_v0/hector_fma_mut_align_sign_v0.log",
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/hector_fma_mut_align_sign_r1.log",
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/iter_0/verification/hector_log/hector_command_script_dotp4_2lane.tcl.log"
+      ],
+      "mem_watch_json": "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/rerun2_watch/mem_watch.json",
+      "parent": null,
+      "note": "token/cost=全流程合计(含子代理); verif time=各次hector求和; Peak Mem=dotp4验证实测容器峰值(内存大头), mutation几次未watch(已跑完无法补测,仅vcf自报~1245MB)"
+    },
+    {
+      "stage": "  └─ 其中: 编排器自身(不含子代理)",
+      "session": null,
+      "window": "auto",
+      "exclude_session": [
+        "ses_117e61369ffewzErSN5EpfCulp",
+        "ses_117d4e87dffevKGZSTLfdCQv9L",
+        "ses_117cfd518ffeLQjtM54habGU30",
+        "ses_117c33d4fffeRZMNMBLeuT4agM"
+      ],
+      "hector_log": [],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": "Step0/文件复制/各节点md/归档等纯编排开销"
+    },
+    {
+      "stage": "mutation (fma线, add16标定)",
+      "session": "ses_117e61369ffewzErSN5EpfCulp",
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/hector_fma_baseline_orig_v0.log",
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_v0/hector_fma_mut_align_sign_v0.log",
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/hector_fma_mut_align_sign_r1.log"
+      ],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": "token按session聚合; verif time=3子行求和; 内存为vcf自报(未watch)"
+    },
+    {
+      "stage": "  ├─ baseline验证(修复前,误判FAILED)",
+      "session": null,
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": "run目录复用,原日志被覆盖,不可抽"
+    },
+    {
+      "stage": "  ├─ baseline验证(修复后)",
+      "session": null,
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/hector_fma_baseline_orig_v0.log"
+      ],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": null
+    },
+    {
+      "stage": "  ├─ 插bug验证(v0)",
+      "session": null,
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_v0/hector_fma_mut_align_sign_v0.log"
+      ],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": null
+    },
+    {
+      "stage": "  └─ repair r1验证(REPAIRED)",
+      "session": null,
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/hector_fma_mut_align_sign_r1.log"
+      ],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": null
+    },
+    {
+      "stage": "plan",
+      "session": "ses_117d4e87dffevKGZSTLfdCQv9L",
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": null
+    },
+    {
+      "stage": "implement",
+      "session": "ses_117cfd518ffeLQjtM54habGU30",
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": null
+    },
+    {
+      "stage": "verification (iter_0, dotp4_2lane全量)",
+      "session": "ses_117c33d4fffeRZMNMBLeuT4agM",
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [
+        "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/iter_0/verification/hector_log/hector_command_script_dotp4_2lane.tcl.log"
+      ],
+      "mem_watch_json": "/home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/rerun2_watch/mem_watch.json",
+      "parent": null,
+      "note": "Peak Mem为重跑同一验证的watch实测(原iter_0未watch); 求解逻辑/版本一致"
+    },
+    {
+      "stage": "bug-fix (iter_0)",
+      "session": null,
+      "window": null,
+      "exclude_session": [],
+      "hector_log": [],
+      "mem_watch_json": null,
+      "parent": null,
+      "note": "iter_0一次通过,未触发"
+    }
+  ]
+}

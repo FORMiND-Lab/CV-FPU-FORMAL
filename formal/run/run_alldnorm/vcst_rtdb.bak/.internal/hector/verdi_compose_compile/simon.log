@@ -1,0 +1,29 @@
+Parsing design file './vcst_rtdb/.internal/hector/verdi/mytb.v'
+CPU time: .071 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+
+Note-[SM_EMPTY_DU] Marking empty Module/Entity as blackbox
+./vcst_rtdb/.internal/hector/verdi/spec_dummy.v, 2
+  Module/Entity '\SPEC.specmodule ' is marked as a blackbox because it is 
+  empty
+
+
+Warning-[SM_BB_LIST] Blackbox module list
+  List of modules in design which are blackboxed by tool/user (1): 
+  \SPEC.specmodule 
+
+=======================================================
+VCS CPU Time(s)     :0.09
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.07
+Peak Memory(MB)     :455
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated

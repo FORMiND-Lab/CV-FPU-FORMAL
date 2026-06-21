@@ -1,0 +1,441 @@
+
+                                   VC Static 
+
+               Version W-2024.09-SP1 for linux64 - Dec 03, 2024 
+
+                    Copyright (c) 2010 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+[2026-06-20 11:20:26 UTC] License feature checked out: VC-FORMAL-DPV-BASE-SH
+[2026-06-20 11:20:26 UTC] License feature checked out: Hector
+INFO: Storing temporary files in directory '/home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector'.
+MasterSourceFile ../../tcl/command_script_dotp4_special.tcl
+set _hector_comp_use_new_flow true
+true
+set _hector_softfloat_version custom
+custom
+set _label "FP48 DOTP4 -> FP64 (special values, add64-style, no Inf/NaN sub-split)"
+FP48 DOTP4 -> FP64 (special values, add64-style, no Inf/NaN sub-split)
+set_hector_multiple_solve_scripts true
+true
+set_hector_multiple_solve_scripts_list {orch_multipliers orch_custom_fma}
+orch_multipliers orch_custom_fma
+proc compile_spec {} {
+    create_design -name spec -top hector_wrapper
+    cppan -DSOFTFLOAT_FAST_INT64 -I../../../third_party/softfloat/include \
+          -I../../../third_party/softfloat/source/RISCV \
+          ../../spec/dotp4_spec_fp48.cpp \
+          ../../../third_party/softfloat/source/f64_add.c \
+          ../../../third_party/softfloat/source/f64_mulAdd.c \
+          ../../../third_party/softfloat/source/s_mulAddF64.c \
+          ../../../third_party/softfloat/source/s_addMagsF64.c \
+          ../../../third_party/softfloat/source/s_subMagsF64.c \
+          ../../../third_party/softfloat/source/s_roundPackToF64.c \
+          ../../../third_party/softfloat/source/s_normRoundPackToF64.c \
+          ../../../third_party/softfloat/source/s_normSubnormalF64Sig.c \
+          ../../../third_party/softfloat/source/s_shortShiftRightJam64.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam32.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam64.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros64.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros32.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros16.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros8.c \
+          ../../../third_party/softfloat/source/s_mul64To128.c \
+          ../../../third_party/softfloat/source/s_add128.c \
+          ../../../third_party/softfloat/source/s_sub128.c \
+          ../../../third_party/softfloat/source/s_shortShiftRightJam128.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam128.c \
+          ../../../third_party/softfloat/source/s_shortShiftLeft128.c \
+          ../../../third_party/softfloat/source/RISCV/s_propagateNaNF64UI.c \
+          ../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c \
+          ../../../third_party/softfloat/source/softfloat_state.c
+    compile_design spec
+}
+proc compile_impl {} {
+    create_design -name impl -top dotp4_hector_wrap_fp48 -clock clock -reset resetN -negReset
+    vcs -sverilog \
+        +incdir+../../../third_party/cvfpu/common_cells/include \
+        ../../../third_party/cvfpu/fpnew_pkg.sv \
+        ../../../third_party/cvfpu/fpnew_classifier.sv \
+        ../../../third_party/cvfpu/fpnew_rounding.sv \
+        ../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv \
+        ../../../third_party/cvfpu/common_cells/src/lzc_hector.sv \
+        ../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv \
+        ../../rtl/fpnew_dotp4_fp48_to_fp64.sv \
+        ../../rtl/dotp4_hector_wrap_fp48.sv
+    compile_design impl
+}
+proc ual_main {} {
+    assume impl.go(1) == 1
+    assume spec.rounding_mode(1) < 5
+    assume spec.rounding_mode(1) == impl.rounding_mode(1)
+    assume spec.a0(1) == impl.a0(1)
+    assume spec.b0(1) == impl.b0(1)
+    assume spec.a1(1) == impl.a1(1)
+    assume spec.b1(1) == impl.b1(1)
+    assume spec.a2(1) == impl.a2(1)
+    assume spec.b2(1) == impl.b2(1)
+    assume spec.a3(1) == impl.a3(1)
+    assume spec.b3(1) == impl.b3(1)
+    # GLOBAL constraint: lock the entire proof into the "special value"
+    # equivalence class -- at least one of the 8 operands has exp==0xFF.
+    # Without this, each individual case below only constrains ONE
+    # operand to be special while leaving the other 7 in their FULL
+    # unconstrained range (including normal/subnormal/zero/another
+    # special value), so hector has to reason about the entire 8-operand
+    # space minus nothing, which is exactly as hard as the unconstrained
+    # all_normal problem. This assume narrows the entire proof's universe
+    # down to just the special-value region before any case split happens.
+    assume (spec.a0(1)[46:39] == 8'hff) ||
+           (spec.b0(1)[46:39] == 8'hff) ||
+           (spec.a1(1)[46:39] == 8'hff) ||
+           (spec.b1(1)[46:39] == 8'hff) ||
+           (spec.a2(1)[46:39] == 8'hff) ||
+           (spec.b2(1)[46:39] == 8'hff) ||
+           (spec.a3(1)[46:39] == 8'hff) ||
+           (spec.b3(1)[46:39] == 8'hff)
+    set_hector_check_array_bounds false
+    set_hector_check_excess_shift false
+    set_hector_multiple_solve_scripts true
+    set_hector_multiple_solve_scripts_list {orch_multipliers orch_custom_fma}
+    set orch_solve_outputs_effort 2
+    lemma result_eq = spec.result(1) == impl.result(1)
+    lemma except_eq = spec.exceptions(1) == impl.exceptions(1)
+    set_resource_limit 72000
+}
+# ============================================================================
+# add64-style special-value cases: do NOT sub-split Inf vs NaN -- the
+# earlier 16-case version that split each operand into _Inf/_NaN caused
+# all 8 *_Inf cases to hang at 0% while all 8 *_NaN cases converged to
+# 100%, suggesting man==0 introduces some pathological complexity in the
+# RTL/solver interaction (or in the C model's man==0 boundary handling).
+# add64's own proven case_split_add64 never makes this split -- it just
+# uses exp==0x7ff as one undivided case per operand and lets hector's
+# internal solver handle the Inf/NaN distinction inside that case. We
+# mirror that exactly here: one case per operand, exp==0xff undivided.
+# ============================================================================
+proc case_split_special {} {
+    caseSplitStrategy basic
+    caseBegin A0_inf_NaN
+    caseAssume (spec.a0(1)[46:39] == 8'hff)
+    caseBegin B0_inf_NaN
+    caseAssume (spec.b0(1)[46:39] == 8'hff)
+    caseBegin A1_inf_NaN
+    caseAssume (spec.a1(1)[46:39] == 8'hff)
+    caseBegin B1_inf_NaN
+    caseAssume (spec.b1(1)[46:39] == 8'hff)
+    caseBegin A2_inf_NaN
+    caseAssume (spec.a2(1)[46:39] == 8'hff)
+    caseBegin B2_inf_NaN
+    caseAssume (spec.b2(1)[46:39] == 8'hff)
+    caseBegin A3_inf_NaN
+    caseAssume (spec.a3(1)[46:39] == 8'hff)
+    caseBegin B3_inf_NaN
+    caseAssume (spec.b3(1)[46:39] == 8'hff)
+}
+proc make {} {
+    compile_spec
+    compile_impl
+    compose
+}
+proc run_main {} {
+    global _label
+    set_host_file "host.qsub"
+    set_user_assumes_lemmas_procedure "ual_main"
+    set_hector_case_splitting_procedure "case_split_special"
+    set_fml_var orch_distrib 8
+    set orch_solve_outputs_effort 2
+   # puts "=== Starting $_label proof ==="
+    #set t0 [clock seconds]
+    solveNB p
+   # proofwait p
+   # set t1 [clock seconds]
+   # puts "=== $_label elapsed: [expr {$t1-$t0}] seconds ==="
+   # listlemmas
+   # listproofs
+}
+make
+INFO: Starting  compile_design spec
+The language for design 'spec' given or determined to be 'c++' language.
+[2026-06-20 11:20:39 UTC] License feature checked out: VC-FORMAL-DPV-CPP11
+Info CC-001: Compiling file '../../spec/dotp4_spec_fp48.cpp' ... success
+Info CC-001: Compiling file '../../../third_party/softfloat/source/f64_add.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/f64_mulAdd.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_mulAddF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_addMagsF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_subMagsF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_roundPackToF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_normRoundPackToF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_normSubnormalF64Sig.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shortShiftRightJam64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shiftRightJam32.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shiftRightJam64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros32.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros16.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros8.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_mul64To128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_add128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_sub128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shortShiftRightJam128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shiftRightJam128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shortShiftLeft128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/RISCV/s_propagateNaNF64UI.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/softfloat_state.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001A: List of files used for C++ compilation : 
+'{../../spec/dotp4_spec_fp48.cpp ../../../third_party/softfloat/source/f64_add.c ../../../third_party/softfloat/source/f64_mulAdd.c ../../../third_party/softfloat/source/s_mulAddF64.c ../../../third_party/softfloat/source/s_addMagsF64.c ../../../third_party/softfloat/source/s_subMagsF64.c ../../../third_party/softfloat/source/s_roundPackToF64.c ../../../third_party/softfloat/source/s_normRoundPackToF64.c ../../../third_party/softfloat/source/s_normSubnormalF64Sig.c ../../../third_party/softfloat/source/s_shortShiftRightJam64.c ../../../third_party/softfloat/source/s_shiftRightJam32.c ../../../third_party/softfloat/source/s_shiftRightJam64.c ../../../third_party/softfloat/source/s_countLeadingZeros64.c ../../../third_party/softfloat/source/s_countLeadingZeros32.c ../../../third_party/softfloat/source/s_countLeadingZeros16.c ../../../third_party/softfloat/source/s_countLeadingZeros8.c ../../../third_party/softfloat/source/s_mul64To128.c ../../../third_party/softfloat/source/s_add128.c ../../../third_party/softfloat/source/s_sub128.c ../../../third_party/softfloat/source/s_shortShiftRightJam128.c ../../../third_party/softfloat/source/s_shiftRightJam128.c ../../../third_party/softfloat/source/s_shortShiftLeft128.c ../../../third_party/softfloat/source/RISCV/s_propagateNaNF64UI.c ../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c ../../../third_party/softfloat/source/softfloat_state.c ../../../third_party/softfloat/include/internals.h ../../../third_party/softfloat/include/primitiveTypes.h ../../../third_party/softfloat/include/primitives.h ../../../third_party/softfloat/include/softfloat.h ../../../third_party/softfloat/include/softfloat_types.h ../../../third_party/softfloat/source/RISCV/platform.h ../../../third_party/softfloat/source/RISCV/specialize.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/__stddef_max_align_t.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/stdbool.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/stddef.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/stdint.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/Hector.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/HectorIO.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/HectorTmpl.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/type_traits /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/x86_64-pc-linux-gnu/32/bits/c++config.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/x86_64-pc-linux-gnu/32/bits/cpu_defines.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/x86_64-pc-linux-gnu/32/bits/os_defines.h /usr/include/assert.h /usr/include/bits/libc-header-start.h /usr/include/bits/long-double.h /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h /usr/include/bits/types.h /usr/include/bits/types/__locale_t.h /usr/include/bits/types/locale_t.h /usr/include/bits/typesizes.h /usr/include/bits/wchar.h /usr/include/bits/wordsize.h /usr/include/features.h /usr/include/gnu/stubs-32.h /usr/include/gnu/stubs.h /usr/include/stdc-predef.h /usr/include/stdint.h /usr/include/string.h /usr/include/strings.h /usr/include/sys/cdefs.h}'
+Info CC-002: Linking objects into executable 'spec.exe' ... success
+Info CC-003: Creating formal information ... success (120 files)
+Info CC-004: Linking formal information (stage 1) ... success
+Info CC-005: Linking formal information (stage 2) ... success
+Constructing DFG for hector_wrapper()
+Simulating global initialization __init_0... ok
+Registering input 'a0' with bitwidth 48.
+Registering input 'b0' with bitwidth 48.
+Registering input 'a1' with bitwidth 48.
+Registering input 'b1' with bitwidth 48.
+Registering input 'a2' with bitwidth 48.
+Registering input 'b2' with bitwidth 48.
+Registering input 'a3' with bitwidth 48.
+Registering input 'b3' with bitwidth 48.
+Registering input 'rounding_mode' with bitwidth 8.
+Registering output 'result' with bitwidth 64.
+Registering output 'exceptions' with bitwidth 8.
+Elapsed time: 0.09s user, 0s system, 0.09s real.
+Simulated 787 statements in 0.09s.
+Final number of DFG nodes: 1193
+INFO: Writing DFG to file "spec.dfg".
+INFO: Finished  compile_design spec    (2  sec)
+INFO: Number of DFG nodes : 1193
+INFO: Starting  compile_design impl
+The language for design 'impl' given or determined to be 'sverilog' language.
+Parsing design file '../../../third_party/cvfpu/fpnew_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_classifier.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_rounding.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/lzc_hector.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv'
+Parsing design file '../../rtl/fpnew_dotp4_fp48_to_fp64.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/fpnew_dotp4_fp48_to_fp64.sv'.
+Parsing design file '../../rtl/dotp4_hector_wrap_fp48.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/dotp4_hector_wrap_fp48.sv'.
+CPU time: .088 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+=======================================================
+VCS CPU Time(s)     :0.09
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.07
+Peak Memory(MB)     :455
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated
+INFO: RTL successfully read.
+01
+Info SVA-003: Information for SVA successfully attached.
+Info SEQ-014: Starting reset simulation.
+Info SEQ-601: 0 registers reset out of 0 registers
+INFO: Writing DFG to file "impl.dfg".
+INFO: Finished  compile_design impl    (1  sec)
+INFO: Number of DFG nodes : 1023
+INFO: Starting  compose 
+INFO: No mapping is assumed between inputs of the two designs. 
+INFO: Reading DFG from file "spec.dfg".
+INFO: Marking DFG as specification.
+INFO: Reading DFG from file "impl.dfg".
+INFO: Marking DFG as implementation.
+Reading testbench '/home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/mytb.v'.
+Parsing design file '/home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/mytb.v'
+Parsing design file '/home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/mytb.dummy.v'
+CPU time: .073 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+Warning-[SM_OOU] Obsolete Option Used
+  Specified Simon option -circuit is obsolete. The option would be removed in 
+  the next major release
+=======================================================
+VCS CPU Time(s)     :0.05
+SIMON CPU Time(s)   :0.01
+SIMON Total Time(s) :0.01
+Peak Memory(MB)     :449
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated
+Info DFR-003: Format version (19) doesn't match default version (22).
+Info SVA-003: Information for SVA successfully attached.
+INFO: RTL successfully read.
+Parsing design file './vcst_rtdb/.internal/hector/verdi/spec_dummy.v'
+CPU time: .071 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+=======================================================
+VCS CPU Time(s)     :0.05
+SIMON CPU Time(s)   :0.00
+SIMON Total Time(s) :0.00
+Peak Memory(MB)     :441
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+INFO: RTL successfully read.
+Parsing design file './vcst_rtdb/.internal/hector/verdi/mytb.v'
+CPU time: .072 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+Note-[SM_EMPTY_DU] Marking empty Module/Entity as blackbox
+./vcst_rtdb/.internal/hector/verdi/spec_dummy.v, 2
+  Module/Entity '\SPEC.specmodule ' is marked as a blackbox because it is 
+  empty
+Warning-[SM_BB_LIST] Blackbox module list
+  List of modules in design which are blackboxed by tool/user (1): 
+  \SPEC.specmodule 
+=======================================================
+VCS CPU Time(s)     :0.09
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.07
+Peak Memory(MB)     :455
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated
+INFO: RTL successfully read.
+INFO: Composition successful.
+INFO: Writing DFG to file "all.dfg".
+INFO: Finished  compose   (4 sec) 
+INFO: Number of DFG nodes : 2278
+1
+run_main
+INFO: Using solve script "".
+INFO: Reading DFG from file "all.dfg".
+----------------------------------------------------
+-       Proving output equivalence                 -
+----------------------------------------------------
+INFO: Obtaining assumptions, lemmas and covers from procedure 'ual_main'
+[0;31m*** Error IFC-001: In expression '(spec.a0(1)[46:39] == 8'hff) ||': syntax error, unexpected $end[0m
+command failed
+0
+run_main
+INFO: Using solve script "".
+INFO: Reading DFG from file "all.dfg".
+----------------------------------------------------
+-       Proving output equivalence                 -
+----------------------------------------------------
+INFO: Obtaining assumptions, lemmas and covers from procedure 'ual_main'
+[0;31m*** Error IFC-001: In expression '(spec.a0(1)[46:39] == 8'hff) ||': syntax error, unexpected $end[0m
+command failed
+0
+exit
+=======================================================
+Total Time(S)  :89.22
+CPU Time(S)    :4.86
+Peak Memory(MB):1242
+=======================================================

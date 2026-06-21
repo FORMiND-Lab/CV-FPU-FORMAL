@@ -1,0 +1,15 @@
+----------------------------------------------------------------------
+DPV mapping report
+----------------------------------------------------------------------
+Mapped Signals (Number of Mapped Signals : 4)
+----------------------------------------------------------------------
+Unmapped Signals (Number of Unmapped Signals : 5)
+----------------------------------------------------------------------
+Traces for except_eq saved: traces/trace_except_eq.txt traces/wave_except_eq.fsdb
+[Info]: No running tasks. Returning from proofwait.
+1
+=======================================================
+Total Time(S)  :25.78
+CPU Time(S)    :5.88
+Peak Memory(MB):1246
+=======================================================

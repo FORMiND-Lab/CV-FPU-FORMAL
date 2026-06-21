@@ -1,0 +1,16 @@
+spec_addend_in[15:15](1) 1'b1
+spec_multiplicand_in[15:15](1) 1'b0
+spec_addend_in[14:10](1) 5'b00001
+spec_multiplicand_in[8:0](1) 9'b010010110
+spec_multiplicand_in[9:9](1) 1'b0
+spec_addend_in[8:0](1) 9'b101001000
+spec_addend_in[9:9](1) 1'b1
+FAIL_561[31:0](1) 32'b11000001100110101100000011100111
+FAIL_612[31:0](1) 32'b01111101001110110011101011011001
+spec_rounding_mode_in[7:0](1) 8'b00000100
+FAIL_798[31:0](1) 32'b10101001011101111111110100010100
+FAIL_856[31:0](1) 32'b01111110010000000010101011110000
+FAIL_982[31:0](1) 32'b10111001011111111110011100000101
+impl_multiplier_in[15:15](1) 1'b1
+impl_multiplier_in[8:0](1) 9'b100011100
+impl_multiplier_in[9:9](1) 1'b0

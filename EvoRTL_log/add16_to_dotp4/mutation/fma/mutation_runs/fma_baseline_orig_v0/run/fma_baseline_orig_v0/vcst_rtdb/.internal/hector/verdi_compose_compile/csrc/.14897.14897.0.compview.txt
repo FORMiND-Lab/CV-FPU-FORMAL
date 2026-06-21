@@ -1,0 +1,5 @@
+{"comelab":{"timestamp_begin":1782010786.938259432, "rt":0.73, "ut":0.40, "st":0.47}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1782010786.526461226}
+{"VCS_COMP_START_TIME": 1782010786.526461226}
+{"VCS_COMP_END_TIME": 1782010787.730056435}
+{"VCS_USER_OPTIONS": "hector_config_cfg1 -kdb=common_elab -Xpartialdesign -Xvd_opts=-silent,-ssy,-ssv,-ssz -suppress=TFIPC -Xvcstatic_extns=1 -o ./vcst_rtdb/.internal/hector/verdi_compose_compile//simv -Mdir=./vcst_rtdb/.internal/hector/verdi_compose_compile//csrc -q -C -scm ./vcst_rtdb/.internal/hector/verdi_compose_compile//svi.xml -Xmonet -error=ELW_UNBOUND -error=SM_IGN_CDE -full64"}

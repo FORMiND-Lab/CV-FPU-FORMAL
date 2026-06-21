@@ -1,0 +1,293 @@
+Number of equivalent pairs found
+--------------------------------
+
+redundancy removal            78
+solve outputs                  2
+
+
+Listing of equivalent pairs
+---------------------------
+
+redundancy removal       
+-------------------------
+Pair 1   equivalence type = sameBw   solve time = 0.020
+         op = DfgEqual                bw = 1      level = 1      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 2   equivalence type = sameBw   solve time = 0.010
+Pair 3   equivalence type = sameBw   solve time = 0.010
+Pair 4   equivalence type = sameBw   solve time = 0.010
+Pair 5   equivalence type = sameBw   solve time = 0.020
+Pair 6   equivalence type = sameBw   solve time = 0
+Pair 7   equivalence type = sameBw   solve time = 0.020
+Pair 8   equivalence type = sameBw   solve time = 0.010
+Pair 9   equivalence type = sameBw   solve time = 0.010
+Pair 10   equivalence type = sameBw   solve time = 0.020
+Pair 11   equivalence type = sameBw   solve time = 0
+         op = DfgEqual                bw = 1      level = 1      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 12   equivalence type = sameBw   solve time = 0.010
+Pair 13   equivalence type = sameBw   solve time = 0.020
+Pair 14   equivalence type = sameBw   solve time = 0
+Pair 15   equivalence type = sameBw   solve time = 0.010
+Pair 16   equivalence type = sameBw   solve time = 0.020
+Pair 17   equivalence type = sameBw   solve time = 0
+Pair 18   equivalence type = sameBw   solve time = 0.010
+         op = DfgBitwiseOr            bw = 1      level = 2      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 19   equivalence type = sameBw   solve time = 0.010
+Pair 20   equivalence type = sameBw   solve time = 0.010
+         op = DfgBitwiseNot           bw = 1      level = 3      names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 21   equivalence type = sameBw   solve time = 0.010
+         op = DfgEqual                bw = 1      level = 3      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 22   equivalence type = sameBw   solve time = 0.010
+Pair 23   equivalence type = sameBw   solve time = 0.010
+Pair 24   equivalence type = sameBw   solve time = 0.010
+Pair 25   equivalence type = sameBw   solve time = 0.010
+         op = DfgEqual                bw = 1      level = 3      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 26   equivalence type = sameBw   solve time = 0.010
+Pair 27   equivalence type = sameBw   solve time = 0.010
+Pair 28   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseOr            bw = 1      level = 4      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 29   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseNot           bw = 1      level = 5      names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 30   equivalence type = sameBw   solve time = 0.020
+Pair 31   equivalence type = sameBw   solve time = 0.020
+Pair 32   equivalence type = sameBw   solve time = 0.020
+Pair 33   equivalence type = sameBw   solve time = 0
+         op = DfgULessThan            bw = 1      level = 7      names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 34   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 12     level = 7      names = 
+         op = DfgConstNodeType        bw = 12     level = 0      names = 
+Pair 35   equivalence type = sameBw   solve time = 0.030
+Pair 36   equivalence type = sameBw   solve time = 0
+         op = DfgUCast                bw = 64     level = 8      names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 37   equivalence type = sameBw   solve time = 0.010
+         op = DfgUCast                bw = 64     level = 8      names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 38   equivalence type = sameBw   solve time = 0
+         op = DfgUShiftLeft           bw = 64     level = 9      names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 39   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseOr            bw = 64     level = 10     names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 40   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 41   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 42   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 43   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 44   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 45   equivalence type = sameBw   solve time = 0.030
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 46   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 47   equivalence type = sameBw   solve time = 0.020
+Pair 48   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 49   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 50   equivalence type = sameBw   solve time = 0.030
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 51   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 52   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 15     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 53   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 54   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 55   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 56   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 57   equivalence type = sameBw   solve time = 0.010
+Pair 58   equivalence type = sameBw   solve time = 0.030
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 59   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 60   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 61   equivalence type = sameBw   solve time = 0
+         op = DfgExtractNodeType      bw = 64     level = 17     names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 62   equivalence type = sameBw   solve time = 0.030
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 63   equivalence type = sameBw   solve time = 0.010
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 64   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 65   equivalence type = sameBw   solve time = 0.020
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 66   equivalence type = sameBw   solve time = 0
+         op = DfgExtractNodeType      bw = 1      level = 17     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 67   equivalence type = sameBw   solve time = 0.010
+         op = DfgMuxNodeType          bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 68   equivalence type = sameBw   solve time = 0.040
+Pair 69   equivalence type = sameBw   solve time = 0.020
+         op = DfgMuxNodeType          bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 70   equivalence type = sameBw   solve time = 0.020
+         op = DfgMuxNodeType          bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 71   equivalence type = sameBw   solve time = 0.020
+         op = DfgMuxNodeType          bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 72   equivalence type = sameBw   solve time = 0.020
+         op = DfgMuxNodeType          bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 73   equivalence type = sameBw   solve time = 0.010
+         op = DfgEqual                bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 74   equivalence type = sameBw   solve time = 0
+         op = DfgEqual                bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 75   equivalence type = sameBw   solve time = 0.020
+         op = DfgUGreaterEqual        bw = 1      level = 18     names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 76   equivalence type = sameBw   solve time = 0
+         op = DfgUnaryMinus           bw = 64     level = 18     names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 77   equivalence type = sameBw   solve time = 0.020
+         op = DfgCombineNodeType      bw = 2      level = 19     names = 
+         op = DfgConstNodeType        bw = 2      level = 0      names = 
+Pair 78   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 79   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseNot           bw = 1      level = 19     names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 80   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseNot           bw = 1      level = 19     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 81   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 82   equivalence type = sameBw   solve time = 0.010
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 83   equivalence type = sameBw   solve time = 0.010
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 84   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 85   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 86   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 19     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 87   equivalence type = sameBw   solve time = 0.010
+         op = DfgOrReduce             bw = 1      level = 20     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 88   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseOr            bw = 1      level = 20     names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 89   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseAnd           bw = 1      level = 20     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 90   equivalence type = sameBw   solve time = 0
+         op = DfgUCast                bw = 64     level = 20     names = 
+         op = DfgConstNodeType        bw = 64     level = -1     names = 
+Pair 91   equivalence type = sameBw   solve time = 0.010
+         op = DfgUCast                bw = 7      level = 20     names = 
+         op = DfgConstNodeType        bw = 7      level = -1     names = 
+Pair 92   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 21     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 93   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 21     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 94   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 21     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 95   equivalence type = sameBw   solve time = 0
+         op = DfgUnaryMinus           bw = 64     level = 21     names = 
+         op = DfgConstNodeType        bw = 64     level = -1     names = 
+Pair 96   equivalence type = sameBw   solve time = 0.010
+         op = DfgBitwiseAnd           bw = 1      level = 21     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 97   equivalence type = sameBw   solve time = 0
+         op = DfgCombineNodeType      bw = 2      level = 21     names = 
+         op = DfgConstNodeType        bw = 2      level = 0      names = 
+Pair 98   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 7      level = 21     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 99   equivalence type = sameBw   solve time = 0.010
+         op = DfgOrReduce             bw = 1      level = 22     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 100   equivalence type = sameBw   solve time = 0
+         op = DfgPlus                 bw = 64     level = 22     names = 
+         op = DfgConstNodeType        bw = 64     level = -1     names = 
+Pair 101   equivalence type = sameBw   solve time = 0.010
+         op = DfgMuxNodeType          bw = 7      level = 23     names = 
+         op = DfgConstNodeType        bw = 7      level = 0      names = 
+Pair 102   equivalence type = sameBw   solve time = 0
+         op = DfgBitwiseOr            bw = 1      level = 23     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 103   equivalence type = sameBw   solve time = 0
+         op = DfgMuxNodeType          bw = 64     level = 23     names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 104   equivalence type = sameBw   solve time = 0
+         op = DfgUnaryMinus           bw = 64     level = 24     names = 
+         op = DfgConstNodeType        bw = 64     level = 0      names = 
+Pair 105   equivalence type = sameBw   solve time = 0.060
+Pair 106   equivalence type = sameBw   solve time = 0.030
+         op = DfgUGreaterThan         bw = 1      level = 24     names = 
+         op = DfgConstNodeType        bw = 1      level = -1     names = 
+Pair 107   equivalence type = sameBw   solve time = 0.020
+Pair 108   equivalence type = sameBw   solve time = 0.030
+         op = DfgEqual                bw = 1      level = 24     names = 
+         op = DfgConstNodeType        bw = 1      level = 0      names = 
+Pair 109   equivalence type = sameBw   solve time = 0.300
+Pair 110   equivalence type = sameBw   solve time = 0.320
+Pair 111   equivalence type = sameBw   solve time = 0
+
+solve outputs            
+-------------------------
+Pair 1   equivalence type = sameBw   solve time = 0.440
+         op = DfgPortNodeType         bw = 5      level = 61     names = o1_r
+                                                                         except_eq
+         op = DfgPortNodeType         bw = 5      level = 31     names = o1_i
+                                                                         except_eq
+Pair 2   equivalence type = sameBw   solve time = 6.370
+         op = DfgPortNodeType         bw = 64     level = 70     names = o0_r
+                                                                         result_eq
+         op = DfgPortNodeType         bw = 64     level = 36     names = o0_i
+                                                                         result_eq
+

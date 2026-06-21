@@ -1,0 +1,8 @@
+M is representing peak till the message
+Malloc-M represents malloc memory at the message
+Available-M represents available memory in the system
+STATS:: before LicenseMgr Init : M=1180.86mb, Malloc-M=407mb, Available-M=255100mb, T=0s CPU=0s W=(2026-06-12 09:27:11)
+STATS:: after  LicenseMgr Init : M=1186.12mb, Malloc-M=408mb, Available-M=255157mb, T=0s CPU=0.46s W=(2026-06-12 09:27:11)
+M is representing peak till the message
+Malloc-M represents malloc memory at the message
+Available-M represents available memory in the system

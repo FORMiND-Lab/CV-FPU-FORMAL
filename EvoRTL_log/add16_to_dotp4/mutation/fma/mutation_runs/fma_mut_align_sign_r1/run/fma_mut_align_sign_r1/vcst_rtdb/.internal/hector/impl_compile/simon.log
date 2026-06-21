@@ -1,0 +1,48 @@
+Parsing design file '../../../third_party/cvfpu/fpnew_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_classifier.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_rounding.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_fma.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../../third_party/cvfpu/fpnew_fma.sv'.
+Parsing design file '../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/lzc.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv'
+Parsing design file '../../rtl/fma_hector_wrap_fp16.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/fma_hector_wrap_fp16.sv'.
+CPU time: .094 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+
+Warning-[SVAC-IAAB] Immediate assert action block
+../../../third_party/cvfpu/common_cells/src/lzc.sv, 54
+lzc, "assert((WIDTH > 0)) else $fatal(1, "input must be at least one bit wide");"
+  Action blocks in immediate and deferred assertions are not supported.
+  The action block is ignored.
+
+
+Warning-[SVAC-IAIB] Immediate assertion in initial block
+../../../third_party/cvfpu/common_cells/src/lzc.sv, 54
+lzc, "assert((WIDTH > 0)) else ;"
+  Immediate and deferred assertions are not yet supported in initial block. 
+  The assertion unnamed$$_1 is ignored.
+
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+
+Warning-[SM_IGN_INITIAL] Ignoring Initial block
+../../../third_party/cvfpu/common_cells/src/lzc.sv, 53
+  Initial block is ignored for synthesis
+
+=======================================================
+VCS CPU Time(s)     :0.10
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.06
+Peak Memory(MB)     :456
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated

@@ -1,0 +1,16 @@
+Number of equivalent pairs found
+--------------------------------
+
+redundancy removal             0
+solve outputs                  0
+
+
+Listing of equivalent pairs
+---------------------------
+
+redundancy removal       
+-------------------------
+
+solve outputs            
+-------------------------
+

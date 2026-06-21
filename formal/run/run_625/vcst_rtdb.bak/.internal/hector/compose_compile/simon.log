@@ -1,0 +1,24 @@
+Parsing design file '/home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/mytb.v'
+Parsing design file '/home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/mytb.dummy.v'
+CPU time: .072 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+
+Warning-[SM_OOU] Obsolete Option Used
+  Specified Simon option -circuit is obsolete. The option would be removed in 
+  the next major release
+
+=======================================================
+VCS CPU Time(s)     :0.06
+SIMON CPU Time(s)   :0.00
+SIMON Total Time(s) :0.01
+Peak Memory(MB)     :449
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated

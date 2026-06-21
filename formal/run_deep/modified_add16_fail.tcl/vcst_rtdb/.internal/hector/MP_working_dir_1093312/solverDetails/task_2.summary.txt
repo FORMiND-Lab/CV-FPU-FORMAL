@@ -1,0 +1,17 @@
+Number of equivalent pairs found
+--------------------------------
+
+solve outputs                  1
+
+
+Listing of equivalent pairs
+---------------------------
+
+solve outputs            
+-------------------------
+Pair 1   equivalence type = sameBw   solve time = 0.030
+         op = DfgPortNodeType         bw = 1      level = 13     names = o0_r
+                                                                         completeness
+         op = DfgPortNodeType         bw = 1      level = 1      names = o0_i
+                                                                         completeness
+

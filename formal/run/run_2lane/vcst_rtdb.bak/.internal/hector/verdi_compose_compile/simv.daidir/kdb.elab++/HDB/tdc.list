@@ -1,0 +1,7 @@
+../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv
+../../../third_party/cvfpu/common_cells/src/lzc_hector.sv
+../../../third_party/cvfpu/fpnew_pkg.sv
+../../rtl/dotp4_hector_wrap_fp48.sv
+../../rtl/fpnew_dotp4_fp48_to_fp64.sv
+./vcst_rtdb/.internal/hector/verdi/mytb.v
+./vcst_rtdb/.internal/hector/verdi/spec_dummy.v

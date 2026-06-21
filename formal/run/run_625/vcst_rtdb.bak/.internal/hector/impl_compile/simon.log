@@ -1,0 +1,29 @@
+Parsing design file '../../../third_party/cvfpu/fpnew_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_classifier.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_rounding.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/lzc_hector.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv'
+Parsing design file '../../rtl/fpnew_dotp4_fp48_to_fp64.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/fpnew_dotp4_fp48_to_fp64.sv'.
+Parsing design file '../../rtl/dotp4_hector_wrap_fp48.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/dotp4_hector_wrap_fp48.sv'.
+CPU time: .090 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+=======================================================
+VCS CPU Time(s)     :0.08
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.07
+Peak Memory(MB)     :455
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated

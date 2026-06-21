@@ -1,0 +1,927 @@
+<solveRoot>
+  <tcl_command>
+    <cname>cmp_solve_init</cname>
+    <gstats>
+      <name>solve init - all outputs</name>
+      <gsitem>
+        <node-type>max output level</node-type>
+        <all>84</all>
+        <spec>84</spec>
+        <impl>38</impl>
+        <both>0</both>
+        <constr>2</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>all nodes</node-type>
+        <all>1216</all>
+        <spec>500</spec>
+        <impl>749</impl>
+        <both>34</both>
+        <constr>2</constr>
+        <olap>1</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>muxNodes</node-type>
+        <all>277</all>
+        <spec>80</spec>
+        <impl>197</impl>
+        <both>0</both>
+        <constr>0</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>extractNodes</node-type>
+        <all>244</all>
+        <spec>49</spec>
+        <impl>195</impl>
+        <both>0</both>
+        <constr>0</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>combineNodes</node-type>
+        <all>94</all>
+        <spec>15</spec>
+        <impl>79</impl>
+        <both>0</both>
+        <constr>0</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>constantNodes</node-type>
+        <all>157</all>
+        <spec>56</spec>
+        <impl>104</impl>
+        <both>3</both>
+        <constr>1</constr>
+        <olap>1</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>writeNodes</node-type>
+        <all>7</all>
+        <spec>7</spec>
+        <impl>0</impl>
+        <both>0</both>
+        <constr>0</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>readNodes</node-type>
+        <all>5</all>
+        <spec>4</spec>
+        <impl>1</impl>
+        <both>0</both>
+        <constr>0</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <group>
+        <name>Port Nodes</name>
+        <gsitem>
+          <node-type>all</node-type>
+          <all>23</all>
+          <spec>20</spec>
+          <impl>15</impl>
+          <both>13</both>
+          <constr>1</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>inputs</node-type>
+          <all>18</all>
+          <spec>18</spec>
+          <impl>13</impl>
+          <both>13</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>outputs</node-type>
+          <all>5</all>
+          <spec>2</spec>
+          <impl>2</impl>
+          <both>0</both>
+          <constr>1</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+      </group>
+      <group>
+        <name>Binary Nodes</name>
+        <gsitem>
+          <node-type>all</node-type>
+          <all>233</all>
+          <spec>189</spec>
+          <impl>59</impl>
+          <both>15</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>BitwiseAnd</node-type>
+          <all>27</all>
+          <spec>20</spec>
+          <impl>10</impl>
+          <both>3</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>BitwiseOr</node-type>
+          <all>47</all>
+          <spec>20</spec>
+          <impl>30</impl>
+          <both>3</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>BitwiseXor</node-type>
+          <all>3</all>
+          <spec>3</spec>
+          <impl>3</impl>
+          <both>3</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>Plus</node-type>
+          <all>57</all>
+          <spec>53</spec>
+          <impl>4</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>Multiply</node-type>
+          <all>15</all>
+          <spec>12</spec>
+          <impl>3</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>Equal</node-type>
+          <all>30</all>
+          <spec>30</spec>
+          <impl>6</impl>
+          <both>6</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>UGreaterThan</node-type>
+          <all>3</all>
+          <spec>3</spec>
+          <impl>0</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>GreaterEqual</node-type>
+          <all>1</all>
+          <spec>1</spec>
+          <impl>0</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>UGreaterEqual</node-type>
+          <all>3</all>
+          <spec>3</spec>
+          <impl>0</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>LessThan</node-type>
+          <all>1</all>
+          <spec>1</spec>
+          <impl>0</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>ULessThan</node-type>
+          <all>20</all>
+          <spec>18</spec>
+          <impl>2</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>LessEqual</node-type>
+          <all>1</all>
+          <spec>1</spec>
+          <impl>0</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>UShiftRight</node-type>
+          <all>1</all>
+          <spec>1</spec>
+          <impl>0</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>UShiftLeft</node-type>
+          <all>24</all>
+          <spec>23</spec>
+          <impl>1</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+      </group>
+      <group>
+        <name>Unary Nodes</name>
+        <gsitem>
+          <node-type>all</node-type>
+          <all>176</all>
+          <spec>80</spec>
+          <impl>99</impl>
+          <both>3</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>BitwiseNot</node-type>
+          <all>12</all>
+          <spec>9</spec>
+          <impl>6</impl>
+          <both>3</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>UnaryMinus</node-type>
+          <all>24</all>
+          <spec>19</spec>
+          <impl>5</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>OrReduce</node-type>
+          <all>72</all>
+          <spec>0</spec>
+          <impl>72</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+        <gsitem>
+          <node-type>UCast</node-type>
+          <all>68</all>
+          <spec>52</spec>
+          <impl>16</impl>
+          <both>0</both>
+          <constr>0</constr>
+          <olap>0</olap>
+          <none>0</none>
+        </gsitem>
+      </group>
+      <group>
+        <name>Constraint Nodes</name>
+      </group>
+    </gstats>
+    <ostats>
+      <name>solve init - all outputs</name>
+      <ositem>
+        <output>o0_r</output>
+        <nodes>490</nodes>
+        <level>84</level>
+        <inputs>18</inputs>
+        <multiply>12</multiply>
+        <add>53</add>
+        <subtract>0</subtract>
+        <divide>0</divide>
+        <modulus>0</modulus>
+        <lemma>result_eq</lemma>
+      </ositem>
+      <ositem>
+        <output>o0_i</output>
+        <nodes>739</nodes>
+        <level>38</level>
+        <inputs>13</inputs>
+        <multiply>3</multiply>
+        <add>4</add>
+        <subtract>0</subtract>
+        <divide>0</divide>
+        <modulus>0</modulus>
+        <lemma>result_eq</lemma>
+      </ositem>
+      <ositem>
+        <output>o1_r</output>
+        <nodes>418</nodes>
+        <level>75</level>
+        <inputs>14</inputs>
+        <multiply>12</multiply>
+        <add>50</add>
+        <subtract>0</subtract>
+        <divide>0</divide>
+        <modulus>0</modulus>
+        <lemma>except_eq</lemma>
+      </ositem>
+      <ositem>
+        <output>o1_i</output>
+        <nodes>722</nodes>
+        <level>32</level>
+        <inputs>12</inputs>
+        <multiply>3</multiply>
+        <add>3</add>
+        <subtract>0</subtract>
+        <divide>0</divide>
+        <modulus>0</modulus>
+        <lemma>except_eq</lemma>
+      </ositem>
+    </ostats>
+    <time>0</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>remove_control</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>0</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>recognize</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>4930</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>divconst</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>0</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>sym</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>19</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>refactor</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>9</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>ucast</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>10</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>rules</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>10</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>refactor</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>10</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>ucast</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>10</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_rewrite_graph</cname>
+    <rule>rules</rule>
+    <repeat>1</repeat>
+    <gstatTriplets>
+      <name>graph rewrite - all outputs</name>
+      <gstats>
+        <name>before</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>after</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+      <gstats>
+        <name>diff</name>
+        <group>
+          <name>Port Nodes</name>
+        </group>
+        <group>
+          <name>Binary Nodes</name>
+        </group>
+        <group>
+          <name>Unary Nodes</name>
+        </group>
+        <group>
+          <name>Constraint Nodes</name>
+        </group>
+      </gstats>
+    </gstatTriplets>
+    <time>9</time>
+  </tcl_command>
+  <tcl_command>
+    <cname>cmp_create_pairs</cname>
+    <num_outputs>2</num_outputs>
+    <time>0</time>
+  </tcl_command>
+</solveRoot>

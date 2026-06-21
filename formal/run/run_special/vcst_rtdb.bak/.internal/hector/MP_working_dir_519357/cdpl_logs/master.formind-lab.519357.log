@@ -1,0 +1,37 @@
+1781954449.457231: 519357-e5781a1fe80: cdpl_log.c:236: in cdpl_log_open(): info: @@start_of_log@@
+1781954449.457265: 519357-e5781a1fe80: cdpl_log.c:874: in cdpl_log_dump_sysinfo(): info: time: 2026/06/20 11:20:49 UTC +0000
+1781954449.457269: 519357-e5781a1fe80: cdpl_log.c:876: in cdpl_log_dump_sysinfo(): info: version: V-2023.09-SP1 
+1781954449.457271: 519357-e5781a1fe80: cdpl_log.c:878: in cdpl_log_dump_sysinfo(): info: system: Linux 6.17.0-35-generic #35~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 19:30:42 UTC 2
+1781954449.457272: 519357-e5781a1fe80: cdpl_log.c:883: in cdpl_log_dump_sysinfo(): info: processor: x86_64 64-bits
+1781954449.457274: 519357-e5781a1fe80: cdpl_log.c:887: in cdpl_log_dump_sysinfo(): info: hostname: formind-lab
+1781954449.457275: 519357-e5781a1fe80: cdpl_log.c:238: in cdpl_log_open(): debug: path: /home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/MP_working_dir_519357/cdpl_logs/master.formind-lab.519357.log
+1781954449.457277: 519357-e5781a1fe80: cdpl_log.c:239: in cdpl_log_open(): debug: dir: /home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/MP_working_dir_519357/cdpl_logs
+1781954449.457284: 519357-e5781a1fe80: cdpl_server.c:544: in cdpl_sv_init(): info: new server S1874077514
+1781954449.457289: 519357-e5781a1fe80: cdpl_ipc.c:3332: in cdpl_ipc_init(): info: requesting IPv4 protocol
+1781954449.457333: 519357-e5781a1fe80: cdpl_ipc.c:831: in _selectaddrfamily(): info: selected IPv4 protocol
+1781954449.457715: 519357-e5781a1fe80: cdpl_monitor.c:1117: in cdpl_mn_new_server(): info: creating server monitor instance
+1781954449.457718: 519357-e5781a1fe80: cdpl_server.c:658: in cdpl_sv_new_master(): info: new master M1
+1781954449.457721: 519357-e5781a1fe80: cdpl_server.c:5671: in cdpl_sv_ctl_master(): info: Setting worker heartbeat to 60 seconds
+1781954449.457722: 519357-e5781a1fe80: cdpl_server.c:5680: in cdpl_sv_ctl_master(): info: Setting worker heartbeat timeout to 10 heartbeats
+1781954449.457725: 519357-e5781a1fe80: cdpl_compat_master.c:2573: in cdplInitMaster(): info: bcast dir is `/home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/MP_working_dir_519357'
+1781954449.457748: 519357-e5781a1fe80: cdpl_server.c:5571: in cdpl_sv_ctl_master(): info: farm worker timeout set to 31536000
+1781954449.457750: 519357-e5781a1fe80: cdpl_server.c:5624: in cdpl_sv_ctl_master(): info: maximum number of task execution attempts set to 1
+1781954449.457751: 519357-e5781a1fe80: cdpl_server.c:3123: in cdpl_sv_start(): debug: starting server
+1781954449.457752: 519357-e5781a1fe80: cdpl_ipc.c:3489: in cdpl_ipc_start(): debug: starting IPC server 192.168.1.103:42997
+1781954449.457847: 519357-e577935f700: cdpl_server_ipc.c:1058: in _sv_ipc_thread(): debug: ready
+1781954449.457882: 519357-e5781a1fe80: cdpl_farm.c:2461: in cdpl_farm_new_ssh(): info: creating SSH farm
+1781954449.457886: 519357-e5781a1fe80: cdpl_farm.c:4251: in cdpl_farm_setcmd(): info: using custom command `ssh'
+1781954449.457888: 519357-e5781a1fe80: cdpl_compat_master.c:207: in _set_farm_env(): info: exporting CDPL_LOGDIR as `/home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/MP_working_dir_519357/cdpl_logs'
+1781954449.457889: 519357-e5781a1fe80: cdpl_compat_master.c:213: in _set_farm_env(): info: exporting CDPL_TMPDIR as `/tmp/hector_qsub_special'
+1781954449.457890: 519357-e5781a1fe80: cdpl_compat_master.c:234: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@127.0.0.1'
+1781954449.457892: 519357-e5781a1fe80: cdpl_compat_master.c:269: in _set_farm_env(): info: exporting CDPL_HEARTBEAT as `60'
+1781954449.457894: 519357-e5781a1fe80: cdpl_compat_master.c:355: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@127.0.0.1'
+1781954449.457895: 519357-e5781a1fe80: cdpl_compat_master.c:355: in _set_farm_env(): info: exporting TARGET_ARCH as `linux64'
+1781954449.457896: 519357-e5781a1fe80: cdpl_compat_master.c:355: in _set_farm_env(): info: exporting HECTOR_VCF_MODE as `base'
+1781954449.457899: 519357-e5781a1fe80: cdpl_farm.c:3060: in cdpl_farm_add_withdir(): debug: added `localhost' (capacity: 16)
+1781954449.457904: 519357-e5781a1fe80: cdpl_server.c:739: in cdpl_sv_new_job(): info: new job J1 in M1
+1781954449.457906: 519357-e5781a1fe80: cdpl_server.c:3177: in cdpl_sv_start_job(): info: starting job J1
+1781954449.457919: 519357-e5781a1fe80: cdpl_compat_master.c:1368: in _add_worker(): info: new worker type 5284, min:1, max:16, cmd:`/eda/synopsys/vc_static/W-2024.09-SP1/hector/linux64/bin/workerController'
+1781954449.457921: 519357-e5781a1fe80: cdpl_server.c:901: in cdpl_sv_new_bin_withfarm(): info: new bin B1 in J1
+1781954449.457922: 519357-e5781a1fe80: cdpl_server.c:62: in _sv_start_bin(): debug: starting bin B1 (min: 0, max: 16)
+1781954449.457987: 519357-e577875d700: cdpl_server_sched.c:2412: in _sv_scheduler_thread(): debug: scheduler for bin B1 started

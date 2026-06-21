@@ -1,0 +1,9 @@
+{
+  "container": "eda-hector",
+  "duration_s": 401.5,
+  "samples": 194,
+  "interval_s": 1.0,
+  "cmd_returncode": 0,
+  "container_mem_max_mb": 3505.2,
+  "proc_rss_sum_max_mb": 4974.9
+}

@@ -1,0 +1,30 @@
+# nameMapFunc only gets called if Verdi is unable to resolve a name between FSDB and the source.
+# this should only happen for port names of dummy modules created for the C++ models
+proc nameMapFunc args {
+    set splitArgs [split $args " "]
+    set name [join [lindex $splitArgs 1]]
+    set nameSplit [split $name "."]
+    if {[llength $nameSplit] == 3} {
+        set lastName [lindex $nameSplit 2]
+        set modifiedName $lastName
+        if {[regexp {[^ ]*_out$} $lastName] == 1} {
+            set modifiedName [regsub {_out} $lastName ""]
+        } elseif { [regexp {[^ ]*_out\[[0-9]+:[0-9]+\]$} $lastName] == 1} {
+            set modifiedName [regsub {_out} $lastName ""]
+        }  elseif {[regexp {[^ ]*_in\[[0-9]+:[0-9]+\]$} $lastName] == 1} {
+            set modifiedName [regsub {_in} $lastName ""]
+        }
+        return "[lindex $nameSplit 0].[lindex $nameSplit 1].$modifiedName"
+    } else {
+        return $name
+    }
+}
+debSetUserNameMapFunc -func nameMapFunc
+debImport "-elab" "./vcst_rtdb/.internal/hector/verdi_compose_compile/simv.daidir/kdb" -ssv -ssy -ssz
+debLoadSimResult traces/wave_except_eq.fsdb
+set wave1 [wvCreateWindow]
+wvGetSignalSetScope -win $wave1 "/testbench"
+wvSetPosition -win $wave1 {(G1 1)}
+wvAddSignal -win $wave1 -group {G1  { testbench/info/phase  }}
+wvAddSignal -win $wave1 -group {G1  {testbench/spec/exceptions}}
+wvAddSignal -win $wave1 -group {G1  {testbench/impl/exceptions}}

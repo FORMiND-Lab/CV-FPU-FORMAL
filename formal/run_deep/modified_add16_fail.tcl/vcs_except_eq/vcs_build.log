@@ -1,0 +1,60 @@
+=== stdout ===
+                         Chronologic VCS (TM)
+       Version W-2024.09-SP1_Full64 -- Fri Jun 12 09:28:04 2026
+
+                    Copyright (c) 1991 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Parsing design file ../../../third_party/cvfpu/fpnew_pkg.sv
+Parsing design file ../../../third_party/cvfpu/fpnew_classifier.sv
+Parsing design file ../../../third_party/cvfpu/fpnew_rounding.sv
+Parsing design file ../../../third_party/cvfpu/fpnew_fma.sv
+Parsing included file ../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh.
+Back to file ../../../third_party/cvfpu/fpnew_fma.sv.
+Parsing design file ../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv
+Parsing design file ../../../third_party/cvfpu/common_cells/src/lzc.sv
+Parsing design file ../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv
+Parsing design file ../../rtl/fma_hector_wrap_fp16.sv
+Parsing included file ../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh.
+Back to file ../../rtl/fma_hector_wrap_fp16.sv.
+Parsing design file /home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_except_eq/tb_replay.sv
+Top Level Modules:
+       tb_replay
+TimeScale is 1 ns / 1 ns
+Starting vcs inline pass...
+3 modules and 0 UDP read.
+recompiling package fpnew_pkg
+recompiling package cf_math_pkg
+recompiling module tb_replay
+All of 3 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x /home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_except_eq/simv ]; then chmod a-x /home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_except_eq/simv; fi
+g++  -o /home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_except_eq/simv      -rdynamic  -Wl,-rpath=/simv.daidir -Wl,-rpath=./simv.daidir -Wl,-rpath=/eda/synopsys/vcs/W-2024.09-SP1/linux64/lib -L/eda/synopsys/vcs/W-2024.09-SP1/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _1113602_archive_1.so   SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /eda/synopsys/vcs/W-2024.09-SP1/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive          /eda/synopsys/vcs/W-2024.09-SP1/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl 
+/home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_except_eq/simv up to date
+CPU time: 1.275 seconds to compile + .779 seconds to elab + .438 seconds to link
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version W-2024.09-SP1_Full64; Runtime version W-2024.09-SP1_Full64;  Jun 12 09:28 2026
+result=7e00 exceptions=00000 valid=0
+$finish called from file "/home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_except_eq/tb_replay.sv", line 41.
+$finish at simulation time                   85
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 85 ns
+CPU Time:      0.580 seconds;       Data structure size:   0.0Mb
+Fri Jun 12 09:28:16 2026
+
+=== stderr ===
+

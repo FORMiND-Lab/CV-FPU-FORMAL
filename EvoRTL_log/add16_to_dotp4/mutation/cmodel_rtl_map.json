@@ -1,0 +1,238 @@
+{
+  "module": "fpnew_fma",
+  "probe_context": "add16 -> dotp4_fp48 evolution. Single substitute sample line 'fma'. Mutable RTL = third_party/cvfpu/fpnew_fma.sv (forced mutable via --evolution_target). Verified in ADD configuration (op_i=ADD=2, op_mod_i=0) against FP16 add spec (add_spec_fp16.cpp -> f16_add). NUM_PIPE_REGS=0 => purely combinational.",
+  "verification_top": "fma_hector_wrap_fp16",
+  "covered_ports": ["result_o", "status_o"],
+  "blind_spots": [],
+
+  "interface_mapping": [
+    {
+      "c_param": "multiplier",
+      "c_type": "uint16_t",
+      "rtl_port": "operands_i[0]",
+      "rtl_width": "[15:0]",
+      "direction": "input",
+      "note": "ADD mode forces operand_a (multiplier) to +1.0; not used by spec f16_add",
+      "source": "static",
+      "verified": false
+    },
+    {
+      "c_param": "multiplicand",
+      "c_type": "uint16_t",
+      "rtl_port": "operands_i[1]",
+      "rtl_width": "[15:0]",
+      "direction": "input",
+      "note": "= operand_b = first f16_add operand",
+      "source": "static",
+      "verified": true,
+      "verified_by": "appears in counterexample (16'he707) and final SUCCESSFUL equivalence"
+    },
+    {
+      "c_param": "addend",
+      "c_type": "uint16_t",
+      "rtl_port": "operands_i[2]",
+      "rtl_width": "[15:0]",
+      "direction": "input",
+      "note": "= operand_c = second f16_add operand",
+      "source": "static",
+      "verified": true,
+      "verified_by": "appears in counterexample (16'h14c4) and final SUCCESSFUL equivalence"
+    },
+    {
+      "c_param": "rounding_mode",
+      "c_type": "uint8_t",
+      "rtl_port": "rnd_mode_i",
+      "rtl_width": "[2:0]",
+      "direction": "input",
+      "note": "TCL constrains rounding_mode < 5 (RISC-V 0=RNE..4=RMM)",
+      "source": "static",
+      "verified": true,
+      "verified_by": "RMM (3'h4) used in counterexample; final SUCCESSFUL covers rnd<5"
+    },
+    {
+      "c_param": "result",
+      "c_type": "uint16_t",
+      "rtl_port": "result_o",
+      "rtl_width": "[15:0]",
+      "direction": "output",
+      "source": "static",
+      "verified": true,
+      "verified_by": "lemma result_eq (spec.result == impl.result)"
+    },
+    {
+      "c_param": "exceptions",
+      "c_type": "uint8_t",
+      "rtl_port": "status_o",
+      "rtl_width": "[4:0] {NV,DZ,OF,UF,NX}",
+      "direction": "output",
+      "source": "static",
+      "verified": true,
+      "verified_by": "lemma except_eq (spec.exceptions == impl.exceptions)"
+    }
+  ],
+
+  "computation_mapping": [
+    {
+      "c_expr": "exponent alignment of the two f16_add operands (exp difference drives the shift)",
+      "c_variables": ["multiplicand_exp", "addend_exp"],
+      "rtl_signal": "exponent_difference",
+      "rtl_location": "assign exponent_difference = exponent_addend - exponent_product;",
+      "rtl_width": "signed [EXP_WIDTH-1:0]",
+      "source": "static",
+      "verified": true,
+      "verified_by": "BUG_1 (arithmetic sign error '-'->'+', dim 计算逻辑/对阶) -> result_eq+except_eq FAILED; trace showed exponent_difference=0x1e(+30) vs expected -20 (exp_addend 5 - exp_product 25); repaired in r1 -> SUCCESSFUL"
+    },
+    {
+      "c_expr": "magnitude alignment shift of the smaller operand before the add",
+      "c_variables": ["exponent_difference"],
+      "rtl_signal": "addend_shamt",
+      "rtl_location": "addend_shamt = unsigned'(signed'(PRECISION_BITS) + 3 - exponent_difference); (mutual-bits branch)",
+      "rtl_width": "[SHIFT_AMOUNT_WIDTH-1:0]",
+      "source": "static",
+      "verified": true,
+      "verified_by": "BUG_2 (constant offset error '+3'->'+4', dim 计算逻辑/对阶偏移) -> FAILED; addend_shamt feeds addend_after_shift -> sum -> result_o; repaired in r1 -> SUCCESSFUL"
+    },
+    {
+      "c_expr": "biased product exponent (operand_a forced to BIAS in ADD => equals operand_b exp)",
+      "c_variables": ["multiplicand_exp"],
+      "rtl_signal": "exponent_product",
+      "rtl_location": "assign exponent_product = (...) ? ... : signed'(exponent_a + info_a.is_subnormal + exponent_b + info_b.is_subnormal - signed'(BIAS));",
+      "rtl_width": "signed [EXP_WIDTH-1:0]",
+      "source": "static",
+      "verified": true,
+      "verified_by": "trace value 0x19(25) = exp_a(15=BIAS)+exp_b(25)-BIAS(15) correct; feeds verified exponent_difference; final SUCCESSFUL"
+    }
+  ],
+
+  "control_flow_mapping": [
+    {
+      "c_condition": "sign of (multiplicand) used as tentative result sign (operand_a forced positive in ADD)",
+      "c_branch": "tentative result sign = product sign",
+      "rtl_signal": "tentative_sign",
+      "rtl_construct": "assign tentative_sign = operand_a.sign ^ operand_b.sign;",
+      "source": "static",
+      "verified": true,
+      "verified_by": "BUG_3 (logic-op error '^'->'&', dim 控制流/符号判定) -> FAILED; trace tentative_sign=0 vs expected 1 (sign_a 0 ^ sign_b 1); repaired in r1 -> SUCCESSFUL"
+    },
+    {
+      "c_condition": "operand signs differ => effective subtraction inside f16_add (s_subMagsF16 path)",
+      "c_branch": "effective subtraction vs addition",
+      "rtl_signal": "effective_subtraction",
+      "rtl_construct": "assign effective_subtraction = operand_a.sign ^ operand_b.sign ^ operand_c.sign;",
+      "source": "static",
+      "verified": true,
+      "verified_by": "trace effective_subtraction=1 correct for neg+pos operands; final SUCCESSFUL covers add/sub branches"
+    },
+    {
+      "c_condition": "final result sign after possible mispredicted-subtraction fixup",
+      "c_branch": "sign resolution",
+      "rtl_signal": "final_sign",
+      "rtl_construct": "assign final_sign = (effective_subtraction && (sum_carry == tentative_sign)) ? 1'b1 : (effective_subtraction ? 1'b0 : tentative_sign);",
+      "source": "static",
+      "verified": true,
+      "verified_by": "trace final_sign=1 correct (negative result); confirmed by final SUCCESSFUL equivalence"
+    }
+  ],
+
+  "timing_mapping": [],
+
+  "cone_of_influence": [
+    {
+      "output_signal": "result_o",
+      "extracted_from": "fma (substitute sample, see Inputs table - structure NOT guaranteed to match dotp4's actual multi-way Stage2/3/4)",
+      "cone": [
+        "operands_i[0..2] -> [op_select + classify] -> operand_a/b/c, info_a/b/c (ADD: operand_a forced +1.0)",
+        "operand_a/b mantissae -> [multiply] -> product -> product_shifted",
+        "exponent_a/b/c -> [exp datapath] -> exponent_product, exponent_addend -> exponent_difference -> addend_shamt",
+        "operand_c mantissa, addend_shamt -> [align right shift] -> addend_after_shift, sticky_before_add -> addend_shifted",
+        "product_shifted, addend_shifted, inject_carry_in -> [adder] -> sum_pos/sum_neg/sum, sum_carry",
+        "operand_a/b/c signs -> [sign resolve] -> effective_subtraction, tentative_sign -> final_sign",
+        "sum -> [lzc + normalize] -> norm_shamt, final_mantissa, final_exponent",
+        "final_mantissa/final_exponent/final_sign, round_sticky_bits -> [fpnew_rounding] -> rounded_abs, rounded_sign -> result_o",
+        "special-case path (nan/inf/inf*0) -> result_is_special ? special_result : regular_result -> result_o"
+      ],
+      "depth": 8,
+      "source": "static",
+      "verified": true,
+      "verified_note": "Stage boundaries verified against the live simcex -print internal-signal dump (testbench.impl.i_fma.*) for the FAILED counterexample; the first datapath divergence driving wrong result_o was exponent_difference."
+    }
+  ],
+
+  "signal_mapping": [
+    {
+      "rtl_signal": "exponent_difference",
+      "rtl_width": "signed [EXP_WIDTH-1:0]",
+      "rtl_type": "wire",
+      "c_variable": "addend_exp - product_exp (alignment)",
+      "timeframe": 0,
+      "logic_type": "combinational",
+      "critical_path": "exponent_addend, exponent_product -> exponent_difference -> addend_shamt -> addend_after_shift -> sum -> normalize -> result_o",
+      "source": "dynamic",
+      "verified": true
+    },
+    {
+      "rtl_signal": "addend_shamt",
+      "rtl_width": "[SHIFT_AMOUNT_WIDTH-1:0]",
+      "rtl_type": "reg (always_comb)",
+      "c_variable": "alignment shift amount",
+      "timeframe": 0,
+      "logic_type": "combinational",
+      "critical_path": "exponent_difference -> addend_shamt -> (mantissa_c << 3p+4) >> addend_shamt -> addend_after_shift -> sum -> result_o",
+      "source": "dynamic",
+      "verified": true
+    },
+    {
+      "rtl_signal": "tentative_sign",
+      "rtl_width": "1 bit",
+      "rtl_type": "wire",
+      "c_variable": "product/tentative result sign",
+      "timeframe": 0,
+      "logic_type": "combinational",
+      "critical_path": "operand_a.sign, operand_b.sign -> tentative_sign -> final_sign -> pre_round_sign -> rounded_sign -> result_o[15]",
+      "source": "dynamic",
+      "verified": true
+    },
+    {
+      "rtl_signal": "final_sign",
+      "rtl_width": "1 bit",
+      "rtl_type": "wire",
+      "c_variable": "final result sign",
+      "timeframe": 0,
+      "logic_type": "combinational",
+      "critical_path": "effective_subtraction, sum_carry, tentative_sign -> final_sign -> result_o[15]",
+      "source": "dynamic",
+      "verified": true
+    }
+  ],
+
+  "probe_summary": [
+    {
+      "signal": "fma:align_sign (exponent_difference / addend_shamt / tentative_sign)",
+      "bugs_injected": 3,
+      "bug_dims": ["计算逻辑/对阶 (exponent_difference '-'->'+')", "计算逻辑/对阶偏移 (addend_shamt '+3'->'+4')", "控制流/符号判定 (tentative_sign '^'->'&')"],
+      "all_dimension": "C (对阶/符号判定) only -- per SKILL Step 3, fma sample line restricted to dimension C; mul (dims A/B) not run in this single-sample calibration",
+      "static_verified": 3,
+      "initial_status": "VERIFICATION FAILED (both result_eq and except_eq, real counterexample)",
+      "repair_iters": 1,
+      "final_status": "REPAIRED",
+      "self_play_chain": "inject 3 -> FAILED -> simcex internal-signal trace localization (first divergence = exponent_difference) -> restore all 3 located bugs in r1 -> VERIFICATION SUCCESSFUL"
+    }
+  ],
+
+  "uncovered_dimensions": [
+    {
+      "dimension": "Stage3 多路规约求和的宽度系数",
+      "no_sample_reason": "mul/add/FMA 均不存在多路同时累加的结构（fpnew_fma 只有单路 product + 单路 addend）",
+      "known_lesson": "N 路累加最坏情况需要 ALIGN_W + ceil(log2(N)) 位才能避免同号溢出截断（dotp4 实测：4路同号累加从 ALIGN_W=92 扩到 SUM_W=94 才解决符号判定错误）",
+      "applies_to": "任何 N>=2 路并行累加后做统一规格化的设计"
+    },
+    {
+      "dimension": "多路精确抵消为 ±0 的符号判定",
+      "no_sample_reason": "mul/add/FMA 均只有单一加数或单一乘积，不存在多个独立项精确抵消为零的场景；本探针里 fpnew_fma 的 final_sign 只覆盖单 product 与单 addend 的相消修正",
+      "known_lesson": "基于符号-量值表示的逐步累加器在多步精确抵消为零时，最终符号位不可靠，不能直接用最后一次累加操作的符号位代表整体结果符号；应使用补码表示的天然符号位（补码 0 的符号位恒为 0），或在结果为零时显式按 IEEE 754 舍入模式规则强制符号（非 RDN 模式下为 +0）",
+      "applies_to": "任何 N>=2 路的有符号累加器，尤其是输入可能恰好相互抵消的场景"
+    }
+  ],
+
+  "harness_note": "mutation_verify.py creates the vcf run dir at log_dir/run/<case> (under output_dir), which does not match the depth the TCL's relative paths (../../spec, ../../rtl, ../../../third_party) are written for. Verified empirically (baseline original compiled clean only after fix). Resolved WITHOUT modifying any protected file by creating RELATIVE symlinks inside output_dir/fma/mutation_runs (third_party, and per-case spec/rtl) so the relative paths resolve identically on host and inside the docker container (/home/eda mount). TCL, wrapper, and third_party files were never modified; fpnew_fma.sv was only swapped/restored by mutation_verify.py and is byte-identical to the original at completion."
+}

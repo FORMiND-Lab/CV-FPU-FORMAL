@@ -1,0 +1,89 @@
+
+
+
+******** Graph Statistics -- final ************
+===================================================================================================
+node type                         total      spec      impl      both    constr      olap      none
+===================================================================================================
+max output level                     44        44        25         0        19         0         0
+all nodes                           468       122       290        16        26         9        55
+ports                                15        12        11         9         6         5         0
+    inputs                           10        10         9         9         5         5         0
+    outputs                           5         2         2         0         1         0         0
+constantNodes                        64        27        35         2         3         3         4
+muxNodes                             91        12        79         0         0         0         0
+writeNodes                            2         2         0         0         0         0         0
+readNodes                             2         2         0         0         0         0         0
+extractNodes                        118        12       103         4         4         1         4
+combineNodes                         30         5        25         0         0         0         0
+binaryNodes                          92        37         8         1         9         0        39
+    BitwiseAnd                       23         5         0         0         4         0        14
+    BitwiseOr                        15         3         4         0         0         0         8
+    BitwiseXor                        2         2         1         1         0         0         0
+    Plus                             10         7         2         0         0         0         1
+    Multiply                          4         2         0         0         0         0         2
+    Equal                            24         6         0         0         4         0        14
+    ULessThan                         1         0         0         0         1         0         0
+    UShiftRight                       1         1         0         0         0         0         0
+    UShiftLeft                       12        11         1         0         0         0         0
+unaryNodes                           54        13        29         0         4         0         8
+    BitwiseNot                        8         0         0         0         4         0         4
+    UnaryMinus                        6         2         4         0         0         0         0
+    OrReduce                         21         0        21         0         0         0         0
+    UCast                            19        11         4         0         0         0         4
+===================================================================================================
+
+
+
+
+********* Output Statistics -- final ************
+==========================================================================================
+output      nodes     level    inputs    multiply    add    subtract    divide     modulus
+==========================================================================================
+o0_r / o0_i     result_eq
+o0_r          124        44         9           2      8           0         0           0
+o0_i          294        25         8           2      2           0         0           0
+
+o1_r            2         2         0           0      0           0         0           0
+o1_i            2         2         0           0      0           0         0           0
+
+cg0            83        19         5           4      0           0         0           0
+==========================================================================================
+
+
+
+******** Graph Statistics -- diff ************
+===================================================================================================
+node type                         total      spec      impl      both    constr      olap      none
+===================================================================================================
+max output level                    -46       -46       -14         0        10         0         0
+all nodes                          -694      -317      -451       -19         0         0        55
+ports                                -4        -4         0         0         0         0         0
+    inputs                           -4        -4         0         0         0         0         0
+constantNodes                       -95       -31       -72        -4         0         0         4
+muxNodes                           -176       -60      -116         0         0         0         0
+writeNodes                           -2        -2         0         0         0         0         0
+readNodes                            -1         0        -1         0         0         0         0
+extractNodes                       -123       -31       -96         0         0         0         4
+combineNodes                        -64       -11       -57        -4         0         0         0
+binaryNodes                        -116      -120       -44        -9         0         0        39
+    BitwiseAnd                      -13       -20        -9        -2         0         0        14
+    BitwiseOr                       -28       -13       -25        -2         0         0         8
+    BitwiseXor                        0         0        -1        -1         0         0         0
+    Plus                            -28       -28        -1         0         0         0         1
+    Multiply                         -6        -6        -2         0         0         0         2
+    Equal                           -11       -25        -4        -4         0         0        14
+    UGreaterThan                     -1        -1         0         0         0         0         0
+    GreaterEqual                     -1        -1         0         0         0         0         0
+    UGreaterEqual                    -4        -4         0         0         0         0         0
+    LessThan                         -1        -1         0         0         0         0         0
+    ULessThan                       -14       -12        -2         0         0         0         0
+    LessEqual                        -1        -1         0         0         0         0         0
+    UShiftLeft                       -8        -8         0         0         0         0         0
+unaryNodes                         -113       -58       -65        -2         0         0         8
+    BitwiseNot                      -13       -14        -5        -2         0         0         4
+    UnaryMinus                      -14       -14         0         0         0         0         0
+    OrReduce                        -51         0       -51         0         0         0         0
+    UCast                           -35       -30        -9         0         0         0         4
+===================================================================================================
+

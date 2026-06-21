@@ -1,0 +1,37 @@
+1782010656.108830: 10899-10989972ae80: cdpl_log.c:236: in cdpl_log_open(): info: @@start_of_log@@
+1782010656.108853: 10899-10989972ae80: cdpl_log.c:874: in cdpl_log_dump_sysinfo(): info: time: 2026/06/21 02:57:36 UTC +0000
+1782010656.108856: 10899-10989972ae80: cdpl_log.c:876: in cdpl_log_dump_sysinfo(): info: version: V-2023.09-SP1 
+1782010656.108858: 10899-10989972ae80: cdpl_log.c:878: in cdpl_log_dump_sysinfo(): info: system: Linux 6.17.0-35-generic #35~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 19:30:42 UTC 2
+1782010656.108859: 10899-10989972ae80: cdpl_log.c:883: in cdpl_log_dump_sysinfo(): info: processor: x86_64 64-bits
+1782010656.108861: 10899-10989972ae80: cdpl_log.c:887: in cdpl_log_dump_sysinfo(): info: hostname: formind-lab
+1782010656.108862: 10899-10989972ae80: cdpl_log.c:238: in cdpl_log_open(): debug: path: /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/run/fma_baseline_orig_v0/vcst_rtdb/.internal/hector/MP_working_dir_10899/cdpl_logs/master.formind-lab.10899.log
+1782010656.108864: 10899-10989972ae80: cdpl_log.c:239: in cdpl_log_open(): debug: dir: /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/run/fma_baseline_orig_v0/vcst_rtdb/.internal/hector/MP_working_dir_10899/cdpl_logs
+1782010656.108872: 10899-10989972ae80: cdpl_server.c:544: in cdpl_sv_init(): info: new server S1334614648
+1782010656.108876: 10899-10989972ae80: cdpl_ipc.c:3332: in cdpl_ipc_init(): info: requesting IPv4 protocol
+1782010656.108914: 10899-10989972ae80: cdpl_ipc.c:831: in _selectaddrfamily(): info: selected IPv4 protocol
+1782010656.109132: 10899-10989972ae80: cdpl_monitor.c:1117: in cdpl_mn_new_server(): info: creating server monitor instance
+1782010656.109136: 10899-10989972ae80: cdpl_server.c:658: in cdpl_sv_new_master(): info: new master M1
+1782010656.109140: 10899-10989972ae80: cdpl_server.c:5671: in cdpl_sv_ctl_master(): info: Setting worker heartbeat to 60 seconds
+1782010656.109142: 10899-10989972ae80: cdpl_server.c:5680: in cdpl_sv_ctl_master(): info: Setting worker heartbeat timeout to 10 heartbeats
+1782010656.109145: 10899-10989972ae80: cdpl_compat_master.c:2573: in cdplInitMaster(): info: bcast dir is `/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/run/fma_baseline_orig_v0/vcst_rtdb/.internal/hector/MP_working_dir_10899'
+1782010656.109182: 10899-10989972ae80: cdpl_server.c:5571: in cdpl_sv_ctl_master(): info: farm worker timeout set to 31536000
+1782010656.109184: 10899-10989972ae80: cdpl_server.c:5624: in cdpl_sv_ctl_master(): info: maximum number of task execution attempts set to 1
+1782010656.109186: 10899-10989972ae80: cdpl_server.c:3123: in cdpl_sv_start(): debug: starting server
+1782010656.109188: 10899-10989972ae80: cdpl_ipc.c:3489: in cdpl_ipc_start(): debug: starting IPC server 192.168.1.103:44971
+1782010656.109278: 10899-10989115f700: cdpl_server_ipc.c:1058: in _sv_ipc_thread(): debug: ready
+1782010656.109339: 10899-10989972ae80: cdpl_farm.c:2461: in cdpl_farm_new_ssh(): info: creating SSH farm
+1782010656.109343: 10899-10989972ae80: cdpl_farm.c:4251: in cdpl_farm_setcmd(): info: using custom command `ssh'
+1782010656.109345: 10899-10989972ae80: cdpl_compat_master.c:207: in _set_farm_env(): info: exporting CDPL_LOGDIR as `/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/run/fma_baseline_orig_v0/vcst_rtdb/.internal/hector/MP_working_dir_10899/cdpl_logs'
+1782010656.109347: 10899-10989972ae80: cdpl_compat_master.c:213: in _set_farm_env(): info: exporting CDPL_TMPDIR as `/tmp/hector_qsub_fma_baseline_orig_v0'
+1782010656.109349: 10899-10989972ae80: cdpl_compat_master.c:234: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@127.0.0.1'
+1782010656.109351: 10899-10989972ae80: cdpl_compat_master.c:269: in _set_farm_env(): info: exporting CDPL_HEARTBEAT as `60'
+1782010656.109353: 10899-10989972ae80: cdpl_compat_master.c:355: in _set_farm_env(): info: exporting SNPSLMD_LICENSE_FILE as `27000@127.0.0.1'
+1782010656.109356: 10899-10989972ae80: cdpl_compat_master.c:355: in _set_farm_env(): info: exporting TARGET_ARCH as `linux64'
+1782010656.109362: 10899-10989972ae80: cdpl_compat_master.c:355: in _set_farm_env(): info: exporting HECTOR_VCF_MODE as `base'
+1782010656.109366: 10899-10989972ae80: cdpl_farm.c:3060: in cdpl_farm_add_withdir(): debug: added `localhost' (capacity: 32)
+1782010656.109368: 10899-10989972ae80: cdpl_server.c:739: in cdpl_sv_new_job(): info: new job J1 in M1
+1782010656.109372: 10899-10989972ae80: cdpl_server.c:3177: in cdpl_sv_start_job(): info: starting job J1
+1782010656.109387: 10899-10989972ae80: cdpl_compat_master.c:1368: in _add_worker(): info: new worker type 5284, min:1, max:32, cmd:`/eda/synopsys/vc_static/W-2024.09-SP1/hector/linux64/bin/workerController'
+1782010656.109390: 10899-10989972ae80: cdpl_server.c:901: in cdpl_sv_new_bin_withfarm(): info: new bin B1 in J1
+1782010656.109392: 10899-10989972ae80: cdpl_server.c:62: in _sv_start_bin(): debug: starting bin B1 (min: 0, max: 32)
+1782010656.109439: 10899-10989055d700: cdpl_server_sched.c:2412: in _sv_scheduler_thread(): debug: scheduler for bin B1 started

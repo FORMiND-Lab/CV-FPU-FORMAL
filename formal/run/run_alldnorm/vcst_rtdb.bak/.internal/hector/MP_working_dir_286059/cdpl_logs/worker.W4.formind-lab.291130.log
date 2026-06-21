@@ -1,0 +1,166 @@
+1781952667.272795: 291130-7312e464d8c0: cdpl_log.c:236: in cdpl_log_open(): info: @@start_of_log@@
+1781952667.272808: 291130-7312e464d8c0: cdpl_log.c:874: in cdpl_log_dump_sysinfo(): info: time: 2026/06/20 10:51:07 UTC +0000
+1781952667.272809: 291130-7312e464d8c0: cdpl_log.c:876: in cdpl_log_dump_sysinfo(): info: version: V-2023.09-SP1 
+1781952667.272810: 291130-7312e464d8c0: cdpl_log.c:878: in cdpl_log_dump_sysinfo(): info: system: Linux 6.17.0-35-generic #35~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 19:30:42 UTC 2
+1781952667.272811: 291130-7312e464d8c0: cdpl_log.c:883: in cdpl_log_dump_sysinfo(): info: processor: x86_64 64-bits
+1781952667.272814: 291130-7312e464d8c0: cdpl_log.c:887: in cdpl_log_dump_sysinfo(): info: hostname: formind-lab
+1781952667.272815: 291130-7312e464d8c0: cdpl_log.c:238: in cdpl_log_open(): debug: path: /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/cdpl_logs/worker.W4.formind-lab.291130.log
+1781952667.272816: 291130-7312e464d8c0: cdpl_log.c:239: in cdpl_log_open(): debug: dir: /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/cdpl_logs
+1781952667.272819: 291130-7312e464d8c0: cdpl_worker.c:916: in cdpl_wk_new(): info: creating worker instance
+1781952667.272825: 291130-7312e464d8c0: cdpl_ipc.c:3332: in cdpl_ipc_init(): info: requesting IPv4 protocol
+1781952667.272844: 291130-7312e464d8c0: cdpl_ipc.c:831: in _selectaddrfamily(): info: selected IPv4 protocol
+1781952667.272952: 291130-7312e464d8c0: cdpl_monitor.c:1117: in cdpl_mn_new_server(): info: creating server monitor instance
+1781952667.272992: 291130-7312e464d8c0: cdpl_worker.c:1150: in cdpl_wk_start(): debug: starting worker
+1781952667.272993: 291130-7312e464d8c0: cdpl_worker.c:329: in cdpl_wk_setup(): info: CDPL_SERVER is "192.168.1.103:36419"
+1781952667.272995: 291130-7312e464d8c0: cdpl_worker.c:351: in cdpl_wk_setup(): info: server 192.168.1.103, port 36419
+1781952667.272996: 291130-7312e464d8c0: cdpl_worker.c:372: in cdpl_wk_setup(): info: CDPL_ID is "4:1:1:1:2135761739"
+1781952667.272998: 291130-7312e464d8c0: cdpl_worker.c:414: in cdpl_wk_setup(): info: we are W4-B1-J1-M1-S2135761739
+1781952667.272999: 291130-7312e464d8c0: cdpl_worker.c:422: in cdpl_wk_setup(): info: we are on host formind-lab
+1781952667.273000: 291130-7312e464d8c0: cdpl_worker.c:448: in cdpl_wk_daemonize(): debug: will *not* daemonize
+1781952667.273006: 291130-7312e464d8c0: cdpl_ipc.c:3646: in cdpl_ipc_connect(): info: connecting to 192.168.1.103:36419
+1781952667.273051: 291130-7312e464d8c0: cdpl_ipc.c:3717: in cdpl_ipc_connect(): info: connected as `192.168.1.103:60576'
+1781952667.273059: 291130-7312e464d8c0: cdpl_ipc.c:2457: in cdpl_ipc_host_accept(): debug: accepted host `192.168.1.103:36419'
+1781952667.273062: 291130-7312e464d8c0: cdpl_ipc.c:3489: in cdpl_ipc_start(): debug: starting IPC server 192.168.1.103:43067
+1781952667.273112: 291130-7312e464d8c0: cdpl_compat_worker.c:462: in cdplStartWorker(): info: SNPSLMD_LICENSE_FILE is 27000@127.0.0.1
+1781952667.273131: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: call to cdplIsWorkerAlive() = 1
+1781952667.273132: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: call to cdplStartWorker() success
+1781952667.273134: 291130-7312e10a5700: cdpl_worker.c:844: in cdpl_wk_heartbeat(): debug: starting heartbeat
+1781952667.273139: 291130-7312e10a5700: cdpl_worker.c:853: in cdpl_wk_heartbeat(): info: setting heartbeat period to 60 sec
+1781952667.273141: 291130-7312e10a5700: cdpl_worker.c:861: in cdpl_wk_heartbeat(): info: first heartbeat in 1 sec
+1781952667.273143: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: pid = 291130    pgid = 291130
+1781952667.273144: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: working dir = /tmp/hector_qsub_alldnorm/hector.291130_0
+1781952667.273145: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: before call to sendMessageToMaster()
+1781952667.273154: 291130-7312e18a6700: cdpl_worker.c:716: in cdpl_wk_listen(): debug: ready
+1781952667.273166: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: after call to sendMessageToMaster()
+1781952667.273169: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: call to cdplIsWorkerAlive() = 1
+1781952667.273220: 291130-7312e18a6700: cdpl_worker.c:773: in cdpl_wk_listen(): debug: received ASSIGN message
+1781952667.342636: 291130-7312e18a6700: cdpl_worker.c:804: in cdpl_wk_listen(): debug: received RELAY message
+1781952667.342756: 291130-7312e18a6700: cdpl_worker.c:804: in cdpl_wk_listen(): debug: received RELAY message
+1781952667.342855: 291130-7312e18a6700: cdpl_worker.c:804: in cdpl_wk_listen(): debug: received RELAY message
+1781952667.342913: 291130-7312e18a6700: cdpl_worker.c:804: in cdpl_wk_listen(): debug: received RELAY message
+1781952667.473351: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] watchdog thread started
+1781952667.473368: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: init complete for pipe_mux
+1781952667.473373: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: HECTOR_VCF_MODE = base
+1781952667.476514: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: message from master: WC worker_startup_timeout 300
+1781952667.476523: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: message from master: WC idle_time_limit 120
+1781952668.047301: 291130-7312e18a6700: cdpl_worker.c:804: in cdpl_wk_listen(): debug: received RELAY message
+1781952668.048708: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: message from master: WC worker_lic_granted
+1781952668.048733: 291130-7312e464d8c0: cdpl_worker.c:1317: in cdpl_wk_wait_timeout(): info: starting task T3
+1781952668.048738: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: have a new task: 1 /eda/synopsys/vc_static/W-2024.09-SP1/hector/bin/hectorSolver 0 0 4 _INIT_ set workerHome [pwd] ; cd /home/eda/cosim_ref/formal/run/run_alldnorm ; source /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/solve_scripts.tcl ; cd $workerHome ; 
+ _CMD_ _debug -enable -1 ; source /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/dfgs/globals4.tcl; deletedfg -all ; readdfg -nowork /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/all.dfg ; add_cutpoints ; unroll_in_worker -proof /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/savedProofs/_proof_p_all_dnorm_a0_zero_4.saved -funcname testbench_0 -seg /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/dfgs/seg4.dfg " result_eq except_eq"; cmp_solve_init_2 /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/dfgs/seg4.dfg -nowork -cexDir /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/counterExamples -detailsDir /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/solverDetails/task_4 ; cmp_start_log top; orch_custom_fma; cmp_save_log /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/solverDetails/task_4.xml; cmp_stop_log; xml_create_summary /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/solverDetails/task_4.summary top; cmp_delete_log top; cmp_solve_wrap_2; endproof -all; 
+1781952668.048772: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: new task parsed 
+1781952668.050836: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: starting application executable
+1781952668.050840: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: app status = 0
+1781952668.050841: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getErr() = 0
+1781952668.050842: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getPid() = -1
+1781952668.050843: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getErrno() = 0
+1781952668.050844: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getStatus() = 0
+1781952668.050845: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getIsThreadActive() = 0
+1781952668.050845: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getIsApplicationStarting() = 0
+1781952668.050846: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getIsApplicationRunning() = 0
+1781952668.050847: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getHasThreadJoined() = 1
+1781952668.050848: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: winfo.worker_startup_start_time = 1781952667
+1781952668.050849: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: winfo.worker_startup_timeout = 300
+1781952668.050849: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] 
+1781952668.050850: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] MpiApplication::start: creating the thread
+1781952668.050852: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] MpiApplication::start: pthread_attr_setstacksize return = 0
+1781952668.050880: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] MpiApplication::start: pthread_create return = 0
+1781952668.050895: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] monitor: started application monitor
+1781952668.050924: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] call to mkfifo path = /tmp/hector_qsub_alldnorm/hector.291130_0/worker_fifo_read
+1781952668.051027: 291130-7312deaa1700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry]  read_fifo: initiation started = /tmp/hector_qsub_alldnorm/hector.291130_0/worker_fifo_read
+1781952668.051037: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] call to mkfifo path = /tmp/hector_qsub_alldnorm/hector.291130_0/worker_fifo_write
+1781952668.051070: 291130-7312de0a0700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry]  write_fifo: initiation started = /tmp/hector_qsub_alldnorm/hector.291130_0/worker_fifo_write
+1781952668.051266: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] monitor: application started. child pid: 291719
+1781952668.066916: 291130-7312de0a0700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] write fifo initiation complete. file handle  = 10
+1781952668.066934: 291130-7312deaa1700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] read fifo initiation complete. file handle  = 7
+1781952668.301331: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] monitor: entering waitpid()
+1781952668.551020: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: return = 0
+1781952668.551034: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getErr() = 0
+1781952668.551037: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getPid() = 291719
+1781952668.551039: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getErrno() = 0
+1781952668.551040: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getStatus() = 2
+1781952668.551041: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getIsThreadActive() = 1
+1781952668.551043: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getIsApplicationStarting() = 0
+1781952668.551044: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getIsApplicationRunning() = 1
+1781952668.551046: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] startApp: getHasThreadJoined() = 0
+1781952668.551271: 291130-7312de0a0700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] write_fifo(): WC task_start  set workerHome [pwd] ; cd /home/eda/cosim_ref/formal/run/run_alldnorm ; source /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/solve_scripts.tcl ; cd $workerHome ; 
+   _debug -enable -1 ; source /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/dfgs/globals4.tcl; deletedfg -all ; readdfg -nowork /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/all.dfg ; add_cutpoints ; unroll_in_worker -proof /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/savedProofs/_proof_p_all_dnorm_a0_zero_4.saved -funcname testbench_0 -seg /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/dfgs/seg4.dfg " result_eq except_eq"; cmp_solve_init_2 /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/dfgs/seg4.dfg -nowork -cexDir /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/counterExamples -detailsDir /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/solverDetails/task_4 ; cmp_start_log top; orch_custom_fma; cmp_save_log /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/solverDetails/task_4.xml; cmp_stop_log; xml_create_summary /home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/MP_working_dir_286059/solverDetails/task_4.summary top; cmp_delete_log top; cmp_solve_wrap_2; endproof -all; 
+1781952668.551288: 291130-7312de0a0700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] write_fifo(): write performed -  1553 bytes
+1781952668.551290: 291130-7312de0a0700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] write_fifo(): message sent -  1553 bytes
+1781952668.610799: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start REC nodes 1303, mult 15, div 0, udiv 0, mod 0, umod 0, add 57, sub 0, mux 277 
+1781952668.612952: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start REC nodes 1303, mult 15, div 0, udiv 0, mod 0, umod 0, add 57, sub 0, mux 277 
+1781952673.566304: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info RECREW-001: Matched 3 out of 6 configs.
+1781952673.566422: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended REC nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277  [4.96 seconds]
+1781952673.568543: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended REC nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277  [4.96 seconds]
+1781952673.574788: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start DIV nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277 
+1781952673.576926: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start DIV nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277 
+1781952673.579009: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended DIV nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277  [0 seconds]
+1781952673.581138: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended DIV nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277  [0 seconds]
+1781952673.583275: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start SYM nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277 
+1781952673.585412: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start SYM nodes 1261, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 277 
+1781952673.593714: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended SYM nodes 1251, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0.01 seconds]
+1781952673.595857: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended SYM nodes 1251, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0.01 seconds]
+1781952673.614395: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start UCA nodes 1271, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.616537: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start UCA nodes 1271, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.618680: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended UCA nodes 1275, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.620806: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended UCA nodes 1275, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.624987: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start RUL nodes 1275, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.627120: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start RUL nodes 1275, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.629247: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended RUL nodes 1275, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.631382: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended RUL nodes 1275, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.645838: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start UCA nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.647981: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start UCA nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.650122: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended UCA nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.652250: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended UCA nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.656438: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-001: Start RUL nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.658578: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-001: Start RUL nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952673.660715: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMREW-002: Ended RUL nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952673.662858: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMREW-002: Ended RUL nodes 1283, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267  [0 seconds]
+1781952674.542766: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMRDR-001: Start RDR nodes 1284, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952674.542852: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMRDR-001: Start RDR nodes 1284, mult 6, div 0, udiv 0, mod 0, umod 0, add 42, sub 0, mux 267 
+1781952798.554092: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMRDR-003: Statistics RDR tnodes 1197,  pnodes 171,  cnodes 171,  rnodes 65,  mlevel 81,  clevel 70
+1781952798.556258: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMRDR-002: Ended RDR nodes 1170, mult 6, div 0, udiv 0, mod 0, umod 0, add 39, sub 0, mux 242  [124.19 seconds]
+1781952798.558354: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMRDR-003: Statistics RDR tnodes 1197,  pnodes 171,  cnodes 171,  rnodes 65,  mlevel 81,  clevel 70
+1781952798.560447: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMRDR-002: Ended RDR nodes 1170, mult 6, div 0, udiv 0, mod 0, umod 0, add 39, sub 0, mux 242  [124.19 seconds]
+1781952798.562546: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK  errorstream Info COMIEP-001: Start IEP nodes 1170, mult 6, div 0, udiv 0, mod 0, umod 0, add 39, sub 0, mux 242 
+1781952798.564644: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] message from app: WK __result ERRORLOG : Info COMIEP-001: Start IEP nodes 1170, mult 6, div 0, udiv 0, mod 0, umod 0, add 39, sub 0, mux 242 
+1781952913.647821: 291130-7312e20a7700: cdpl_ipc.c:769: in _readv(): warning: read(): EOF
+1781952913.647841: 291130-7312e20a7700: cdpl_ipc.c:2054: in _epoll_recv(): debug: _readv(): Broken pipe
+1781952913.647845: 291130-7312e20a7700: cdpl_ipc.c:2378: in _epoll_main(): debug: _epoll_recv(): Broken pipe
+1781952913.647849: 291130-7312e20a7700: cdpl_ipc.c:1611: in _host_drop__UNSAFE(): debug: dropping host `192.168.1.103:36419'
+1781952913.647898: 291130-7312e18a6700: cdpl_worker.c:749: in cdpl_wk_listen(): debug: received DROP notification
+1781952913.647905: 291130-7312e18a6700: cdpl_worker.c:753: in cdpl_wk_listen(): debug: we were dropped by the server
+1781952913.647907: 291130-7312e18a6700: cdpl_worker.c:568: in _wk_kill(): debug: killing worker
+1781952913.647909: 291130-7312e18a6700: cdpl_ipc.c:3534: in cdpl_ipc_kill(): debug: stopping event server
+1781952913.647915: 291130-7312e18a6700: cdpl_worker.c:730: in cdpl_wk_listen(): debug: leaving now
+1781952913.647918: 291130-7312e20a7700: cdpl_ipc.c:2414: in _epoll_main(): debug: server going down...
+1781952914.488625: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: end of WC command loop
+1781952914.488638: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: appStatus = 2
+
+1781952914.491196: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: start pthread_join for monitor_thread
+1781952914.492703: 291130-7312deaa1700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] read_fifo: error return from app read() err = 0
+1781952914.492760: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] monitor: leaving waitpid()
+1781952914.492768: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] FIFO: before read fifo stop
+1781952914.492770: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] closing the fifo() handle.
+1781952914.492774: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] d_fifo_created = 1
+1781952914.492789: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] unlink() return = 0   errno = 2
+1781952914.492793: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] FIFO: before write fifo stop
+1781952914.492795: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] waiting for write_fifo() thread to exit
+1781952914.493287: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] fifo() thread has exited
+1781952914.493290: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] closing the fifo() handle.
+1781952914.493292: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] d_fifo_created = 1
+1781952914.493300: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] unlink() return = 0   errno = 2
+1781952914.493302: 291130-7312df4a2700: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] ending application monitor thread
+1781952914.493313: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: finished pthread_join for monitor_thread
+1781952914.493320: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: removing temp dir: /tmp/hector_qsub_alldnorm/hector.291130_0
+1781952914.496347: 291130-7312e464d8c0: cdpl_compat_worker.c:942: in cdplWorkerLogInfo(): info: [non-CDPL log entry] main: finished pthread_join for watchdog_thread
+1781952914.496352: 291130-7312e464d8c0: cdpl_worker.c:1049: in _wk_shutdown(): debug: waiting for heartbeat thread
+1781952914.496357: 291130-7312e10a5700: cdpl_worker.c:897: in cdpl_wk_heartbeat(): info: stopping heartbeat
+1781952914.496365: 291130-7312e464d8c0: cdpl_ipc.c:2467: in cdpl_ipc_host_release(): debug: releasing host `192.168.1.103:36419'
+1781952914.496371: 291130-7312e464d8c0: cdpl_monitor.c:1390: in cdpl_mn_free(): debug: freeing monitor server
+1781952914.496377: 291130-7312e464d8c0: cdpl_ipc.c:3585: in cdpl_ipc_free(): debug: releasing IPC handle
+1781952914.496378: 291130-7312e464d8c0: cdpl_ipc.c:1536: in _host_free__UNSAFE(): debug: freeing host `192.168.1.103:36419'
+1781952914.496380: 291130-7312e464d8c0: cdpl_ipc.c:1575: in _host_free__UNSAFE(): debug: [0 outq, 0 spR, 0 spW]
+1781952914.496395: 291130-7312e464d8c0: cdpl_ipc.c:3624: in cdpl_ipc_free(): debug: done
+1781952914.496396: 291130-7312e464d8c0: cdpl_worker.c:1137: in cdpl_wk_free(): info: freed
+1781952914.496397: 291130-7312e464d8c0: cdpl_log.c:379: in cdpl_log_close(): info: @@end_of_log@@

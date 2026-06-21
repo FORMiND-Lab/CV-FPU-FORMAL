@@ -1,0 +1,25 @@
+------------------------------------------------------
+Starting counterexample simulation.
+_scv_clk (0)  (0, 1) 1'h1
+impl_go_in (1)  (0, 1) 1'h1
+impl_addend_in (1)  (0, 16) 16'h14c4
+spec_addend_in (1)  (0, 16) 16'h14c4
+impl_multiplicand_in (1)  (0, 16) 16'he707
+spec_multiplicand_in (1)  (0, 16) 16'he707
+impl_multiplier_in (1)  (0, 16) 16'h7c00
+spec_multiplier_in (1)  (0, 16) 16'h7c00
+impl_rounding_mode_in (1)  (0, 3) 3'h4
+spec_rounding_mode_in (1)  (0, 8) 8'h04
+impl_op_i_in (1)  (0, 4) 4'h2
+impl_op_mod_i_in (1)  (0, 1) 1'h0
+0x392dcd80 (1)  (0, 32) 32'h05f149e9
+0x392dc780 (1)  (0, 32) 32'h6a9be0f3
+0x392dc180 (1)  (0, 32) 32'h1ba2ee62
+0x392dc540 (1)  (0, 32) 32'h54353530
+0x392dc600 (1)  (0, 32) 32'h9ad9546c
+0x392dcc60 (1)  (0, 32) 32'h22b034ca
+_scv_clk (1)  (0, 1) 1'h0
+Simulating phase 0
+Simulating phase 1
+  testbench.impl.result (1)  (0, 16) 16'h94c4
+  testbench.spec.result (1)  (0, 16) 16'he707

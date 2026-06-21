@@ -1,0 +1,29 @@
+2026-06-20 11:20:23:1781954423705 | INFO  | Process Limits
+	 Virual Memory -> no limit
+	 Time Limit -> no limit
+	 Stack Size -> no limit
+	 Data Segment -> no limit
+	 File Size -> no limit
+	 Lock Limit -> no limit
+	 CPU Time Limit -> no limit
+	 RSS  -> no limit
+	 Threads  -> no limit
+Available Cores : 128
+SystemInfo : totalram=386081 freeram=342116 sharedram=18.2109 bufferram=3162.82 totalswap=8192 freeswap=8192 procs= 6098
+Executable Args: /eda/synopsys/vc_static/W-2024.09-SP1/linux64/vcst/bin/svi,-mode64,-file,../../tcl/command_script_dotp4_special.tcl,-server,-client,formind-labroot,-session,vcst_rtdb,-fmode,DPV,-new_verdi_comm,-new_verdi_comm,-x,,-y,,-pathmap,/tmp/specify_pathmap.txt519278formind-lab
+
+2026-06-20 11:20:23:1781954423718 | INFO  | Share License key => 1282094292004497647 for master run  Old Key => 1282094292004497647
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: check_cdc cmdPtr: 0x5048a000
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: check_glitch cmdPtr: 0x5048c000
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: check_hazard cmdPtr: 0x5048c490
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: check_rdc cmdPtr: 0x50494000
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: finish_distributed_run cmdPtr: 0x6a560000
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: sync_active_scenarios cmdPtr: 0x6b3757e8
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: write_abstract_model cmdPtr: 0x6b19b000
+2026-06-20 11:20:23:1781954423820 | INFO  | registerSyncPoint: write_constr_abstract_model cmdPtr: 0x5048b800
+2026-06-20 11:20:23:1781954423820 | INFO  | Trigger point for reading scenarioSpecific/common files: check_rdc
+2026-06-20 11:20:23:1781954423820 | INFO  | Trigger point for reading scenarioSpecific/common files: check_glitch
+2026-06-20 11:20:23:1781954423820 | INFO  | Trigger point for reading scenarioSpecific/common files: check_hazard
+2026-06-20 11:20:23:1781954423820 | INFO  | Trigger point for reading scenarioSpecific/common files: check_cdc
+2026-06-20 11:21:51:1781954511863 | INFO  | MultiModeEnabled: 0 dbMerged: 0 Child: 0
+2026-06-20 11:21:51:1781954511863 | INFO  | exitChilds

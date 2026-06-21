@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1781256497.839285586, "rt":3.65, "ut":0.67, "st":0.44}}
+{"vcselab":{"timestamp_begin":1781256501.683522001, "rt":3.25, "ut":0.53, "st":0.18}}
+{"link":{"timestamp_begin":1781256505.086896965, "rt":0.35, "ut":0.20, "st":0.17}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1781256497.064497416}
+{"VCS_COMP_START_TIME": 1781256497.064497416}
+{"VCS_COMP_END_TIME": 1781256505.618391499}
+{"VCS_USER_OPTIONS": "-sverilog -full64 -top tb_replay -timescale=1ns/1ns -sverilog +incdir+../../../third_party/cvfpu/common_cells/include ../../../third_party/cvfpu/fpnew_pkg.sv ../../../third_party/cvfpu/fpnew_classifier.sv ../../../third_party/cvfpu/fpnew_rounding.sv ../../../third_party/cvfpu/fpnew_fma.sv ../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv ../../../third_party/cvfpu/common_cells/src/lzc.sv ../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv ../../rtl/fma_hector_wrap_fp16.sv /home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_result_eq/tb_replay.sv -o /home/eda/cosim_ref/formal/run_deep/modified_add16_fail.tcl/vcs_result_eq/simv"}
+{"vcs1": {"peak_mem": 678004}}
+{"vcselab": {"peak_mem": 327624}}

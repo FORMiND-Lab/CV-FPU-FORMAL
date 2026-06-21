@@ -1,0 +1,3 @@
+Command Line: /eda/synopsys/vc_static/W-2024.09-SP1/hector/simon/linux64/bin/elabcom -simflow -KDBRESOLVER -simvdaidir /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/run/fma_mut_align_sign_r1/./vcst_rtdb/.internal/hector/verdi_compose_compile//simv.daidir -silent -ssy -ssv -ssz -partialdesign -q -logdir /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/run/fma_mut_align_sign_r1/./vcst_rtdb/.internal/hector/verdi_compose_compile//simv.daidir/kdbresolverLog
+uname(Linux formind-lab 6.17.0-35-generic #35~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 19:30:42 UTC 2 x86_64)
+au time 0.047890 0.007661 0.010604 delta 92852224 92852224 total 344887296 344887296

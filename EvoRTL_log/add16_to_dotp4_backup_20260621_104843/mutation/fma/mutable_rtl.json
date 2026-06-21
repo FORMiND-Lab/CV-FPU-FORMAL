@@ -1,0 +1,48 @@
+{
+  "tcl_script": "/home/zhangyang/workspace/eda/cosim_ref/formal/run/run_add16/command_script_add16.tcl",
+  "top_impl": "fma_hector_wrap_fp16",
+  "evolution_target": "fpnew_fma.sv",
+  "all_rtl_files": [
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_pkg.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_classifier.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_rounding.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_fma.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/common_cells/src/cf_math_pkg.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/common_cells/src/lzc.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/common_cells/src/rr_arb_tree.sv",
+    "/home/zhangyang/workspace/eda/cosim_ref/formal/rtl/fma_hector_wrap_fp16.sv"
+  ],
+  "mutable_rtl": [
+    "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_fma.sv"
+  ],
+  "excluded": [
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_pkg.sv",
+      "reason": "third_party (pre-verified infrastructure); pass --evolution_target fpnew_pkg.sv explicitly if this file is actually meant to be evolved in this run"
+    },
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_classifier.sv",
+      "reason": "third_party (pre-verified infrastructure); pass --evolution_target fpnew_classifier.sv explicitly if this file is actually meant to be evolved in this run"
+    },
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/fpnew_rounding.sv",
+      "reason": "third_party (pre-verified infrastructure); pass --evolution_target fpnew_rounding.sv explicitly if this file is actually meant to be evolved in this run"
+    },
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/common_cells/src/cf_math_pkg.sv",
+      "reason": "third_party (pre-verified infrastructure); pass --evolution_target cf_math_pkg.sv explicitly if this file is actually meant to be evolved in this run"
+    },
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/common_cells/src/lzc.sv",
+      "reason": "third_party (pre-verified infrastructure); pass --evolution_target lzc.sv explicitly if this file is actually meant to be evolved in this run"
+    },
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/third_party/cvfpu/common_cells/src/rr_arb_tree.sv",
+      "reason": "third_party (pre-verified infrastructure); pass --evolution_target rr_arb_tree.sv explicitly if this file is actually meant to be evolved in this run"
+    },
+    {
+      "file": "/home/zhangyang/workspace/eda/cosim_ref/formal/rtl/fma_hector_wrap_fp16.sv",
+      "reason": "defines verification top module 'fma_hector_wrap_fp16' (hector wrapper) -- wrapper exclusion cannot be overridden by --evolution_target"
+    }
+  ]
+}

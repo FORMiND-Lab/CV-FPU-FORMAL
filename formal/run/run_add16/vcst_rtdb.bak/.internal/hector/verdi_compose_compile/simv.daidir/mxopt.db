@@ -1,0 +1,9 @@
++vhdllib+WORK 
++vhdllib+SPEC 
++vhdllib+VERDI_COMPOSE 
++vhdllib+IMPL 
++vhdllib+DEFAULT 
++reflib+WORK 
++reflib+SPEC 
++reflib+VERDI_COMPOSE 
++reflib+IMPL 

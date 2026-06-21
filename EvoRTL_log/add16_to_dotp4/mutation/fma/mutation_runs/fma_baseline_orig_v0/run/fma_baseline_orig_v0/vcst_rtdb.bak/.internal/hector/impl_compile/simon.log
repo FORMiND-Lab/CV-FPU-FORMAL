@@ -1,0 +1,11 @@
+
+Error-[SFCOR] Source file cannot be opened
+  Source file "../../../third_party/cvfpu/fpnew_pkg.sv" cannot be opened for 
+  reading due to 'No such file or directory'.
+  Please fix above issue and compile again.
+  
+  
+
+1 error
+CPU time: .066 seconds to compile
+Error occured when compiling the design.

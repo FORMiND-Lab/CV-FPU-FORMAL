@@ -1,0 +1,532 @@
+$date
+	Fri Jun 12 09:28:16 2026
+$end
+
+$version
+	Synopsys VCS version W-2024.09-SP1_Full64
+$end
+
+$timescale
+	1ns
+$end
+
+$comment Csum: 1 5bdc062ade706423 $end
+
+
+$scope module tb_replay $end
+$var reg 1 ! go $end
+$var reg 16 " multiplier [15:0] $end
+$var reg 16 # multiplicand [15:0] $end
+$var reg 16 $ addend [15:0] $end
+$var reg 3 % rounding_mode [2:0] $end
+$var reg 4 & op_i [3:0] $end
+$var reg 1 ' op_mod_i $end
+$var reg 1 ( clock $end
+$var reg 1 ) resetN $end
+$var wire 16 * result [15:0] $end
+$var wire 5 + exceptions [4:0] $end
+$var wire 1 , valid $end
+
+$scope module u_dut $end
+$var reg 16 * result [15:0] $end
+$var reg 5 + exceptions [4:0] $end
+$var reg 1 , valid $end
+$var reg 1 ! go $end
+$var reg 16 " multiplier [15:0] $end
+$var reg 16 # multiplicand [15:0] $end
+$var reg 16 $ addend [15:0] $end
+$var reg 3 % rounding_mode [2:0] $end
+$var reg 4 & op_i [3:0] $end
+$var reg 1 ' op_mod_i $end
+$var reg 1 ( clock $end
+$var reg 1 ) resetN $end
+$var reg 1 ! fma_in_valid $end
+$var reg 1 - fma_in_ready $end
+$var reg 48 . fma_operands [47:0] $end
+$var reg 3 / fma_rm [2:0] $end
+$var reg 4 0 fma_op [3:0] $end
+$var reg 1 ' fma_op_mod $end
+$var reg 1 , fma_out_valid $end
+$var reg 1 1 fma_out_ready $end
+$var reg 16 * fma_result [15:0] $end
+$var reg 5 + fma_status [4:0] $end
+
+$scope module i_fma $end
+$var reg 1 ( clk_i $end
+$var reg 1 ) rst_ni $end
+$var reg 48 . operands_i [47:0] $end
+$var reg 3 2 is_boxed_i [2:0] $end
+$var reg 3 / rnd_mode_i [2:0] $end
+$var reg 4 0 op_i [3:0] $end
+$var reg 1 ' op_mod_i $end
+$var reg 1 3 tag_i $end
+$var reg 1 4 mask_i $end
+$var reg 1 5 aux_i $end
+$var reg 1 ! in_valid_i $end
+$var reg 1 6 in_ready_o $end
+$var reg 1 7 flush_i $end
+$var reg 16 * result_o [15:0] $end
+$var reg 1 8 extension_bit_o $end
+$var reg 1 9 tag_o $end
+$var reg 1 : mask_o $end
+$var reg 1 ; aux_o $end
+$var reg 1 , out_valid_o $end
+$var reg 1 < out_ready_i $end
+$var reg 1 ! busy_o $end
+$var reg 1 = reg_ena_i [0:0] $end
+$var reg 1 > early_out_valid_o $end
+$var reg 48 . inp_pipe_operands_q [47:0] $end
+$var reg 3 ? inp_pipe_is_boxed_q [2:0] $end
+$var reg 3 / inp_pipe_rnd_mode_q [2:0] $end
+$var reg 4 0 inp_pipe_op_q [3:0] $end
+$var reg 1 ' inp_pipe_op_mod_q [0:0] $end
+$var reg 1 @ inp_pipe_tag_q [0:0] $end
+$var reg 1 A inp_pipe_mask_q [0:0] $end
+$var reg 1 B inp_pipe_aux_q [0:0] $end
+$var reg 1 ! inp_pipe_valid_q [0:0] $end
+$var reg 1 C inp_pipe_ready [0:0] $end
+$var reg 1 D any_operand_inf $end
+$var reg 1 E any_operand_nan $end
+$var reg 1 F signalling_nan $end
+$var reg 1 G effective_subtraction $end
+$var reg 1 H tentative_sign $end
+$var reg 1 I result_is_special $end
+$var reg 7 J exponent_a [6:0] $end
+$var reg 7 K exponent_b [6:0] $end
+$var reg 7 L exponent_c [6:0] $end
+$var reg 7 M exponent_addend [6:0] $end
+$var reg 7 N exponent_product [6:0] $end
+$var reg 7 O exponent_difference [6:0] $end
+$var reg 7 P tentative_exponent [6:0] $end
+$var reg 6 Q addend_shamt [5:0] $end
+$var reg 11 R mantissa_a [10:0] $end
+$var reg 11 S mantissa_b [10:0] $end
+$var reg 11 T mantissa_c [10:0] $end
+$var reg 22 U product [21:0] $end
+$var reg 37 V product_shifted [36:0] $end
+$var reg 37 W addend_after_shift [36:0] $end
+$var reg 11 X addend_sticky_bits [10:0] $end
+$var reg 1 Y sticky_before_add $end
+$var reg 37 Z addend_shifted [36:0] $end
+$var reg 1 [ inject_carry_in $end
+$var reg 38 \ sum_pos [37:0] $end
+$var reg 38 ] sum_neg [37:0] $end
+$var reg 1 ^ sum_carry $end
+$var reg 37 _ sum [36:0] $end
+$var reg 1 ` final_sign $end
+$var reg 1 G effective_subtraction_q $end
+$var reg 7 a exponent_product_q [6:0] $end
+$var reg 7 b exponent_difference_q [6:0] $end
+$var reg 7 c tentative_exponent_q [6:0] $end
+$var reg 6 Q addend_shamt_q [5:0] $end
+$var reg 1 Y sticky_before_add_q $end
+$var reg 37 _ sum_q [36:0] $end
+$var reg 1 d final_sign_q $end
+$var reg 3 / rnd_mode_q [2:0] $end
+$var reg 1 I result_is_special_q $end
+$var reg 1 G mid_pipe_eff_sub_q [0:0] $end
+$var reg 7 e mid_pipe_exp_prod_q [6:0] $end
+$var reg 7 f mid_pipe_exp_diff_q [6:0] $end
+$var reg 7 g mid_pipe_tent_exp_q [6:0] $end
+$var reg 6 Q mid_pipe_add_shamt_q [5:0] $end
+$var reg 1 Y mid_pipe_sticky_q [0:0] $end
+$var reg 37 _ mid_pipe_sum_q [36:0] $end
+$var reg 1 d mid_pipe_final_sign_q [0:0] $end
+$var reg 3 / mid_pipe_rnd_mode_q [2:0] $end
+$var reg 1 I mid_pipe_res_is_spec_q [0:0] $end
+$var reg 1 h mid_pipe_tag_q [0:0] $end
+$var reg 1 i mid_pipe_mask_q [0:0] $end
+$var reg 1 j mid_pipe_aux_q [0:0] $end
+$var reg 1 ! mid_pipe_valid_q [0:0] $end
+$var reg 1 k mid_pipe_ready [0:0] $end
+$var reg 25 l sum_lower [24:0] $end
+$var reg 5 m leading_zero_count [4:0] $end
+$var reg 6 n leading_zero_count_sgn [5:0] $end
+$var reg 1 o lzc_zeroes $end
+$var reg 6 p norm_shamt [5:0] $end
+$var reg 7 q normalized_exponent [6:0] $end
+$var reg 38 r sum_shifted [37:0] $end
+$var reg 12 s final_mantissa [11:0] $end
+$var reg 25 t sum_sticky_bits [24:0] $end
+$var reg 1 u sticky_after_norm $end
+$var reg 7 v final_exponent [6:0] $end
+$var reg 1 d pre_round_sign $end
+$var reg 5 w pre_round_exponent [4:0] $end
+$var reg 10 x pre_round_mantissa [9:0] $end
+$var reg 15 y pre_round_abs [14:0] $end
+$var reg 2 z round_sticky_bits [1:0] $end
+$var reg 1 { of_before_round $end
+$var reg 1 | of_after_round $end
+$var reg 1 } uf_before_round $end
+$var reg 1 ~ uf_after_round $end
+$var reg 1 "! result_zero $end
+$var reg 1 "" rounded_sign $end
+$var reg 15 "# rounded_abs [14:0] $end
+$var reg 16 "$ regular_result [15:0] $end
+$var reg 1 "% out_pipe_tag_q [0:0] $end
+$var reg 1 "& out_pipe_mask_q [0:0] $end
+$var reg 1 "' out_pipe_aux_q [0:0] $end
+$var reg 1 ! out_pipe_valid_q [0:0] $end
+$var reg 1 "( out_pipe_ready [0:0] $end
+$var reg 5 + status_o [4:0] $end
+$var reg 24 ") info_q [23:0] $end
+$var reg 16 "* operand_a [15:0] $end
+$var reg 16 "+ operand_b [15:0] $end
+$var reg 16 ", operand_c [15:0] $end
+$var reg 8 "- info_a [7:0] $end
+$var reg 8 ". info_b [7:0] $end
+$var reg 8 "/ info_c [7:0] $end
+$var reg 16 "0 special_result [15:0] $end
+$var reg 5 "1 special_status [4:0] $end
+$var reg 16 "0 special_result_q [15:0] $end
+$var reg 5 "1 special_status_q [4:0] $end
+$var reg 16 "0 mid_pipe_spec_res_q [15:0] $end
+$var reg 5 "1 mid_pipe_spec_stat_q [4:0] $end
+$var reg 5 "2 regular_status [4:0] $end
+$var reg 16 * result_d [15:0] $end
+$var reg 5 + status_d [4:0] $end
+$var reg 16 * out_pipe_result_q [15:0] $end
+$var reg 5 + out_pipe_status_q [4:0] $end
+
+$scope begin op_select $end
+$upscope $end
+
+
+$scope begin special_cases $end
+$upscope $end
+
+
+$scope begin addend_shift_amount $end
+$upscope $end
+
+
+$scope begin norm_shift_amount $end
+$upscope $end
+
+
+$scope begin small_norm $end
+$upscope $end
+
+
+$scope module i_class_inputs $end
+$var reg 48 . operands_i [47:0] $end
+$var reg 3 "3 is_boxed_i [2:0] $end
+$var reg 1 "4 gen_num_values[0].is_boxed $end
+$var reg 1 "5 gen_num_values[0].is_normal $end
+$var reg 1 "6 gen_num_values[0].is_inf $end
+$var reg 1 "7 gen_num_values[0].is_nan $end
+$var reg 1 "8 gen_num_values[0].is_signalling $end
+$var reg 1 "9 gen_num_values[0].is_quiet $end
+$var reg 1 ": gen_num_values[0].is_zero $end
+$var reg 1 "; gen_num_values[0].is_subnormal $end
+$var reg 1 "< gen_num_values[1].is_boxed $end
+$var reg 1 "= gen_num_values[1].is_normal $end
+$var reg 1 "> gen_num_values[1].is_inf $end
+$var reg 1 "? gen_num_values[1].is_nan $end
+$var reg 1 "@ gen_num_values[1].is_signalling $end
+$var reg 1 "A gen_num_values[1].is_quiet $end
+$var reg 1 "B gen_num_values[1].is_zero $end
+$var reg 1 "C gen_num_values[1].is_subnormal $end
+$var reg 1 "D gen_num_values[2].is_boxed $end
+$var reg 1 "E gen_num_values[2].is_normal $end
+$var reg 1 "F gen_num_values[2].is_inf $end
+$var reg 1 "G gen_num_values[2].is_nan $end
+$var reg 1 "H gen_num_values[2].is_signalling $end
+$var reg 1 "I gen_num_values[2].is_quiet $end
+$var reg 1 "J gen_num_values[2].is_zero $end
+$var reg 1 "K gen_num_values[2].is_subnormal $end
+$var reg 24 ") info_o [23:0] $end
+$var reg 16 "L gen_num_values[0].value [15:0] $end
+$var reg 16 "M gen_num_values[1].value [15:0] $end
+$var reg 16 "N gen_num_values[2].value [15:0] $end
+
+$scope begin gen_num_values[0].classify_input $end
+$upscope $end
+
+
+$scope begin gen_num_values[1].classify_input $end
+$upscope $end
+
+
+$scope begin gen_num_values[2].classify_input $end
+$upscope $end
+
+$upscope $end
+
+
+$scope module i_lzc $end
+$var reg 25 "O in_i [24:0] $end
+$var reg 5 m cnt_o [4:0] $end
+$var reg 1 o empty_o $end
+$var reg 125 "P gen_lzc.index_lut [124:0] $end
+$var reg 32 "Q gen_lzc.sel_nodes [31:0] $end
+$var reg 160 "R gen_lzc.index_nodes [159:0] $end
+$var reg 25 "S gen_lzc.in_tmp [24:0] $end
+$upscope $end
+
+
+$scope module i_fpnew_rounding $end
+$var reg 15 y abs_value_i [14:0] $end
+$var reg 1 d sign_i $end
+$var reg 2 z round_sticky_bits_i [1:0] $end
+$var reg 3 / rnd_mode_i [2:0] $end
+$var reg 1 G effective_subtraction_i $end
+$var reg 15 "# abs_rounded_o [14:0] $end
+$var reg 1 "" sign_o $end
+$var reg 1 "! exact_zero_o $end
+$var reg 1 "T round_up $end
+
+$scope begin rounding_decision $end
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$enddefinitions $end
+
+#0
+$dumpvars
+0D
+1E
+0(
+0G
+0,
+0!
+0o
+1d
+0{
+0'
+0)
+1I
+0"T
+0F
+0^
+x""
+x";
+x"K
+x"<
+x"=
+x">
+x[
+x"?
+x`
+x"@
+x"A
+x"B
+x"C
+xY
+x"4
+x"D
+x"5
+x"E
+xu
+x"6
+x"F
+x"7
+x"G
+x"!
+x"8
+x"H
+x|
+x"9
+x"I
+x":
+x"J
+1H
+0~
+0}
+b00000 +
+b11000101111011010101101001001110010100011000001111011100110101100010110101001001010000011100110001010010000011000100000100000 "P
+bxxxxx00000000000000011000101111010110011100000111101100010100100000110001010001100001000001100010101100000110001000001100001111000100000100000011100000001100011 "R
+b1111111000000101 "L
+b0010100011110011 "M
+b1001111011100101 "N
+b100000011000000100001011 ")
+b1101101 f
+b0011010 e
+b0011010 g
+b00001 "2
+b0111111000000000 "0
+b00000 "1
+b100111101110010100101000111100111111111000000101 .
+b100001 Q
+b0011111 J
+b0000111 M
+b0001010 K
+b0000111 L
+b1101101 O
+b1101101 b
+b0011010 N
+b0011010 a
+b0011001 v
+b100111111110 s
+b0000 0
+b0111111000000000 *
+b100 /
+b1001000011011111111001000 "S
+bx0001010111111010011111111111111 "Q
+b0001001111111101100001001 "O
+b00011 m
+b000011 n
+b010000 p
+b0011000 q
+b0000 &
+b110010011111111 y
+b0000000000000001001111111101011111100 V
+b01 z
+b110010011111111 "#
+b100 %
+b0000000000000001001111111101100001001 _
+b00000000000000001001111111101100001001 \
+b10011111111011000010010000000000000000 r
+b1100001001000000000000000 t
+bxxxxxxxxxxx S
+bxxxxxxxxxxxxxxxx "$
+bxxxxxxxxxxx T
+bxxxxxxxxxxxxxxxx $
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx W
+bxxxxxxxxxxxxxxxxxxxxxx U
+bxxxxxxxxxxxxxxxx #
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Z
+bxxxxxxxxxxxxxxxx "*
+bxxxxxxxxxxxxxxxx "
+bxxxxxxxxxxxxxxxx "+
+bxxxxxxxxxxxxxxxx ",
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ]
+bxxxxxxxx "-
+bxxxxxxxxxxxxxxxxxxxxxxxxx l
+bxxxxxxxx ".
+bxxxxxxxxxx x
+bxxxxxxxx "/
+bxxxxxxxxxxx X
+bxxxxx w
+bxxxxxxxxxxx R
+b0011010 P
+b0011010 c
+b111 "3
+1"(
+0"'
+1"&
+0"%
+1k
+0j
+1i
+0h
+1C
+0B
+1A
+0@
+b111 ?
+0>
+0=
+1<
+0;
+1:
+09
+18
+07
+16
+05
+14
+03
+b111 2
+11
+1-
+$end
+1""
+b1110010011111111 "$
+b0000000000000000000000000000000001101 Z
+0[
+1`
+b0000000000000000000000000000000001101 W
+b11111111111111110110000000010100010001 ]
+b0001001111111101100001001 l
+b0011111111 x
+1u
+b11001010000 X
+1Y
+b11001 w
+0"!
+0|
+b01000000101 R
+b10011110011 S
+b11011100101 T
+b0010011111111010111111 U
+b1111111000000101 "*
+b0010100011110011 "+
+b1001111011100101 ",
+b00001011 "-
+b10000001 ".
+b10000001 "/
+1"4
+0"5
+0"6
+1"7
+0"8
+1"9
+0":
+0";
+1"<
+1"=
+0">
+0"?
+0"@
+0"A
+0"B
+0"C
+1"D
+1"E
+0"F
+0"G
+0"H
+0"I
+0"J
+0"K
+b1001111011100101 $
+b0010100011110011 #
+b1111111000000101 "
+#5
+1(
+#10
+0(
+#15
+1(
+#20
+0(
+#25
+1(
+#26
+1)
+1!
+1,
+#30
+0(
+#35
+1(
+0!
+0,
+#40
+0(
+#45
+1(
+#50
+0(
+#55
+1(
+#60
+0(
+#65
+1(
+#70
+0(
+#75
+1(
+#80
+0(
+#85
+1(

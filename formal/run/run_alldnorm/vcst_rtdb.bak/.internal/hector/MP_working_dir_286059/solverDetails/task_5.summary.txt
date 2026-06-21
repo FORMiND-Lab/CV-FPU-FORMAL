@@ -1,0 +1,8 @@
+Number of equivalent pairs found
+--------------------------------
+
+
+
+Listing of equivalent pairs
+---------------------------
+

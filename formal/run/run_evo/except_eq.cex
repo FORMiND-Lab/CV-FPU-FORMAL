@@ -1,0 +1,210 @@
+Inputs in phase 0
+Inputs in phase 1
+  impl_go_in 1'h1 0 1
+  spec_rounding_mode_in 8'h00 0 8
+  impl_rounding_mode_in 3'h0 0 3
+  spec_a0_in 48'h780000000000 0 48
+  impl_a0_in 48'h780000000000 0 48
+  spec_b0_in 48'h780000000000 0 48
+  impl_b0_in 48'h780000000000 0 48
+  spec_a1_in 48'h47a82db7fff1 0 48
+  impl_a1_in 48'h47a82db7fff1 0 48
+  spec_b1_in 48'h4bfd309f90a3 0 48
+  impl_b1_in 48'h4bfd309f90a3 0 48
+  spec_a2_in 48'h4282e7508b13 0 48
+  impl_a2_in 48'h4282e7508b13 0 48
+  spec_b2_in 48'h65058feb0bff 0 48
+  impl_b2_in 48'h65058feb0bff 0 48
+  spec_a3_in 48'h65f86dfe0aac 0 48
+  impl_a3_in 48'h65f86dfe0aac 0 48
+  spec_b3_in 48'h2ab837c078f8 0 48
+  impl_b3_in 48'h2ab837c078f8 0 48
+Simulating phase 0
+  testbench.impl_exceptions_out 5'hXX NONE
+  testbench.spec_exceptions_out 8'hXX NONE
+  testbench.impl_clock_in 1'h1 NONE
+  testbench.spec__clk_in 1'h1 NONE
+  testbench.impl.dotp_status 5'hXX NONE
+  testbench.impl.exceptions 5'hXX NONE
+  testbench.impl.dotp_in_ready 1'h1 NONE
+  testbench.impl.clock 1'h1 NONE
+  testbench.impl.resetN 1'h1 NONE
+  testbench.spec.softfloat_detectTininess 8'h01 NONEREG
+  testbench.spec.softfloat_exceptionFlags 8'h00 NONEREG
+  testbench.spec.extF80_roundingPrecision 8'h50 NONEREG
+  testbench.spec.softfloat_roundingMode 8'h00 NONEREG
+  testbench.spec.softfloat_countLeadingZeros8 2048'h00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010102020202020202020202020202020202020202020202020202020202020202020303030303030303030303030303030304040404040404040505050506060708 NONEREG
+  testbench.spec.a0 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.b0 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.a1 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.b1 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.a2 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.b2 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.a3 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.b3 64'h0000xxxxxxxxxxxx NONEREG
+  testbench.spec.exceptions 8'hXX OUTPUT
+  testbench.spec._clk 1'h1 INPUT
+  testbench.impl.i_dotp4.tag_o 1'h0 NONE
+  testbench.impl.i_dotp4.aux_o 1'h0 NONE
+  testbench.impl.i_dotp4.mask_o 1'h1 NONE
+  testbench.impl.i_dotp4.busy_o 1'h0 NONE
+  testbench.impl.i_dotp4.status_normal 5'h0X NONE
+  testbench.impl.i_dotp4.status_comb 5'hXX NONE
+  testbench.impl.i_dotp4.status_o 5'hXX NONE
+  testbench.impl.i_dotp4.tag_i 1'h0 NONE
+  testbench.impl.i_dotp4.aux_i 1'h0 NONE
+  testbench.impl.i_dotp4.mask_i 1'h1 NONE
+  testbench.impl.i_dotp4.out_ready_i 1'h1 NONE
+  testbench.impl.i_dotp4.in_ready_o 1'h1 NONE
+  testbench.impl.i_dotp4.clk_i 1'h1 NONE
+  testbench.impl.i_dotp4.rst_ni 1'h1 NONE
+  testbench.impl.i_dotp4.flush_i 1'h0 NONE
+  testbench.impl.i_dotp4.reg_ena_i 1'h0 NONE
+  testbench.impl.i_dotp4.stage2_align.unnamed$$_1.unnamed$$_2.unnamed$$_3.padded 92'hxxxxxxxxxxxxxxxxxxxx000 NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.sel_nodes 128'h0000XxxxxxxxxxxxX0XxxxxxXXxxXxXx NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.index_nodes 896'h0000000000000000000000000000000005XbX5XaXXaX3X6XX9X1X2XX8XfXeXX7XdXaXX6XbX6XX5X9X2XX4X7XeXX3X5XaXX2X3X6XX1X1X2XX0X0000000000000002XXXaX3XXXX8XfXXXX6XbXXXX4X7XXXX2X3XXXX0X000000XXXXXX8XXXXXX4XXXXXX0X000XxXXXXXXxXX0XxXxXxXXxxx NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.gen_tree.idx_tmp 896'h0000000000000000000000000000000005XbX5XaXXaX3X6XX9X1X2XX8XfXeXX7XdXaXX6XbX6XX5X9X2XX4X7XeXX3X5XaXX2X3X6XX1X1X2XX0X0000000000000002XXXaX3XXXX8XfXXXX6XbXXXX4X7XXXX2X3XXXX0X000000XXXXXX8XXXXXX4XXXXXX0X000XxXXXXXXxXX0XxXxXxXXxxx NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.gen_tree.idx_lut 644'hb76acd8af5aad4a74a8d09f3a6cc972a4c88f1a2c4870a0c07ef9ebc76e9cb86ed9ab466c98b05eb96ac56a94a84e992a446890a03e78e9c3668c982e58a9426488901e3868c16284880e182840608080 NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.gen_tree.sel_tmp 128'h0000XxxxxxxxxxxxX0XxxxxxXXxxXxXx NONE
+  testbench.info.phase 32'h00000000 NONE
+Simulating phase 1
+  testbench.impl_result_out 64'h450225e21f5c13dc NONE
+  testbench.impl_exceptions_out 5'h01 NONE
+  testbench.impl_valid_out 1'h1 NONE
+  testbench.spec_result_out 64'h4e10000000000000 NONE
+  testbench.spec_exceptions_out 8'h00 NONE
+  testbench.impl_a0_in 48'h780000000000 INPUT
+  testbench.impl_a1_in 48'h47a82db7fff1 INPUT
+  testbench.impl_a2_in 48'h4282e7508b13 INPUT
+  testbench.impl_a3_in 48'h65f86dfe0aac INPUT
+  testbench.impl_b0_in 48'h780000000000 INPUT
+  testbench.impl_b1_in 48'h4bfd309f90a3 INPUT
+  testbench.impl_b2_in 48'h65058feb0bff INPUT
+  testbench.impl_b3_in 48'h2ab837c078f8 INPUT
+  testbench.impl_clock_in 1'h0 NONE
+  testbench.impl_go_in 1'h1 INPUT
+  testbench.impl_rounding_mode_in 3'h0 INPUT
+  testbench.spec__clk_in 1'h0 NONE
+  testbench.spec_a0_in 48'h780000000000 INPUT
+  testbench.spec_a1_in 48'h47a82db7fff1 INPUT
+  testbench.spec_a2_in 48'h4282e7508b13 INPUT
+  testbench.spec_a3_in 48'h65f86dfe0aac INPUT
+  testbench.spec_b0_in 48'h780000000000 INPUT
+  testbench.spec_b1_in 48'h4bfd309f90a3 INPUT
+  testbench.spec_b2_in 48'h65058feb0bff INPUT
+  testbench.spec_b3_in 48'h2ab837c078f8 INPUT
+  testbench.spec_rounding_mode_in 8'h00 INPUT
+  testbench.impl.b3 48'h2ab837c078f8 NONE
+  testbench.impl.b2 48'h65058feb0bff NONE
+  testbench.impl.b1 48'h4bfd309f90a3 NONE
+  testbench.impl.b0 48'h780000000000 NONE
+  testbench.impl.a3 48'h65f86dfe0aac NONE
+  testbench.impl.a2 48'h4282e7508b13 NONE
+  testbench.impl.a1 48'h47a82db7fff1 NONE
+  testbench.impl.a0 48'h780000000000 NONE
+  testbench.impl.rounding_mode 3'h0 NONE
+  testbench.impl.dotp_rm 3'h0 NONE
+  testbench.impl.dotp_result 64'h450225e21f5c13dc NONE
+  testbench.impl.result 64'h450225e21f5c13dc NONE
+  testbench.impl.dotp_status 5'h01 NONE
+  testbench.impl.exceptions 5'h01 NONE
+  testbench.impl.go 1'h1 NONE
+  testbench.impl.dotp_in_valid 1'h1 NONE
+  testbench.impl.dotp_out_valid 1'h1 NONE
+  testbench.impl.valid 1'h1 NONE
+  testbench.impl.clock 1'h0 NONE
+  testbench.spec.rounding_mode 8'h00 INPUT
+  testbench.spec.rounding_mode 8'h00 NONEREG
+  testbench.spec.a0 48'h780000000000 INPUT
+  testbench.spec.a0 64'h0000780000000000 NONEREG
+  testbench.spec.b0 48'h780000000000 INPUT
+  testbench.spec.b0 64'h0000780000000000 NONEREG
+  testbench.spec.a1 48'h47a82db7fff1 INPUT
+  testbench.spec.a1 64'h000047a82db7fff1 NONEREG
+  testbench.spec.b1 48'h4bfd309f90a3 INPUT
+  testbench.spec.b1 64'h00004bfd309f90a3 NONEREG
+  testbench.spec.a2 48'h4282e7508b13 INPUT
+  testbench.spec.a2 64'h00004282e7508b13 NONEREG
+  testbench.spec.b2 48'h65058feb0bff INPUT
+  testbench.spec.b2 64'h000065058feb0bff NONEREG
+  testbench.spec.a3 48'h65f86dfe0aac INPUT
+  testbench.spec.a3 64'h000065f86dfe0aac NONEREG
+  testbench.spec.b3 48'h2ab837c078f8 INPUT
+  testbench.spec.b3 64'h00002ab837c078f8 NONEREG
+  testbench.spec.result 64'h4e10000000000000 OUTPUT
+  testbench.spec.exceptions 8'h00 OUTPUT
+  testbench.spec._clk 1'h0 INPUT
+  testbench.impl.i_dotp4.extension_bit_o 1'h0 NONE
+  testbench.impl.i_dotp4.early_out_valid_o 1'h1 NONE
+  testbench.impl.i_dotp4.b3_i 48'h2ab837c078f8 NONE
+  testbench.impl.i_dotp4.b2_i 48'h65058feb0bff NONE
+  testbench.impl.i_dotp4.b1_i 48'h4bfd309f90a3 NONE
+  testbench.impl.i_dotp4.b0_i 48'h780000000000 NONE
+  testbench.impl.i_dotp4.zero_b 4'h0 NONE
+  testbench.impl.i_dotp4.a3_i 48'h65f86dfe0aac NONE
+  testbench.impl.i_dotp4.a2_i 48'h4282e7508b13 NONE
+  testbench.impl.i_dotp4.a1_i 48'h47a82db7fff1 NONE
+  testbench.impl.i_dotp4.a0_i 48'h780000000000 NONE
+  testbench.impl.i_dotp4.inf_a 4'h0 NONE
+  testbench.impl.i_dotp4.zero_a 4'h0 NONE
+  testbench.impl.i_dotp4.inf_b 4'h0 NONE
+  testbench.impl.i_dotp4.nan_a 4'h0 NONE
+  testbench.impl.i_dotp4.nan_b 4'h0 NONE
+  testbench.impl.i_dotp4.any_nan 1'h0 NONE
+  testbench.impl.i_dotp4.result_nan 1'h0 NONE
+  testbench.impl.i_dotp4.any_inf 1'h0 NONE
+  testbench.impl.i_dotp4.result_inf 1'h0 NONE
+  testbench.impl.i_dotp4.s_a 4'h0 NONE
+  testbench.impl.i_dotp4.s_b 4'h0 NONE
+  testbench.impl.i_dotp4.result_inf_sign 1'h0 NONE
+  testbench.impl.i_dotp4.prod_sign 4'h0 NONE
+  testbench.impl.i_dotp4.e_a 32'hcb858ff0 NONE
+  testbench.impl.i_dotp4.e_b 32'h55ca97f0 NONE
+  testbench.impl.i_dotp4.exp_prod 36'h50b414f61 NONE
+  testbench.impl.i_dotp4.m_a 160'hf86dfe0aac82e7508b13a82db7fff18000000000 NONE
+  testbench.impl.i_dotp4.m_b 160'hb837c078f8858feb0bfffd309f90a38000000000 NONE
+  testbench.impl.i_dotp4.prod 320'hb2c5290122ac981af6a0444bc43eb7d326a558eda655203ddb3ec2ce867340000000000000000000 NONE
+  testbench.impl.i_dotp4.aligned 368'h000000000001658a5202455444bc43eb7d326a558ed0000000000000532a901eed9f600000000000000000000000 NONE
+  testbench.impl.i_dotp4.sum_wide 93'h0444bc43eb827b6bfc9dce4b NONE
+  testbench.impl.i_dotp4.abs_sum 92'h444bc43eb827b6bfc9dce4b NONE
+  testbench.impl.i_dotp4.lzc_empty 1'h0 NONE
+  testbench.impl.i_dotp4.final_sign 1'h0 NONE
+  testbench.impl.i_dotp4.max_exp 9'h0d0 NONE
+  testbench.impl.i_dotp4.lzc_result 7'h01 NONE
+  testbench.impl.i_dotp4.rnd_mode_i 3'h0 NONE
+  testbench.impl.i_dotp4.result_normal 64'h450225e21f5c13dc NONE
+  testbench.impl.i_dotp4.result_comb 64'h450225e21f5c13dc NONE
+  testbench.impl.i_dotp4.result_o 64'h450225e21f5c13dc NONE
+  testbench.impl.i_dotp4.status_normal 5'h01 NONE
+  testbench.impl.i_dotp4.status_comb 5'h01 NONE
+  testbench.impl.i_dotp4.status_o 5'h01 NONE
+  testbench.impl.i_dotp4.in_valid_i 1'h1 NONE
+  testbench.impl.i_dotp4.out_valid_o 1'h1 NONE
+  testbench.impl.i_dotp4.clk_i 1'h0 NONE
+  testbench.impl.i_dotp4.signed_aligned 372'h000000000000b2c5290122a9112f10fadf4c9a9563b40000000000000a655203ddb3ec00000000000000000000000 NONE
+  testbench.impl.i_dotp4.sticky 368'h93035ed4000000000000000000000000000000000000001674339800000000000000000000000000000000000000 NONE
+  testbench.impl.i_dotp4.sub_a 4'h0 NONE
+  testbench.impl.i_dotp4.sub_b 4'h0 NONE
+  testbench.impl.i_dotp4.stage1_multiply.unnamed$$_0.unnamed$$_1.ea 8'hcb NONE
+  testbench.impl.i_dotp4.stage1_multiply.unnamed$$_0.unnamed$$_1.eb 8'h55 NONE
+  testbench.impl.i_dotp4.stage1_multiply.unnamed$$_0.unnamed$$_1.ma 40'hf86dfe0aac NONE
+  testbench.impl.i_dotp4.stage1_multiply.unnamed$$_0.unnamed$$_1.mb 40'hb837c078f8 NONE
+  testbench.impl.i_dotp4.stage2_align.unnamed$$_1.unnamed$$_2.shift_amt 32'h0000002f NONE
+  testbench.impl.i_dotp4.stage2_align.unnamed$$_1.unnamed$$_2.unnamed$$_3.padded 92'hb2c5290122ac981af6a0000 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.norm_exp 13'h0450 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.of_before_round 1'h0 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.uf_before_round 1'h0 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.norm_mantissa 92'h8897887d704f6d7f93b9c96 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.round_bit 1'h1 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.sticky_bit 1'h1 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.round_up 1'h1 NONE
+  testbench.impl.i_dotp4.stage5_normalize_round.rounded_man 53'h0225e21f5c13dc NONE
+  testbench.impl.i_dotp4.i_lzc.in_i 92'h444bc43eb827b6bfc9dce4b NONE
+  testbench.impl.i_dotp4.i_lzc.empty_o 1'h0 NONE
+  testbench.impl.i_dotp4.i_lzc.cnt_o 7'h01 NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.in_tmp 92'hd273b93fd6de41d7c23d222 NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.sel_nodes 128'h00001bbefff3f2ea803fffff87ff9fbf NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.index_nodes 896'h0000000000000000000000000000000005ab15ead2a13e64b911e24380f9e3a70d9ab260b96aa529d2224078e1a325ca93203860b121c283020000000000000002c55a13244480f1c3560b55244070d1520304850200000016284880e182a4068809020005080c101002020200300081 NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.gen_tree.idx_tmp 896'h0000000000000000000000000000000005ab15ead2a13e64b911e24380f9e3a70d9ab260b96aa529d2224078e1a325ca93203860b121c283020000000000000002c55a13244480f1c3560b55244070d1520304850200000016284880e182a4068809020005080c101002020200300081 NONE
+  testbench.impl.i_dotp4.i_lzc.gen_lzc.gen_tree.sel_tmp 128'h00001bbefff3f2ea803fffff87ff9fbf NONE
+  testbench.info.phase 32'h00000001 NONE

@@ -1,0 +1,22 @@
+rc file Version 1.0
+
+[Design]
+COMPILE_PATH=/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/run/fma_mut_align_sign_r1
+VCS_HOME=/eda/synopsys/vc_static/W-2024.09-SP1/hector/simon
+VERDI_HOME=/eda/synopsys/vc_static/W-2024.09-SP1/verdi
+SystemC=FALSE
+UUM=TRUE
+KDB=TRUE
+USE_NOVAS_HOME=FALSE
+COSIM=FALSE
+ENV="SYNOPSYS_SIM_SETUP=/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/run/fma_mut_align_sign_r1/./vcst_rtdb/.internal/hector/impl_compile//sim.setup" 
+TOP=fma_hector_wrap_fp16 
+ELAB=TRUE
+COMMON_ELAB=TRUE
+SIMV_WRAPPER=FALSE
+[Value]
+WREALX=ffff534e50535f58
+WREALZ=ffff534e50535f5a
+
+[CompInfo]
+FLOW_OPTS=-kdb=common_elab 

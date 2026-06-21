@@ -1,0 +1,7 @@
+../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv
+../../../third_party/cvfpu/common_cells/src/lzc.sv
+../../../third_party/cvfpu/fpnew_classifier.sv
+../../../third_party/cvfpu/fpnew_fma.sv
+../../../third_party/cvfpu/fpnew_pkg.sv
+../../../third_party/cvfpu/fpnew_rounding.sv
+../../rtl/fma_hector_wrap_fp16.sv

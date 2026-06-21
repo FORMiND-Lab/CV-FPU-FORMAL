@@ -1,0 +1,12 @@
+Number of equivalent pairs found
+--------------------------------
+
+solve outputs                  0
+
+
+Listing of equivalent pairs
+---------------------------
+
+solve outputs            
+-------------------------
+

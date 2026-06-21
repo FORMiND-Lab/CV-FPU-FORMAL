@@ -1,0 +1,4 @@
+formal/run/*/vcst_rtdb/
+formal/run/*/*.log
+formal/run/*/host.qsub
+**/__pycache__/

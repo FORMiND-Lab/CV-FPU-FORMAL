@@ -1,0 +1,6 @@
+Command exited with non-zero status 237
+{"vcs1":{"timestamp_begin":1782014220.644210074, "rt":0.07, "ut":0.04, "st":0.02}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1782014220.090810472}
+{"VCS_COMP_START_TIME": 1782014220.453148838}
+{"VCS_COMP_END_TIME": 1782014220.749956089}
+{"vcs1": {"peak_mem": 452708}}

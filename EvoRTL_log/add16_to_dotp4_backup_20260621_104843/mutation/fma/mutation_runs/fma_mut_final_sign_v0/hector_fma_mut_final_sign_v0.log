@@ -1,0 +1,248 @@
+[HEADER]
+case:            fma_mut_final_sign_v0
+tcl_script:      /home/zhangyang/workspace/eda/cosim_ref/formal/run/run_add16/command_script_add16.tcl
+run_dir(host):   /home/zhangyang/workspace/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_final_sign_v0/run/fma_mut_final_sign_v0
+run_dir(docker): /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_final_sign_v0/run/fma_mut_final_sign_v0
+top_impl:        fma_hector_wrap_fp16
+timeout:         3600s
+workers:         32
+deep_trace:      False
+[COMMAND]
+docker exec eda-hector bash -lc cd /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_final_sign_v0/run/fma_mut_final_sign_v0 && vcf -fmode DPV -batch -f /home/eda/cosim_ref/formal/run/run_add16/command_script_add16.tcl -y "make; run_main; source /home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_final_sign_v0/run/fma_mut_final_sign_v0/_extract_trace.tcl"
+[OUTPUT]
+error: process ID out of range
+
+Usage:
+ ps [options]
+
+ Try 'ps --help <simple|list|output|threads|misc|all>'
+  or 'ps --help <s|l|o|t|m|a>'
+ for additional help text.
+
+For more details see ps(1).
+error: process ID out of range
+
+Usage:
+ ps [options]
+
+ Try 'ps --help <simple|list|output|threads|misc|all>'
+  or 'ps --help <s|l|o|t|m|a>'
+ for additional help text.
+
+For more details see ps(1).
+Authorization required, but no authorization protocol specified
+[01m[31mNote:[0m DISPLAY is not valid, GUI view commands are disabled.
+
+                                   VC Static 
+
+               Version W-2024.09-SP1 for linux64 - Dec 02, 2024
+
+                    Copyright (c) 2010 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+vcf> [2026-06-21 02:44:35 UTC] License feature checked out: VC-FORMAL-DPV-BASE-SH
+[2026-06-21 02:44:35 UTC] License feature checked out: Hector
+INFO: Storing temporary files in directory '/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_final_sign_v0/run/fma_mut_final_sign_v0/vcst_rtdb/.internal/hector'.
+vcf> set _hector_comp_use_new_flow true
+true
+set _hector_softfloat_version custom
+custom
+set _label "FP16 ADD"
+FP16 ADD
+set_hector_multiple_solve_scripts true
+true
+set _label "FP16 ADD"
+FP16 ADD
+set_hector_multiple_solve_scripts_list {orch_multipliers orch_custom_fma}
+orch_multipliers orch_custom_fma
+proc compile_spec {} {
+    create_design -name spec -top hector_wrapper
+    cppan -I../../../third_party/softfloat/include \
+          -I../../../third_party/softfloat/source/RISCV \
+          ../../spec/add_spec_fp16.cpp \
+          ../../../third_party/softfloat/source/f16_add.c \
+          ../../../third_party/softfloat/source/s_addMagsF16.c \
+          ../../../third_party/softfloat/source/s_subMagsF16.c \
+          ../../../third_party/softfloat/source/s_roundPackToF16.c \
+          ../../../third_party/softfloat/source/s_normRoundPackToF16.c \
+          ../../../third_party/softfloat/source/s_normSubnormalF16Sig.c \
+          ../../../third_party/softfloat/source/s_shortShiftRightJam64.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam32.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam64.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros64.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros32.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros16.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros8.c \
+          ../../../third_party/softfloat/source/RISCV/s_propagateNaNF16UI.c \
+          ../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c \
+          ../../../third_party/softfloat/source/softfloat_state.c
+    compile_design spec
+}
+proc compile_impl {} {
+    create_design -name impl -top fma_hector_wrap_fp16 -clock clock -reset resetN -negReset
+    vcs -sverilog \
+        +incdir+../../../third_party/cvfpu/common_cells/include \
+        ../../../third_party/cvfpu/fpnew_pkg.sv \
+        ../../../third_party/cvfpu/fpnew_classifier.sv \
+        ../../../third_party/cvfpu/fpnew_rounding.sv \
+        ../../../third_party/cvfpu/fpnew_fma.sv \
+        ../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv \
+        ../../../third_party/cvfpu/common_cells/src/lzc.sv \
+        ../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv \
+        ../../rtl/fma_hector_wrap_fp16.sv
+    compile_design impl
+}
+proc ual_main {} {
+    assume impl.go(1) == 1
+    map_by_name -inputs -specphase 1 -implphase 1
+    assume spec.rounding_mode(1) < 5
+    assume impl.op_i(1) == 2
+    assume impl.op_mod_i(1) == 0
+    set_hector_check_array_bounds false
+    set_hector_check_excess_shift false
+    lemma result_eq = spec.result(1) == impl.result(1)
+    lemma except_eq = spec.exceptions(1) == impl.exceptions(1)
+    set_resource_limit 36000
+}
+proc case_split_fma16 {} {
+    caseSplitStrategy basic
+    caseBegin A_inf_NaN
+    caseAssume (spec.multiplier(1)[14:10] == 5'h1f)
+    caseBegin B_inf_NaN
+    caseAssume (spec.multiplicand(1)[14:10] == 5'h1f)
+    caseBegin C_inf_NaN
+    caseAssume (spec.addend(1)[14:10] == 5'h1f)
+    caseBegin norm_norm_norm
+    caseAssume (spec.multiplier(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h1f)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h1f)
+    caseAssume (spec.addend(1)[14:10] != 5'h00)
+    caseAssume (spec.addend(1)[14:10] != 5'h1f)
+    caseBegin A_dnorm
+    caseAssume (spec.multiplier(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h1f)
+    caseAssume (spec.addend(1)[14:10] != 5'h00)
+    caseAssume (spec.addend(1)[14:10] != 5'h1f)
+    caseEnumerate adn1 -expr spec.multiplier[9:0] -parent A_dnorm -type leading1
+    caseBegin B_dnorm
+    caseAssume (spec.multiplicand(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h1f)
+    caseAssume (spec.addend(1)[14:10] != 5'h00)
+    caseAssume (spec.addend(1)[14:10] != 5'h1f)
+    caseEnumerate bdn1 -expr spec.multiplicand[9:0] -parent B_dnorm -type leading1
+    caseBegin C_dnorm
+    caseAssume (spec.addend(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h1f)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h1f)
+    caseEnumerate cdn1 -expr spec.addend[9:0] -parent C_dnorm -type leading1
+    caseBegin AB_dnorm
+    caseAssume (spec.multiplier(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] == 5'h00)
+    caseAssume (spec.addend(1)[14:10] != 5'h00)
+    caseAssume (spec.addend(1)[14:10] != 5'h1f)
+    caseBegin BC_dnorm
+    caseAssume (spec.multiplicand(1)[14:10] == 5'h00)
+    caseAssume (spec.addend(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplier(1)[14:10] != 5'h1f)
+    caseEnumerate bcdn -expr spec.multiplicand[9:0] -parent BC_dnorm -type leading1
+    caseBegin AC_dnorm
+    caseAssume (spec.multiplier(1)[14:10] == 5'h00)
+    caseAssume (spec.addend(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] != 5'h1f)
+    caseEnumerate acdn -expr spec.multiplier[9:0] -parent AC_dnorm -type leading1
+    caseBegin ABC_dnorm
+    caseAssume (spec.multiplier(1)[14:10] == 5'h00)
+    caseAssume (spec.multiplicand(1)[14:10] == 5'h00)
+    caseAssume (spec.addend(1)[14:10] == 5'h00)
+    caseEnumerate abcdn -expr spec.multiplier[9:0] -parent ABC_dnorm -type leading1
+}
+proc make {} {
+    compile_spec
+    compile_impl
+    compose
+}
+proc run_main {} {
+    global _label
+    set_host_file "host.qsub"
+    set_user_assumes_lemmas_procedure "ual_main"
+    set_hector_case_splitting_procedure "case_split_fma16"
+    set_fml_var orch_distrib 16
+    set orch_solve_outputs_effort 2
+    puts "=== Starting $_label proof ==="
+    set t0 [clock seconds]
+    solveNB p
+    proofwait p
+    set t1 [clock seconds]
+    puts "=== $_label elapsed: [expr {$t1-$t0}] seconds ==="
+    listlemmas
+    listproofs
+}
+INFO: Starting  compile_design spec
+The language for design 'spec' given or determined to be 'c++' language.
+[2026-06-21 02:44:35 UTC] License feature checked out: VC-FORMAL-DPV-CPP11
+Info CC-001: Compiling file '../../spec/add_spec_fp16.cpp' ... error
+--------------------------------------------------------------------------------
+hclang++: error: no such file or directory: '../../spec/add_spec_fp16.cpp'
+hclang++: error: no input files
+--------------------------------------------------------------------------------
+INFO: Finished  compile_design spec    (0  sec)
+[0;3[1mERROR: compile_design failed[[0m
+INFO: Starting  compile_design impl
+The language for design 'impl' given or determined to be 'sverilog' language.
+Error-[SFCOR] Source file cannot be opened
+  Source file "../../../third_party/cvfpu/fpnew_pkg.sv" cannot be opened for 
+  reading due to 'No such file or directory'.
+  Please fix above issue and compile again.
+  
+  
+1 error
+CPU time: .065 seconds to compile
+Error occured when compiling the design.
+[0;3[1m*** Error RTL-002: Execution of Simon RTL frontend failed.[[0m
+INFO: Finished  compile_design impl    (0  sec)
+[0;3[1mERROR: compile_design failed[[0m
+INFO: Starting  compose 
+Error: No specification design 'spec' found.
+  If there is no specification design, please use -nospec. 
+INFO: Finished  compose   (0 sec) 
+[0;3[1mERROR: compose command failed.[[0m
+=== Starting FP16 ADD proof ===
+INFO: Using solve script "".
+INFO: Reading DFG from file "all.dfg".
+ERROR(solveMP_base): Error occured when reading the DFG.
+  Please check that you compiled the designs and ran "compose" command.
+[0;3[1mERROR: Please use the proofwait command after solveNB or gen_proof[[0m
+=== FP16 ADD elapsed: 0 seconds ===
+[0;3[1m*** Error IND-001: Command can only be used while proof is in progress.[[0m
+Use the 'proof' command to start a proof.
+No proofs exist.
+All lemmas proven, no traces to extract.
+[0;3[1mERROR: Please use the proofwait command after solveNB or gen_proof[[0m
+-1
+=======================================================
+Total Time(S)  :4.17
+CPU Time(S)    :1.42
+Peak Memory(MB):1241
+=======================================================
+[STATUS]
+VERIFICATION FAILED

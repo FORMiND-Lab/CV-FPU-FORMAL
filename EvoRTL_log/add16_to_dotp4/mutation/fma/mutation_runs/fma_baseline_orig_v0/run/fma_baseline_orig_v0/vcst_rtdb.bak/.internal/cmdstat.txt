@@ -1,0 +1,32 @@
+
+
+### configure_tag	Num_calls 1	Total_time 0.01675	Total_CpuTime 0.02	Total malloc-M 5
+1	File:/eda/synopsys/vc_static/W-2024.09-SP1/auxx/monet/tcl/merge_commands.tcl::0	Time:0.01675	CpuTime:0.02	 Malloc-MB:5
+
+### create_proc_command	Num_calls 242	Total_time 0.008096	Total_CpuTime 0	Total malloc-M 1
+
+### fv_update_command_consistency_flow	Num_calls 1	Total_time 0.000499	Total_CpuTime 0	Total malloc-M 0
+
+### get_message_db_ptr	Num_calls 1	Total_time 7e-06	Total_CpuTime 0	Total malloc-M 0
+
+### get_report_db_ptr	Num_calls 1	Total_time 7e-06	Total_CpuTime 0	Total malloc-M 0
+
+### ihec	Num_calls 3	Total_time 5.13999	Total_CpuTime 0.01	Total malloc-M 1
+1	Shell:	Time:4.92909	CpuTime:0.00	 Malloc-MB:1
+2	Shell:	Time:0.210772	CpuTime:0.01	 Malloc-MB:0
+
+ ****************************Shell commands Recording************************
+MasterSourceFile /home/eda/cosim_ref/formal/run/run_add16/command_script_add16.tcl
+
+
+ ****************************ThreadTask Recording************************
+Thread: CommonMgr Time: 0(s) Mem: 0(KB) MaxSize: 0
+
+
+ ****************************ProcessTask Recording************************
+
+ Task : /eda/synopsys/vc_static/W-2024.09-SP1/hector/linux64/bin/scv
+ args: scv,-script,/eda/synopsys/vc_static/W-2024.09-SP1/auxx/monet/tcl/hector_vsi_init.tcl,-session,/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_baseline_orig_v0/run/fma_baseline_orig_v0/vcst_rtdb/.internal/hector,-vcfMsg,-vcfLic
+ file:  line: 0
+ Start Time: 1.15902, 0.72
+ End Time: 0, 0

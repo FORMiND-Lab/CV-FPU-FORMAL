@@ -1,0 +1,46 @@
+<solveRoot>
+  <tcl_command>
+    <cname>cmp_solve_init</cname>
+    <gstats>
+      <name>solve init - all outputs</name>
+      <gsitem>
+        <node-type>max output level</node-type>
+        <all>7</all>
+        <spec>2</spec>
+        <impl>2</impl>
+        <both>0</both>
+        <constr>7</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>all nodes</node-type>
+        <all>21</all>
+        <spec>3</spec>
+        <impl>3</impl>
+        <both>1</both>
+        <constr>16</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>extractNodes</node-type>
+        <all>2</all>
+        <spec>0</spec>
+        <impl>0</impl>
+        <both>0</both>
+        <constr>2</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <gsitem>
+        <node-type>constantNodes</node-type>
+        <all>4</all>
+        <spec>1</spec>
+        <impl>1</impl>
+        <both>1</both>
+        <constr>3</constr>
+        <olap>0</olap>
+        <none>0</none>
+      </gsitem>
+      <group>

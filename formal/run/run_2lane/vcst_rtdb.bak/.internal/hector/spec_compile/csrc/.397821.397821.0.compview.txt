@@ -1,0 +1,5 @@
+{"comelab":{"timestamp_begin":1781953229.769221815, "rt":0.42, "ut":0.22, "st":0.25}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1781953229.550629211}
+{"VCS_COMP_START_TIME": 1781953229.550629211}
+{"VCS_COMP_END_TIME": 1781953230.232813182}
+{"VCS_USER_OPTIONS": "specmodule -o ./vcst_rtdb/.internal/hector/spec_compile//simv -Mdir=./vcst_rtdb/.internal/hector/spec_compile//csrc -q -C -scm ./vcst_rtdb/.internal/hector/spec_compile//svi.xml -Xmonet -error=ELW_UNBOUND -error=SM_IGN_CDE -full64 -Xvcstatic_extns=1"}

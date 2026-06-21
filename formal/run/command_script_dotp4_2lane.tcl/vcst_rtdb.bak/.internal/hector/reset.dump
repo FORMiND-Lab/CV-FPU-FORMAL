@@ -1,0 +1,317 @@
+$date
+    Sun Jun 21 03:56:58 2026
+$end
+$version
+    Synopsys
+$end
+
+$scope module testbench $end
+$var wire 48 # b3_IN [47:0] $end
+$var wire 48 $ b2_IN [47:0] $end
+$var wire 48 % b1_IN [47:0] $end
+$var wire 48 & b0_IN [47:0] $end
+$var wire 48 ' a3_IN [47:0] $end
+$var wire 48 ( a2_IN [47:0] $end
+$var wire 48 ) a1_IN [47:0] $end
+$var wire 48 * a0_IN [47:0] $end
+$var wire 3 + rounding_mode_IN [2:0] $end
+$var wire 3 , dotp_rm [2:0] $end
+$var wire 64 - dotp_result [63:0] $end
+$var wire 64 . result_OUT [63:0] $end
+$var wire 5 / dotp_status [4:0] $end
+$var wire 5 0 exceptions_OUT [4:0] $end
+$var wire 1 1 go_IN $end
+$var wire 1 2 dotp_in_valid $end
+$var wire 1 3 dotp_out_valid $end
+$var wire 1 4 valid_OUT $end
+$var wire 1 5 dotp_in_ready $end
+$var wire 1 6 clock_IN $end
+$var wire 1 7 resetN_IN $end
+$scope module i_dotp4 $end
+$var wire 1 8 extension_bit_o_OUT $end
+$var wire 1 9 tag_o_OUT $end
+$var wire 1 : mask_o_OUT $end
+$var wire 1 ; aux_o_OUT $end
+$var wire 1 < busy_o_OUT $end
+$var wire 1 = early_out_valid_o_OUT $end
+$var wire 48 > b3_i_IN [47:0] $end
+$var wire 48 ? b2_i_IN [47:0] $end
+$var wire 48 @ b1_i_IN [47:0] $end
+$var wire 48 A b0_i_IN [47:0] $end
+$var wire 48 B a3_i_IN [47:0] $end
+$var wire 48 C a2_i_IN [47:0] $end
+$var wire 48 D a1_i_IN [47:0] $end
+$var wire 48 E a0_i_IN [47:0] $end
+$var wire 384 F inp_pipe_operands_q [383:0] $end
+$var wire 212 G ua [211:0] $end
+$var wire 212 H ub [211:0] $end
+$var wire 1 I any_nan $end
+$var wire 1 J any_inf $end
+$var wire 1 K result_inf $end
+$var wire 1 L result_nan $end
+$var wire 1 M result_is_special $end
+$var wire 1 N mid_pipe_res_is_spec_q $end
+$var wire 1 O result_is_special_q $end
+$var wire 1 P mid_pipe_res_nan_q $end
+$var wire 1 Q result_nan_q $end
+$var wire 1 R mid_pipe_res_inf_q $end
+$var wire 1 S result_inf_q $end
+$var wire 1 T result_inf_sign $end
+$var wire 1 U mid_pipe_res_inf_sign_q $end
+$var wire 1 V result_inf_sign_q $end
+$var wire 64 W special_bits [63:0] $end
+$var wire 4 X lane_zero [3:0] $end
+$var wire 4 Y prod_sign [3:0] $end
+$var wire 48 Z exp_prod [47:0] $end
+$var wire 12 [ exp_23 [11:0] $end
+$var wire 12 \ exp_01 [11:0] $end
+$var wire 12 ] max_exp [11:0] $end
+$var wire 48 ^ shift_amt [47:0] $end
+$var wire 320 _ prod [319:0] $end
+$var wire 368 ` padded [367:0] $end
+$var wire 368 a aligned [367:0] $end
+$var wire 380 b term [379:0] $end
+$var wire 95 c sum_signed [94:0] $end
+$var wire 1 d final_sign $end
+$var wire 94 e abs_sum [93:0] $end
+$var wire 94 f mid_pipe_abs_sum_q [93:0] $end
+$var wire 94 g abs_sum_q [93:0] $end
+$var wire 1 h lzc_empty $end
+$var wire 7 i lzc_cnt [6:0] $end
+$var wire 12 j mid_pipe_max_exp_q [11:0] $end
+$var wire 12 k max_exp_q [11:0] $end
+$var wire 14 l norm_exp [13:0] $end
+$var wire 1 m mid_pipe_final_sign_q $end
+$var wire 1 n final_sign_q $end
+$var wire 94 o norm_man [93:0] $end
+$var wire 1 p round_bit $end
+$var wire 1 q sticky_bit $end
+$var wire 52 r man52_before [51:0] $end
+$var wire 1 s lsb $end
+$var wire 3 t rnd_mode_i_IN [2:0] $end
+$var wire 3 u inp_pipe_rnd_mode_q [2:0] $end
+$var wire 3 v mid_pipe_rnd_mode_q [2:0] $end
+$var wire 3 w rnd_mode_q [2:0] $end
+$var wire 1 x round_up $end
+$var wire 52 y man52 [51:0] $end
+$var wire 64 z regular_bits [63:0] $end
+$var wire 64 { result_d [63:0] $end
+$var wire 64 | out_pipe_result_q [63:0] $end
+$var wire 64 } result_o_OUT [63:0] $end
+$var wire 1 ~ of_flag $end
+$var wire 1 !! uf_flag $end
+$var wire 1 !" nx_flag $end
+$var wire 5 !# status_d [4:0] $end
+$var wire 5 !$ out_pipe_status_q [4:0] $end
+$var wire 5 !% status_o_OUT [4:0] $end
+$var wire 1 !& in_valid_i_IN $end
+$var wire 1 !' inp_pipe_valid_q $end
+$var wire 1 !( mid_pipe_valid_q $end
+$var wire 1 !) out_pipe_valid_q $end
+$var wire 1 !* out_valid_o_OUT $end
+$var wire 1 !+ tag_i_IN $end
+$var wire 1 !, inp_pipe_tag_q $end
+$var wire 1 !- mid_pipe_tag_q $end
+$var wire 1 !. out_pipe_tag_q $end
+$var wire 1 !/ mask_i_IN $end
+$var wire 1 !0 inp_pipe_mask_q $end
+$var wire 1 !1 mid_pipe_mask_q $end
+$var wire 1 !2 out_pipe_mask_q $end
+$var wire 1 !3 aux_i_IN $end
+$var wire 1 !4 inp_pipe_aux_q $end
+$var wire 1 !5 mid_pipe_aux_q $end
+$var wire 1 !6 out_pipe_aux_q $end
+$var wire 1 !7 out_ready_i_IN $end
+$var wire 1 !8 out_pipe_ready $end
+$var wire 1 !9 mid_pipe_ready $end
+$var wire 1 !: inp_pipe_ready $end
+$var wire 1 !; in_ready_o_OUT $end
+$var wire 1 !< clk_i_IN $end
+$var wire 1 != rst_ni_IN $end
+$var wire 1 !> flush_i_IN $end
+$var wire 1 !? reg_ena_i_IN $end
+$scope module i_lzc $end
+$var wire 94 !@ in_i_IN [93:0] $end
+$var wire 1 !A empty_o_OUT $end
+$var wire 7 !B cnt_o_OUT [6:0] $end
+$scope module gen_lzc $end
+$var wire 94 !C in_tmp [93:0] $end
+$var wire 128 !D sel_nodes [127:0] $end
+$var wire 896 !E index_nodes [895:0] $end
+$scope module flip_vector $end
+$scope module unnamed$$_0 $end
+$upscope $end
+$upscope $end
+$scope module gen_tree $end
+$var wire 896 !F idx_tmp [895:0] $end
+$var wire 658 !G idx_lut [657:0] $end
+$var wire 128 !H sel_tmp [127:0] $end
+$scope module unnamed$$_0 $end
+$upscope $end
+$scope module unnamed$$_3 $end
+$scope module unnamed$$_4 $end
+$upscope $end
+$upscope $end
+$scope module unnamed$$_2 $end
+$upscope $end
+$scope module unnamed$$_1 $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module info $end
+$var wire 32 !I phase [31:0] $end
+$upscope $end
+$upscope $end
+
+$enddefinitions $end
+
+#0
+$dumpvars
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx $
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx %
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx &
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx '
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx )
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx *
+bxxx +
+bxxx ,
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx .
+bx0xxx /
+bx0xxx 0
+x1
+x2
+x3
+x4
+15
+x6
+07
+18
+09
+1:
+0;
+x<
+0=
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ?
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx @
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx A
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx B
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx C
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx D
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx E
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx F
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx G
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx H
+xI
+xJ
+xK
+xL
+xM
+xN
+xO
+xP
+xQ
+xR
+xS
+xT
+xU
+xV
+bxxxxxxxxxxxxx000000000000000000000000000000000000000000000000000 W
+bxxxx X
+bxxxx Y
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Z
+bxxxxxxxxxxxx [
+bxxxxxxxxxxxx \
+bxxxxxxxxxxxx ]
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ^
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx _
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx000000000000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx000000000000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx000000000000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx000000000000 `
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx b
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx c
+xd
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx e
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx f
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx g
+xh
+bxxxxxxx i
+bxxxxxxxxxxxx j
+bxxxxxxxxxxxx k
+bxxxxxxxxxxxxxx l
+xm
+xn
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx o
+xp
+xq
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx r
+xs
+bxxx t
+bxxx u
+bxxx v
+bxxx w
+xx
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx y
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx z
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx {
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx }
+x~
+x!!
+x!"
+bx0xxx !#
+bx0xxx !$
+bx0xxx !%
+x!&
+x!'
+x!(
+x!)
+x!*
+0!+
+0!,
+0!-
+0!.
+1!/
+1!0
+1!1
+1!2
+0!3
+0!4
+0!5
+0!6
+1!7
+1!8
+1!9
+1!:
+1!;
+x!<
+0!=
+0!>
+0!?
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx !@
+x!A
+bxxxxxxx !B
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx !C
+b000000000000000000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx00000000xxxxxxxxxxxxxxxxxxxxxxxx0000xxxxxxxxxxxx00xxxxxx0xxxxxx !D
+b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101110x101101x101100x101011x101010x101001x101000x100111x100110x100101x100100x100011x100010x100001x100000x011111x011110x011101x011100x011011x011010x011001x011000x010111x010110x010101x010100x010011x010010x010001x010000x001111x001110x001101x001100x001011x001010x001001x001000x000111x000110x000101x000100x000011x000010x000001x000000x00000000000000000000000000000000000000000000000000000000x0xxx0x10110xx10101xx10100xx10011xx10010xx10001xx10000xx01111xx01110xx01101xx01100xx01011xx01010xx01001xx01000xx00111xx00110xx00101xx00100xx00011xx00010xx00001xx00000xx0000000000000000000000000000x0xxxxx1010xxx1001xxx1000xxx0111xxx0110xxx0101xxx0100xxx0011xxx0010xxx0001xxx0000xxx00000000000000x0xxxxx100xxxx011xxxx010xxxx001xxxx000xxxx0000000x0xxxxx01xxxxx00xxxxxx0xxxxx0xxxxxxxxxxxxx !E
+b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101110x101101x101100x101011x101010x101001x101000x100111x100110x100101x100100x100011x100010x100001x100000x011111x011110x011101x011100x011011x011010x011001x011000x010111x010110x010101x010100x010011x010010x010001x010000x001111x001110x001101x001100x001011x001010x001001x001000x000111x000110x000101x000100x000011x000010x000001x000000x00000000000000000000000000000000000000000000000000000000x0xxx0x10110xx10101xx10100xx10011xx10010xx10001xx10000xx01111xx01110xx01101xx01100xx01011xx01010xx01001xx01000xx00111xx00110xx00101xx00100xx00011xx00010xx00001xx00000xx0000000000000000000000000000x0xxxxx1010xxx1001xxx1000xxx0111xxx0110xxx0101xxx0100xxx0011xxx0010xxx0001xxx0000xxx00000000000000x0xxxxx100xxxx011xxxx010xxxx001xxxx000xxxx0000000x0xxxxx01xxxxx00xxxxxx0xxxxx0xxxxxxxxxxxxx !F
+b1011101101110010110111011010101100110110001010111101011010101011010100101001110100101010001101000010011111001110100110110011001001011100101010010011001000100011110001101000101100010010000111000010100000110000000111111011111001111010111100011101101110100111001011100001101110110110011010101101000110011011001001100010110000010111101011100101101010110001010110101010010100101010000100111010011001001010100100010001101000100100001010000000111110011110001110100111000011011001101000110010011000001011100101100010101001010000100110010010001000100100000001111000111000011010001100000101100010100001001000100000001110000110000010100001000000011000001000000010000000 !G
+b000000000000000000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx00000000xxxxxxxxxxxxxxxxxxxxxxxx0000xxxxxxxxxxxx00xxxxxx0xxxxxx !H
+b00000000000000000000000000000000 !I
+#10
+06
+0!<
+b00000000000000000000000000000001 !I
+#20
+16
+1!<
+b00000000000000000000000000000010 !I
+#30
+06
+0!<
+b00000000000000000000000000000011 !I
+#50

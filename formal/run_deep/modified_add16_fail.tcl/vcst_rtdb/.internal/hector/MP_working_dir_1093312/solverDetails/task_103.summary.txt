@@ -1,0 +1,16 @@
+Number of equivalent pairs found
+--------------------------------
+
+redundancy removal             0
+internal equiv points          0
+
+
+Listing of equivalent pairs
+---------------------------
+
+redundancy removal       
+-------------------------
+
+internal equiv points    
+-------------------------
+

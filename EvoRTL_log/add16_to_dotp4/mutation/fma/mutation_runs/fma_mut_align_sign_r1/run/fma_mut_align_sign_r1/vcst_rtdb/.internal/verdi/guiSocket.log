@@ -1,0 +1,450 @@
+03:04:29 : Disable event(s) list: aaMonetEvReportWaiverStarted aaMonetEvReportWaiverFinished aaMonetEvFormalCoreInvalidated aaMonetEvReportCompressFinished aaMonetEvErrorMsg aaMonetBanffGetPropSummaryResults aaMonetEvReportDbUpdating aaMonetCmdHelp aaMonetEvReportDbUpdated aaMonetEvReportCompressStarted aaMonetBanffGetPropResults aaMonetBanffGetPropSummary
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_tcl_debug_line_number=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 1 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvSourceCmdActive -data 0 -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetSetHierarchySeparator -data . -trigger
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {hierarchy_delimiter=.}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {share_libcells=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {keep_source_loc_expr=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_new_name_interface=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_remove_temporary_flops=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {prepend_default_timescale=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_ldpc_transform=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_fdpc_transform=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {allow_unconn_interface_port=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_vhdl_original_names=false}
+03:04:30 : Monet(S):aaMonetGetCmdHelp
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_mode_on=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {init_app_var_creation=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvHectorPid -data 83343
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {async_command_max_parallel_count=8}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {auto_correct_waiver_name=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {av_consult_llm_max_sync_wait=0}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {cdc_vector_merged_bits_simplify_level=3}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {default_apply_waiver_file=}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {default_gui_waiver_comment=}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {default_waiver_dir=}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {default_waiver_file=}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {default_waiver_violation_state=Waived}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {disable_abstract_nschema_linking=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {disable_duplicate_entries=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {disable_exit_on_rerun=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {disable_verdi_symbol_library_verbose_message=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {disable_waiver_command_prints=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {dpv_regression_mode=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {dump_signature_in_violation=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_all_fields_to_create_filter=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_cdc=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_cdc_source_point_sch=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_compressed_group=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_copy_novas_libs=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_dc_naming_style=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_fast_restore_session=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_incr_waiver_db_updates=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_incremental_db_updates=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_lint=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_nextgen_cdc=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_nldm_nschema=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_nldm_nschema_on_demand=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_nldm_nschema_thread=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_nschema_container=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_one_click_group_waive=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_rdc_waveform_reset_order_graph=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_sam_rtl_annotation=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_signature_to_create_waiver=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_smart_groups=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_vc_spyglass_style_full_path=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_verdi_background=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_verdi_debug=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_verdi_kdb_skip=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_verdi_kdb_smart_elab=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_verdi_kdb_xml=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_verdi_symbolic_schematic=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {enable_vhdl_original_names=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {field_delimiter=.}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_cc_coverage_analyzer=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_composite_trace=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_cov_fast_mode=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_cov_gen_trace=default}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_cov_llk_trace_enable=unlimited}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_mode_on=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_vacuity_on=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_vdac_disable=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {fml_witness_on=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {gen_multiple_msg_based_waivers=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {gui_load_filter_group_mode=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {hide_waive_this_item_link=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {hierarchy_delimiter=.}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {include_filter_field_comments=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {info_disp_elems=0}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {keep_source_loc_expr=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {lint_functional_mode=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {lint_generate_fix_suggestions=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {lint_impl_mode=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {lint_load_goal_results=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {lint_spyglass_mode=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {lint_testbench_mode=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {msg_color_error=red}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {msg_color_info=none}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {msg_color_warn=none}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {scroll_table_speed=1}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {select_create_waiver_fields=all}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {show_disabled_prop=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {show_msg_in_create_waiver=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {show_only_waived=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {show_only_waived_and_waived_temp=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {show_waivers_under_violations=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {struct_delimiter=.}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {track_msg_color_changes=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {verdi_postelab_to_check=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {verdi_table_font=11}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {verdi_vc_console_hotkey=null}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {vnr_write_kdb_resolve=true}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {waiver_disallow_append=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {waiver_require_comment=false}
+03:04:30 : Monet(R):UNodeAction -name aaMonetEvGvarState -data {init_app_var_creation=false}
+03:04:34 : Monet(R):UNodeAction -name aaMonetDPVCustomSolveScripts -data {all} -trigger
+03:04:34 : Monet(R):UNodeAction -name aaMonetDPVCustomSolveScripts -data {orch_multipliers orch_custom_fma} -trigger
+03:04:34 : Monet(R):UNodeAction -name aaVerdiEvMasterSourceDone  -trigger
+03:04:34 : Monet(R):UNodeAction -name aaVerdiEvCompile -reset -started {} -trigger
+03:04:35 : Monet(R):UNodeAction -name aaVerdiEvCompile -reset -started {} -trigger
+03:04:39 : Monet(R):UNodeAction -name aaVerdiEvSeqSetup -xml {./vcst_rtdb/.internal/hector/verdi/verdiMapping.xml} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaVerdiEnableKdb -data {true} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaVerdiEvDesignTop -data {testbench} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetDPVLanguage -lang1 {c++} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetDPVLanguage -lang2 {sverilog} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaVerdiSetSimBinPath -data {simv} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaVerdiEvCompile -finished {} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvDesignLoaded -data  -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetDPVSrcFiles -data {<fileList scope="/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_r1/run/fma_mut_align_sign_r1/vcst_rtdb/" designName="spec">
+	<file name="/home/eda/cosim_ref/formal/spec/add_spec_fp16.cpp">
+		<file name="../../../third_party/softfloat/include/softfloat.h">
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/f16_add.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+		<file name="../../../third_party/softfloat/include/softfloat.h" />
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_addMagsF16.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+		<file name="../../../third_party/softfloat/source/RISCV/specialize.h">
+			<file name="../../../third_party/softfloat/include/softfloat.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_subMagsF16.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+		<file name="../../../third_party/softfloat/source/RISCV/specialize.h">
+			<file name="../../../third_party/softfloat/include/softfloat.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_roundPackToF16.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+		<file name="../../../third_party/softfloat/include/softfloat.h" />
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_normRoundPackToF16.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_normSubnormalF16Sig.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_shortShiftRightJam64.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_shiftRightJam32.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_shiftRightJam64.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_countLeadingZeros64.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/primitives.h">
+			<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_countLeadingZeros32.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/primitives.h">
+			<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_countLeadingZeros16.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/primitives.h">
+			<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/s_countLeadingZeros8.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/primitives.h">
+			<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/RISCV/s_propagateNaNF16UI.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/source/RISCV/specialize.h">
+			<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			<file name="../../../third_party/softfloat/include/softfloat.h">
+				<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+			</file>
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/RISCV/softfloat_raiseFlags.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/softfloat.h">
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+	</file>
+	<file name="/home/eda/cosim_ref/third_party/softfloat/source/softfloat_state.c">
+		<file name="../../../third_party/softfloat/source/RISCV/platform.h" />
+		<file name="../../../third_party/softfloat/include/internals.h">
+			<file name="../../../third_party/softfloat/include/primitives.h">
+				<file name="../../../third_party/softfloat/include/primitiveTypes.h" />
+			</file>
+			<file name="../../../third_party/softfloat/include/softfloat_types.h" />
+		</file>
+		<file name="../../../third_party/softfloat/source/RISCV/specialize.h">
+			<file name="../../../third_party/softfloat/include/softfloat.h" />
+		</file>
+	</file>
+</fileList>
+} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetFmlMaxProofDepth -data 36000 -trigger
+03:04:41 : Monet(S):aaMonetFvGetTaskAttrs
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvTask -reset -active -tid 0 -tname p,DPV, -trigger
+03:04:41 : Monet(R):UNodeAction -name aaVerdiRefreshPropertyTable -force {0} -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetFvPassTaskAttrs -time {12H} -depth {-1} -effort {default} -effortConstraint {default high bug_hunting discovery userorc}-formalCoreSetting { 1 1 1 } -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_top_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_A_dnorm_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_B_dnorm_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_C_dnorm_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_BC_dnorm_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_AC_dnorm_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_ABC_dnorm_completeness,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_A_inf_NaN,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_B_inf_NaN,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_C_inf_NaN,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_norm_norm_norm,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_1,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_2,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_3,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_4,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_5,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_6,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_7,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_8,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_9,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_10,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_adn1_11,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_1,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_2,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_3,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_4,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_5,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_6,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_7,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_8,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_9,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_10,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bdn1_11,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_1,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_2,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_3,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_4,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_5,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_6,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_7,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_8,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_9,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_10,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_cdn1_11,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_AB_dnorm,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_1,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_2,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_3,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_4,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_5,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_6,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_7,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_8,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_9,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_10,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_bcdn_11,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_1,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_2,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_3,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_4,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_5,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_6,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_7,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_8,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_9,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_10,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_acdn_11,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_1,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_2,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_3,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_4,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_5,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_6,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_7,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_8,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_9,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_10,DPV -trigger
+03:04:41 : Monet(R):UNodeAction -name aaMonetEvCheckFvStarted -data p_abcdn_11,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_top_completeness,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_A_dnorm_completeness,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_B_dnorm_completeness,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_C_dnorm_completeness,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_BC_dnorm_completeness,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_AC_dnorm_completeness,DPV -trigger
+03:04:43 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_ABC_dnorm_completeness,DPV -trigger
+03:04:47 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_B_inf_NaN,DPV -trigger
+03:04:47 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_C_inf_NaN,DPV -trigger
+03:04:47 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_norm_norm_norm,DPV -trigger
+03:04:47 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_1,DPV -trigger
+03:04:47 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_1,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_A_inf_NaN,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_2,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_3,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_4,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_5,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_6,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_7,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_8,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_9,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_10,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_adn1_11,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_2,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_3,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_4,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_5,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_6,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_7,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_8,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_9,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_10,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bdn1_11,DPV -trigger
+03:04:50 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_1,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_2,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_3,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_4,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_5,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_6,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_7,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_8,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_9,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_10,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_cdn1_11,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_AB_dnorm,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_1,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_2,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_3,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_4,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_5,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_6,DPV -trigger
+03:04:53 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_7,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_8,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_9,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_10,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_bcdn_11,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_1,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_2,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_3,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_4,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_5,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_6,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_7,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_8,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_9,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_10,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_acdn_11,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_1,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_2,DPV -trigger
+03:04:56 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_3,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_4,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_5,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_6,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_7,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_8,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_9,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_10,DPV -trigger
+03:04:58 : Monet(R):UNodeAction -name aaMonetEvCheckFvFinished -data 1 -tname p_abcdn_11,DPV -trigger
+03:05:04 : Monet(R):UNodeAction -name aaMonetEvStartShutdown  -trigger

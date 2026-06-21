@@ -1,0 +1,50 @@
+<SVI>
+  <SVI_SIMON>
+    <option  data="top=specmodule"/>
+    <option  data="type=0"/>
+    <option  data="nc"/>
+    <option  data="q"/>
+    <option  data="full_hier"/>
+    <option  data="allowCompareToX"/>
+    <option  data="abstract"/>
+    <option  data="circWriteFile=/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_v0/run/fma_mut_align_sign_v0/vcst_rtdb/.internal/hector/spec_compile/simon.scm"/>
+    <option  data="noRemoveConstants"/>
+    <option  data="useDot"/>
+    <option  data="2valued"/>
+    <option  data="preserveSigs"/>
+    <option  data="trackLocations"/>
+    <option  data="oneDeep"/>
+    <option  data="nxgAutoBlackBox"/>
+    <option  data="ignoreTB"/>
+    <option  data="wholeSignalsInSupport"/>
+    <option  data="deleteSva"/>
+    <option  data="useOrigVhdlGenBracket"/>
+    <option  data="addInputResolution"/>
+    <option  data="enableAEPs=vhdl,warnOnly"/>
+    <option  data="disableCostReport"/>
+    <option  data="enableAEPs=vhdl"/>
+    <option  data="genPrimHierarchy=2"/>
+    <option  data="ndmerge"/>
+    <option  data="generateDontCares"/>
+    <option  data="populateDriveStrength"/>
+    <option  data="parMux"/>
+    <option  data="newParallelCase"/>
+    <option  data="treatInitialBlockAsNonSynth=0"/>
+    <option  data="noSkipSimMemModels"/>
+    <option  data="noRemoveWriteOnlyLocalsInUnnamedBlocks"/>
+    <option  data="edifCompatName=0"/>
+    <option  data="callDepthLimit=100"/>
+    <option  data="newLatchClockModeling"/>
+    <option  data="exitPostAnalysis"/>
+  </SVI_SIMON>
+  <SVI_NEW_SVAC>
+    <option data="svacTop=specmodule" />
+    <option data="svacIcdFileName=/home/eda/cosim_ref/EvoRTL_log/add16_to_dotp4/mutation/fma/mutation_runs/fma_mut_align_sign_v0/run/fma_mut_align_sign_v0/vcst_rtdb/.internal/hector/spec_compile/sva.ctgp" />
+    <option data="svacIsVirDump=0" />
+    <option data="svacWitness=0" />
+    <option data="svacOutputXmlIcd=1" />
+    <option data="removeVcsAutomata=1" />
+    <option data="svacPureLiveness=1"/>
+    <option data="svacImmediateAssert=1"/>
+  </SVI_NEW_SVAC>
+</SVI>

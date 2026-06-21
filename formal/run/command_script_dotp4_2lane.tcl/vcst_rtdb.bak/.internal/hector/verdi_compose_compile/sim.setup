@@ -1,0 +1,7 @@
+-- HOME directory
+WORK > verdi_compose
+TIMEBASE = PS
+spec :     ./vcst_rtdb/.internal/hector/spec_compile/spec
+verdi_compose :     ./vcst_rtdb/.internal/hector/verdi_compose_compile/default
+impl :     ./vcst_rtdb/.internal/hector/impl_compile/impl
+

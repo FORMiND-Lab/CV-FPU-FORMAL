@@ -1,0 +1,5 @@
+# Master Broadcast File
+time 1781954449
+pid 519357
+log /home/eda/cosim_ref/formal/run/run_special/vcst_rtdb/.internal/hector/MP_working_dir_519357/cdpl_logs/master.formind-lab.519357.log
+tcp 192.168.1.103:42997

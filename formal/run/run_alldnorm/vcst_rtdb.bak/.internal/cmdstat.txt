@@ -1,0 +1,35 @@
+
+
+### configure_tag	Num_calls 1	Total_time 0.016793	Total_CpuTime 0.02	Total malloc-M 5
+1	File:/eda/synopsys/vc_static/W-2024.09-SP1/auxx/monet/tcl/merge_commands.tcl::0	Time:0.016793	CpuTime:0.02	 Malloc-MB:5
+
+### create_proc_command	Num_calls 242	Total_time 0.008203	Total_CpuTime 0.01	Total malloc-M 1
+
+### fv_update_command_consistency_flow	Num_calls 1	Total_time 0.000497	Total_CpuTime 0	Total malloc-M 0
+
+### get_message_db_ptr	Num_calls 1	Total_time 8e-06	Total_CpuTime 0	Total malloc-M 0
+
+### get_report_db_ptr	Num_calls 1	Total_time 7e-06	Total_CpuTime 0	Total malloc-M 0
+
+### ihec	Num_calls 8	Total_time 10.1027	Total_CpuTime 0.03	Total malloc-M 4
+1	Shell:	Time:7.05328	CpuTime:0.02	 Malloc-MB:2
+2	Shell:	Time:2.92988	CpuTime:0.01	 Malloc-MB:1
+3	Shell:	Time:0.115933	CpuTime:0.00	 Malloc-MB:0
+4	Shell:	Time:0.001492	CpuTime:0.00	 Malloc-MB:0
+
+ ****************************Shell commands Recording************************
+exit
+
+
+ ****************************ThreadTask Recording************************
+Thread: CommonMgr Time: 0(s) Mem: 0(KB) MaxSize: 0
+Thread: TaskPolling Time: 234.011(s) Mem: 1584(KB) MaxSize: 1
+
+
+ ****************************ProcessTask Recording************************
+
+ Task : /eda/synopsys/vc_static/W-2024.09-SP1/hector/linux64/bin/scv
+ args: scv,-script,/eda/synopsys/vc_static/W-2024.09-SP1/auxx/monet/tcl/hector_vsi_init.tcl,-session,/home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector,-vcfMsg,-vcfLic
+ file:  line: 0
+ Start Time: 1.15477, 0.7
+ End Time: 0, 0

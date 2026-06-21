@@ -1,0 +1,707 @@
+
+                                   VC Static 
+
+               Version W-2024.09-SP1 for linux64 - Dec 03, 2024 
+
+                    Copyright (c) 2010 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+[2026-06-20 10:50:54 UTC] License feature checked out: VC-FORMAL-DPV-BASE-SH
+[2026-06-20 10:50:54 UTC] License feature checked out: Hector
+INFO: Storing temporary files in directory '/home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector'.
+MasterSourceFile ../../tcl/command_script_dotp4_alldnorm.tcl
+set _hector_comp_use_new_flow true
+true
+set _hector_softfloat_version custom
+custom
+set _label "FP48 DOTP4 -> FP64 (all_denormal, full coverage)"
+FP48 DOTP4 -> FP64 (all_denormal, full coverage)
+set_hector_multiple_solve_scripts true
+true
+set_hector_multiple_solve_scripts_list {orch_multipliers orch_custom_fma}
+orch_multipliers orch_custom_fma
+proc compile_spec {} {
+    create_design -name spec -top hector_wrapper
+    cppan -DSOFTFLOAT_FAST_INT64 -I../../../third_party/softfloat/include \
+          -I../../../third_party/softfloat/source/RISCV \
+          ../../spec/dotp4_spec_fp48.cpp \
+          ../../../third_party/softfloat/source/f64_add.c \
+          ../../../third_party/softfloat/source/f64_mulAdd.c \
+          ../../../third_party/softfloat/source/s_mulAddF64.c \
+          ../../../third_party/softfloat/source/s_addMagsF64.c \
+          ../../../third_party/softfloat/source/s_subMagsF64.c \
+          ../../../third_party/softfloat/source/s_roundPackToF64.c \
+          ../../../third_party/softfloat/source/s_normRoundPackToF64.c \
+          ../../../third_party/softfloat/source/s_normSubnormalF64Sig.c \
+          ../../../third_party/softfloat/source/s_shortShiftRightJam64.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam32.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam64.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros64.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros32.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros16.c \
+          ../../../third_party/softfloat/source/s_countLeadingZeros8.c \
+          ../../../third_party/softfloat/source/s_mul64To128.c \
+          ../../../third_party/softfloat/source/s_add128.c \
+          ../../../third_party/softfloat/source/s_sub128.c \
+          ../../../third_party/softfloat/source/s_shortShiftRightJam128.c \
+          ../../../third_party/softfloat/source/s_shiftRightJam128.c \
+          ../../../third_party/softfloat/source/s_shortShiftLeft128.c \
+          ../../../third_party/softfloat/source/RISCV/s_propagateNaNF64UI.c \
+          ../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c \
+          ../../../third_party/softfloat/source/softfloat_state.c
+    compile_design spec
+}
+proc compile_impl {} {
+    create_design -name impl -top dotp4_hector_wrap_fp48 -clock clock -reset resetN -negReset
+    vcs -sverilog \
+        +incdir+../../../third_party/cvfpu/common_cells/include \
+        ../../../third_party/cvfpu/fpnew_pkg.sv \
+        ../../../third_party/cvfpu/fpnew_classifier.sv \
+        ../../../third_party/cvfpu/fpnew_rounding.sv \
+        ../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv \
+        ../../../third_party/cvfpu/common_cells/src/lzc_hector.sv \
+        ../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv \
+        ../../rtl/fpnew_dotp4_fp48_to_fp64.sv \
+        ../../rtl/dotp4_hector_wrap_fp48.sv
+    compile_design impl
+}
+proc ual_main {} {
+    assume impl.go(1) == 1
+    assume spec.rounding_mode(1) < 5
+    assume spec.rounding_mode(1) == impl.rounding_mode(1)
+    assume spec.a0(1) == impl.a0(1)
+    assume spec.b0(1) == impl.b0(1)
+    assume spec.a1(1) == impl.a1(1)
+    assume spec.b1(1) == impl.b1(1)
+    assume spec.a2(1) == impl.a2(1)
+    assume spec.b2(1) == impl.b2(1)
+    assume spec.a3(1) == impl.a3(1)
+    assume spec.b3(1) == impl.b3(1)
+    set_hector_check_array_bounds false
+    set_hector_check_excess_shift false
+    set_hector_multiple_solve_scripts true
+    set_hector_multiple_solve_scripts_list {orch_multipliers orch_custom_fma}
+    set orch_solve_outputs_effort 2
+    lemma result_eq = spec.result(1) == impl.result(1)
+    lemma except_eq = spec.exceptions(1) == impl.exceptions(1)
+    set_resource_limit 72000
+}
+# ============================================================================
+# all_denormal: 全部8个操作数(a0,b0,a1,b1,a2,b2,a3,b3)指数都是0(subnormal范围)。
+#
+# 注意: exp==0这个范围同时包含 Z(man==0,真zero) 和 D(man!=0,真subnormal)。
+# 为了让覆盖率拉满，不能只对a0做caseEnumerate然后让其余7个自由 -- 那样会让
+# b0~b3的取值(包括恰好等于0)完全不受控，逻辑上没有遗漏输入但case内部混杂
+# 了太多情况，会拖慢收敛。
+#
+# 这里对全部8个操作数都做 caseEnumerate -type leading1 展开。
+# leading1语义: 尾数恰好在某一位为1(该位以上全0)，以下位自由 -- 这本身
+# 已经枚举了所有"非零的39位尾数"的leading1位置(39种)，加上一个隐含的
+# "全零"分支(若该工具版本的leading1不自动包含全零，需要额外补一个
+# man==0的case，下面统一处理)。
+#
+# 由于嵌套8层caseEnumerate会产生 (39 or 40)^8 这种天文数字的case，
+# 不现实。改用更克制的方案: 只对a0做caseEnumerate做精细展开(39个叶子)，
+# 同时显式约束b0,a1,b1,a2,b2,a3,b3都不能是Z(man!=0)，确保进入这个
+# case集合的输入"至少结构上"和a0的位置展开后一致；另外单独补一个
+# "全部8个操作数都不做caseEnumerate，但显式split为某操作数是Z"的
+# 系列case，组合起来仍然完整覆盖 all_denormal 的全部输入空间:
+#
+#   Group A: a0是Z(man==0)，其余7个自由(在exp==0范围内，即可为Z或D)
+#   Group B: a0非Z，对a0做caseEnumerate按leading1展开(39个叶子)，
+#            其余7个自由
+#
+# GroupA并GroupB == 完整的a0维度(Z + 所有非Z取值)，对b0~b3也不需要
+# 再单独分Z/D，因为它们在每个叶子case里仍然是完全自由变量，hector
+# 会在求解时自动处理它们的Z/D差异 -- 这与之前16个lane_XXXX系列的
+# 设计哲学一致: 只对外层做了完备的二分(Z vs 非Z)的那个变量做精细
+# 展开，其余变量留给求解器内部处理，仍能保证完整覆盖且不会比嵌套
+# 笛卡尔积更慢。
+# ============================================================================
+proc case_split_alldnorm {} {
+    caseSplitStrategy basic
+    caseBegin all_dnorm_a0_zero
+    caseAssume (spec.a0(1)[46:39] == 8'h00)
+    caseAssume (spec.a0(1)[38:0] == 39'h0)
+    caseAssume (spec.b0(1)[46:39] == 8'h00)
+    caseAssume (spec.a1(1)[46:39] == 8'h00)
+    caseAssume (spec.b1(1)[46:39] == 8'h00)
+    caseAssume (spec.a2(1)[46:39] == 8'h00)
+    caseAssume (spec.b2(1)[46:39] == 8'h00)
+    caseAssume (spec.a3(1)[46:39] == 8'h00)
+    caseAssume (spec.b3(1)[46:39] == 8'h00)
+    caseBegin all_dnorm_a0_nonzero
+    caseAssume (spec.a0(1)[46:39] == 8'h00)
+    caseAssume (spec.a0(1)[38:0] != 39'h0)
+    caseAssume (spec.b0(1)[46:39] == 8'h00)
+    caseAssume (spec.a1(1)[46:39] == 8'h00)
+    caseAssume (spec.b1(1)[46:39] == 8'h00)
+    caseAssume (spec.a2(1)[46:39] == 8'h00)
+    caseAssume (spec.b2(1)[46:39] == 8'h00)
+    caseAssume (spec.a3(1)[46:39] == 8'h00)
+    caseAssume (spec.b3(1)[46:39] == 8'h00)
+    caseEnumerate a0dn -expr spec.a0[38:0] -parent all_dnorm_a0_nonzero -type leading1
+}
+proc make {} {
+    compile_spec
+    compile_impl
+    compose
+}
+proc run_main {} {
+    global _label
+    set_host_file "host.qsub"
+    set_user_assumes_lemmas_procedure "ual_main"
+    set_hector_case_splitting_procedure "case_split_alldnorm"
+    set_fml_var orch_distrib 40
+    set orch_solve_outputs_effort 2
+    #puts "=== Starting $_label proof ==="
+    #set t0 [clock seconds]
+    solveNB p
+    #proofwait p
+    #set t1 [clock seconds]
+    #puts "=== $_label elapsed: [expr {$t1-$t0}] seconds ==="
+    #listlemmas
+    #listproofs
+}
+mkae
+[0;31mError: unknown command 'mkae' (CMD-005)[0m
+make
+INFO: Starting  compile_design spec
+The language for design 'spec' given or determined to be 'c++' language.
+[2026-06-20 10:50:57 UTC] License feature checked out: VC-FORMAL-DPV-CPP11
+Info CC-001: Compiling file '../../spec/dotp4_spec_fp48.cpp' ... success
+Info CC-001: Compiling file '../../../third_party/softfloat/source/f64_add.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/f64_mulAdd.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_mulAddF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_addMagsF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_subMagsF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_roundPackToF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_normRoundPackToF64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_normSubnormalF64Sig.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shortShiftRightJam64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shiftRightJam32.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shiftRightJam64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros64.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros32.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros16.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_countLeadingZeros8.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_mul64To128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_add128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_sub128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shortShiftRightJam128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shiftRightJam128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/s_shortShiftLeft128.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/RISCV/s_propagateNaNF64UI.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001: Compiling file '../../../third_party/softfloat/source/softfloat_state.c' ... warnings
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hclang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Info CC-001A: List of files used for C++ compilation : 
+'{../../spec/dotp4_spec_fp48.cpp ../../../third_party/softfloat/source/f64_add.c ../../../third_party/softfloat/source/f64_mulAdd.c ../../../third_party/softfloat/source/s_mulAddF64.c ../../../third_party/softfloat/source/s_addMagsF64.c ../../../third_party/softfloat/source/s_subMagsF64.c ../../../third_party/softfloat/source/s_roundPackToF64.c ../../../third_party/softfloat/source/s_normRoundPackToF64.c ../../../third_party/softfloat/source/s_normSubnormalF64Sig.c ../../../third_party/softfloat/source/s_shortShiftRightJam64.c ../../../third_party/softfloat/source/s_shiftRightJam32.c ../../../third_party/softfloat/source/s_shiftRightJam64.c ../../../third_party/softfloat/source/s_countLeadingZeros64.c ../../../third_party/softfloat/source/s_countLeadingZeros32.c ../../../third_party/softfloat/source/s_countLeadingZeros16.c ../../../third_party/softfloat/source/s_countLeadingZeros8.c ../../../third_party/softfloat/source/s_mul64To128.c ../../../third_party/softfloat/source/s_add128.c ../../../third_party/softfloat/source/s_sub128.c ../../../third_party/softfloat/source/s_shortShiftRightJam128.c ../../../third_party/softfloat/source/s_shiftRightJam128.c ../../../third_party/softfloat/source/s_shortShiftLeft128.c ../../../third_party/softfloat/source/RISCV/s_propagateNaNF64UI.c ../../../third_party/softfloat/source/RISCV/softfloat_raiseFlags.c ../../../third_party/softfloat/source/softfloat_state.c ../../../third_party/softfloat/include/internals.h ../../../third_party/softfloat/include/primitiveTypes.h ../../../third_party/softfloat/include/primitives.h ../../../third_party/softfloat/include/softfloat.h ../../../third_party/softfloat/include/softfloat_types.h ../../../third_party/softfloat/source/RISCV/platform.h ../../../third_party/softfloat/source/RISCV/specialize.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/__stddef_max_align_t.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/stdbool.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/stddef.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/frontend/linux64/lib/clang/15.0.0/include/stdint.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/Hector.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/HectorIO.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/HectorTmpl.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/type_traits /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/x86_64-pc-linux-gnu/32/bits/c++config.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/x86_64-pc-linux-gnu/32/bits/cpu_defines.h /eda/synopsys/vc_static/W-2024.09-SP1/hector/local/gccinclude/gcc-13.2.0/lib/gcc/x86_64-pc-linux-gnu/13.2.0/../../../../include/c++/13.2.0/x86_64-pc-linux-gnu/32/bits/os_defines.h /usr/include/assert.h /usr/include/bits/libc-header-start.h /usr/include/bits/long-double.h /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h /usr/include/bits/types.h /usr/include/bits/types/__locale_t.h /usr/include/bits/types/locale_t.h /usr/include/bits/typesizes.h /usr/include/bits/wchar.h /usr/include/bits/wordsize.h /usr/include/features.h /usr/include/gnu/stubs-32.h /usr/include/gnu/stubs.h /usr/include/stdc-predef.h /usr/include/stdint.h /usr/include/string.h /usr/include/strings.h /usr/include/sys/cdefs.h}'
+Info CC-002: Linking objects into executable 'spec.exe' ... success
+Info CC-003: Creating formal information ... success (120 files)
+Info CC-004: Linking formal information (stage 1) ... success
+Info CC-005: Linking formal information (stage 2) ... success
+Constructing DFG for hector_wrapper()
+Simulating global initialization __init_0... ok
+Registering input 'a0' with bitwidth 48.
+Registering input 'b0' with bitwidth 48.
+Registering input 'a1' with bitwidth 48.
+Registering input 'b1' with bitwidth 48.
+Registering input 'a2' with bitwidth 48.
+Registering input 'b2' with bitwidth 48.
+Registering input 'a3' with bitwidth 48.
+Registering input 'b3' with bitwidth 48.
+Registering input 'rounding_mode' with bitwidth 8.
+Registering output 'result' with bitwidth 64.
+Registering output 'exceptions' with bitwidth 8.
+Elapsed time: 0.09s user, 0s system, 0.09s real.
+Simulated 787 statements in 0.09s.
+Final number of DFG nodes: 1193
+INFO: Writing DFG to file "spec.dfg".
+INFO: Finished  compile_design spec    (1  sec)
+INFO: Number of DFG nodes : 1193
+INFO: Starting  compile_design impl
+The language for design 'impl' given or determined to be 'sverilog' language.
+Parsing design file '../../../third_party/cvfpu/fpnew_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_classifier.sv'
+Parsing design file '../../../third_party/cvfpu/fpnew_rounding.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/lzc_hector.sv'
+Parsing design file '../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv'
+Parsing design file '../../rtl/fpnew_dotp4_fp48_to_fp64.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/fpnew_dotp4_fp48_to_fp64.sv'.
+Parsing design file '../../rtl/dotp4_hector_wrap_fp48.sv'
+Parsing included file '../../../third_party/cvfpu/common_cells/include/common_cells/registers.svh'.
+Back to file '../../rtl/dotp4_hector_wrap_fp48.sv'.
+CPU time: .092 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+=======================================================
+VCS CPU Time(s)     :0.09
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.07
+Peak Memory(MB)     :455
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated
+INFO: RTL successfully read.
+01
+Info SVA-003: Information for SVA successfully attached.
+Info SEQ-014: Starting reset simulation.
+Info SEQ-601: 0 registers reset out of 0 registers
+INFO: Writing DFG to file "impl.dfg".
+INFO: Finished  compile_design impl    (2  sec)
+INFO: Number of DFG nodes : 1023
+INFO: Starting  compose 
+INFO: No mapping is assumed between inputs of the two designs. 
+INFO: Reading DFG from file "spec.dfg".
+INFO: Marking DFG as specification.
+INFO: Reading DFG from file "impl.dfg".
+INFO: Marking DFG as implementation.
+Reading testbench '/home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/mytb.v'.
+Parsing design file '/home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/mytb.v'
+Parsing design file '/home/eda/cosim_ref/formal/run/run_alldnorm/vcst_rtdb/.internal/hector/mytb.dummy.v'
+CPU time: .072 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+Warning-[SM_OOU] Obsolete Option Used
+  Specified Simon option -circuit is obsolete. The option would be removed in 
+  the next major release
+=======================================================
+VCS CPU Time(s)     :0.05
+SIMON CPU Time(s)   :0.01
+SIMON Total Time(s) :0.01
+Peak Memory(MB)     :449
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated
+Info DFR-003: Format version (19) doesn't match default version (22).
+Info SVA-003: Information for SVA successfully attached.
+INFO: RTL successfully read.
+Parsing design file './vcst_rtdb/.internal/hector/verdi/spec_dummy.v'
+CPU time: .070 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+=======================================================
+VCS CPU Time(s)     :0.05
+SIMON CPU Time(s)   :0.00
+SIMON Total Time(s) :0.00
+Peak Memory(MB)     :441
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+INFO: RTL successfully read.
+Parsing design file './vcst_rtdb/.internal/hector/verdi/mytb.v'
+CPU time: .071 seconds to compile
+Doing common elaboration 
+Info: Invoking New SVA Compiler Instrument...
+Info: SVAC-NC Start
+Info: SVAC-NC Finished
+Info: Invoking Simon...
+Info: Simon VCS Start
+Note-[SM_EMPTY_DU] Marking empty Module/Entity as blackbox
+./vcst_rtdb/.internal/hector/verdi/spec_dummy.v, 2
+  Module/Entity '\SPEC.specmodule ' is marked as a blackbox because it is 
+  empty
+Warning-[SM_BB_LIST] Blackbox module list
+  List of modules in design which are blackboxed by tool/user (1): 
+  \SPEC.specmodule 
+=======================================================
+VCS CPU Time(s)     :0.09
+SIMON CPU Time(s)   :0.07
+SIMON Total Time(s) :0.07
+Peak Memory(MB)     :455
+=======================================================
+Info: Simon VCS Finished
+Info: Simon call complete 
+Info: Exiting after Simon Analysis 
+Verdi KDB elaboration done and the database successfully generated
+INFO: RTL successfully read.
+INFO: Composition successful.
+INFO: Writing DFG to file "all.dfg".
+INFO: Finished  compose   (4 sec) 
+INFO: Number of DFG nodes : 2278
+1
+run_main
+INFO: Using solve script "".
+INFO: Reading DFG from file "all.dfg".
+----------------------------------------------------
+-       Proving output equivalence                 -
+----------------------------------------------------
+INFO: Obtaining assumptions, lemmas and covers from procedure 'ual_main'
+ 
+[Warning] Array bound checks are disabled. This can result in an invalid proof if array bound violations occur.  
+ 
+----------------------------------------------------
+INFO: Starting proof 'p_top_completeness'
+INFO: Proof p_top_completeness using solve script(s) orch_satonly
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_all_dnorm_a0_nonzero_completeness'
+INFO: Proof p_all_dnorm_a0_nonzero_completeness using solve script(s) orch_satonly
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_all_dnorm_a0_zero'
+INFO: Proof p_all_dnorm_a0_zero using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_1'
+INFO: Proof p_a0dn_1 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_2'
+INFO: Proof p_a0dn_2 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_3'
+INFO: Proof p_a0dn_3 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_4'
+INFO: Proof p_a0dn_4 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_5'
+INFO: Proof p_a0dn_5 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_6'
+INFO: Proof p_a0dn_6 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_7'
+INFO: Proof p_a0dn_7 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_8'
+INFO: Proof p_a0dn_8 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_9'
+INFO: Proof p_a0dn_9 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_10'
+INFO: Proof p_a0dn_10 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_11'
+INFO: Proof p_a0dn_11 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_12'
+INFO: Proof p_a0dn_12 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_13'
+INFO: Proof p_a0dn_13 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_14'
+INFO: Proof p_a0dn_14 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_15'
+INFO: Proof p_a0dn_15 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_16'
+INFO: Proof p_a0dn_16 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_17'
+INFO: Proof p_a0dn_17 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_18'
+INFO: Proof p_a0dn_18 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_19'
+INFO: Proof p_a0dn_19 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_20'
+INFO: Proof p_a0dn_20 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_21'
+INFO: Proof p_a0dn_21 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_22'
+INFO: Proof p_a0dn_22 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_23'
+INFO: Proof p_a0dn_23 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_24'
+INFO: Proof p_a0dn_24 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_25'
+INFO: Proof p_a0dn_25 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_26'
+INFO: Proof p_a0dn_26 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_27'
+INFO: Proof p_a0dn_27 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_28'
+INFO: Proof p_a0dn_28 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_29'
+INFO: Proof p_a0dn_29 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_30'
+INFO: Proof p_a0dn_30 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_31'
+INFO: Proof p_a0dn_31 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_32'
+INFO: Proof p_a0dn_32 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_33'
+INFO: Proof p_a0dn_33 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_34'
+INFO: Proof p_a0dn_34 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_35'
+INFO: Proof p_a0dn_35 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_36'
+INFO: Proof p_a0dn_36 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_37'
+INFO: Proof p_a0dn_37 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_38'
+INFO: Proof p_a0dn_38 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_39'
+INFO: Proof p_a0dn_39 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+INFO: Starting proof 'p_a0dn_40'
+INFO: Proof p_a0dn_40 using solve script(s) orch_multipliers orch_custom_fma
+master_unroll_in_workers: function name: testbench_0
+----------------------------------------------------
+1
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:08 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:08 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+rs="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="22" name="p_a0dn_19" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="23" name="p_a0dn_20" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="24" name="p_a0dn_21" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="25" name="p_a0dn_22" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="26" name="p_a0dn_23" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="27" name="p_a0dn_24" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="28" name="p_a0dn_25" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="29" name="p_a0dn_26" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="30" name="p_a0dn_27" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="31" name="p_a0dn_28" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="32" name="p_a0dn_29" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="33" name="p_a0dn_30" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="34" name="p_a0dn_31" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="35" name="p_a0dn_32" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="36" name="p_a0dn_33" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="37" name="p_a0dn_34" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="38" name="p_a0dn_35" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="39" name="p_a0dn_36" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="40" name="p_a0dn_37" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="41" name="p_a0dn_38" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="42" name="p_a0dn_39" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><task id="43" name="p_a0dn_40" parent="p" app="DPV" explore="false" active="false" check="" checking="2" total="2" passed="0" vacuous="0" failed="0" covered="0" uncoverable="0" not_run="0" cond_success="0" cond_vacuous="0" cond_failed="0" cond_covered="0" cond_uncoverable="0" assertions="2" inconclusive_assertions="0" checking_assertions="2" not_run_assertions="0" disabled_assertions="0" covers="0" inconclusive_covers="0" checking_covers="0" not_run_covers="0" disabled_covers="0" constraint="21" disabled_constraint="0" vacuities="0" vacuous_vacuities="0" nonvacuous_vacuities="0" checking_vacuities="0" not_run_vacuities="0" cond_vacuous_vacuities="0" cond_nonvacuous_vacuities="0" inconclusive_vacuities="0" disabled_vacuities="0" witnesses="0" covered_witnesses="0" uncovered_witnesses="0" checking_witnesses="0" not_run_witnesses="0" cond_covered_witnesses="0" cond_uncovered_witnesses="0" inconclusive_witnesses="0" disabled_witnesses="0"/><scope>main</scope><summary task_name="p" task_parent="" dirty="0" task_app_name="DPV" task_count="44" app_mode="true"><dpv><assertions><found>2</found> <status value="proven" count="0"/> <status value="falsified" count="0"/> <status value="vacuous" count="0"/> <status value="inconclusive" count="2"/> <status value="cond_success" count="0"/> <status value="cond_failed" count="0"/> <status value="cond_vacuous" count="0"/> <status value="checking" count="0"/> <status value="not_run" count="0"/> <status value="disabled" count="0"/> </assertions><covers><found>0</found> <status value="covered" count="0"/> <status value="uncoverable" count="0"/> <status value="inconclusive" count="0"/> <status value="cond_covered" count="0"/> <status value="cond_uncoverable" count="0"/> <status value="checking" count="0"/> <status value="not_run" count="0"/> <status value="disabled" count="0"/></covers><constraints><found>11</found><enabled>11</enabled><disabled>0</disabled></constraints><vacuities><found>0</found> <status value="vacuous" count="0"/> <status value="nonvacuous" count="0"/> <status value="inconclusive" count="0"/> <status value="cond_vacuous" count="0"/> <status value="cond_non_vacuous" count="0"/> <status value="checking" count="0"/> <status value="not_run" count="0"/> <status value="disabled" count="0"/></vacuities><witnesses><found>0</found> <status value="covered" count="0"/> <status value="uncoverable" count="0"/> <status value="inconclusive" count="0"/> <status value="cond_covered" count="0"/> <status value="cond_uncoverable" count="0"/> <status value="checking" count="0"/> <status value="not_run" count="0"/> <status value="disabled" count="0"/></witnesses> </dpv></summary></properties></summaries></hec>
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+[2026-06-20 10:51:09 UTC] License feature checked out: VC-FORMAL-DPV
+[2026-06-20 10:51:09 UTC] License feature checked out: Hector-Core
+listlemmas
+result_eq: spec.result(1) == impl.result(1)  inconcl
+except_eq: spec.exceptions(1) == impl.exceptions(1)  inconcl
+Lemma status for proof "p"
+1
+listlemmas
+result_eq: spec.result(1) == impl.result(1)  inconcl
+except_eq: spec.exceptions(1) == impl.exceptions(1)  inconcl
+Lemma status for proof "p"
+1
+listlemmas
+result_eq: spec.result(1) == impl.result(1)  inconcl
+except_eq: spec.exceptions(1) == impl.exceptions(1)  inconcl
+Lemma status for proof "p"
+1
+exit
+=======================================================
+Total Time(S)  :263.56
+CPU Time(S)    :0.81
+Peak Memory(MB):1244
+=======================================================

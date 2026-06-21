@@ -1,0 +1,3 @@
+-F../../spec/add_spec_fp16.cpp
+-I../../../third_party/softfloat/include
+-I../../../third_party/softfloat/source/RISCV

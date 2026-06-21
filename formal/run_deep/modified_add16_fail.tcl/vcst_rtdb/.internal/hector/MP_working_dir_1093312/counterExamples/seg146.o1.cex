@@ -1,0 +1,9 @@
+spec_multiplicand_in[15:15](1) 1'b0
+impl_multiplier_in[15:15](1) 1'b1
+spec_addend_in[15:15](1) 1'b0
+impl_multiplier_in[8:0](1) 9'b111100101
+spec_multiplicand_in[8:0](1) 9'b110111000
+spec_multiplicand_in[9:9](1) 1'b0
+spec_addend_in[8:0](1) 9'b110011100
+spec_addend_in[9:9](1) 1'b0
+spec_rounding_mode_in[7:0](1) 8'b00000100

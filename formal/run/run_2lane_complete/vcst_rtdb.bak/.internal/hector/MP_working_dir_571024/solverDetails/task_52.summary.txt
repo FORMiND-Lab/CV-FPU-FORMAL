@@ -1,0 +1,27 @@
+Number of equivalent pairs found
+--------------------------------
+
+redundancy removal             0
+solve outputs                  2
+
+
+Listing of equivalent pairs
+---------------------------
+
+redundancy removal       
+-------------------------
+Pair 1   equivalence type = sameBw   solve time = 0.020
+Pair 2   equivalence type = sameBw   solve time = 0.010
+Pair 3   equivalence type = sameBw   solve time = 0
+Pair 4   equivalence type = sameBw   solve time = 0.030
+Pair 5   equivalence type = sameBw   solve time = 0.010
+
+solve outputs            
+-------------------------
+Pair 1   equivalence type = sameBw   solve time = 0
+         op = DfgPortNodeType         bw = 1      level = 1      names = o0_i
+         op = DfgPortNodeType         bw = 1      level = 1      names = o0_r
+Pair 2   equivalence type = sameBw   solve time = 0
+         op = DfgPortNodeType         bw = 1      level = 1      names = o1_i
+         op = DfgPortNodeType         bw = 1      level = 1      names = o1_r
+

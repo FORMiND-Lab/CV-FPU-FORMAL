@@ -1,0 +1,2 @@
+WORK  > spec
+spec : ./vcst_rtdb/.internal/hector/spec_compile//spec

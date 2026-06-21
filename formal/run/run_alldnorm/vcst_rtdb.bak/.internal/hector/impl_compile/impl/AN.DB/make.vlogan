@@ -1,0 +1,47 @@
+
+VLOGAN	= vlogan
+VLOGAN_OPT	= -kdb=common_elab -kdb=common_elab -sverilog +incdir+../../../third_party/cvfpu/common_cells/include -assert svaext -full64 -work impl -full64
+
+all :		_VCSgd_7ZBLzd_1.db \
+	_VCSgd_LDkAGc_1.db \
+	_VCSgd_K2rYi_1.db \
+	_VCSgd_a7qY1b_1.db \
+	_VCSgd_CTxoEd_1.db \
+	_VCSgd_HGLUOe_1.db \
+	_VCSgd_fBAoRc_1.db \
+	_VCSgd_MnhDue_1.db \
+
+
+
+_VCSgd_7ZBLzd_1.db :	../../../third_party/cvfpu/fpnew_pkg.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../../third_party/cvfpu/fpnew_pkg.sv
+
+
+_VCSgd_LDkAGc_1.db :	../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../../third_party/cvfpu/common_cells/src/cf_math_pkg.sv
+
+
+_VCSgd_K2rYi_1.db :	../../../third_party/cvfpu/fpnew_classifier.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../../third_party/cvfpu/fpnew_classifier.sv
+
+
+_VCSgd_a7qY1b_1.db :	../../../third_party/cvfpu/fpnew_rounding.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../../third_party/cvfpu/fpnew_rounding.sv
+
+
+_VCSgd_CTxoEd_1.db :	../../../third_party/cvfpu/common_cells/src/lzc_hector.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../../third_party/cvfpu/common_cells/src/lzc_hector.sv
+
+
+_VCSgd_HGLUOe_1.db :	../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../../third_party/cvfpu/common_cells/src/rr_arb_tree.sv
+
+
+_VCSgd_fBAoRc_1.db :	../../rtl/fpnew_dotp4_fp48_to_fp64.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../rtl/fpnew_dotp4_fp48_to_fp64.sv
+
+
+_VCSgd_MnhDue_1.db :	../../rtl/dotp4_hector_wrap_fp48.sv 
+		${VLOGAN}  ${VLOGAN_OPT} ../../rtl/dotp4_hector_wrap_fp48.sv
+
+

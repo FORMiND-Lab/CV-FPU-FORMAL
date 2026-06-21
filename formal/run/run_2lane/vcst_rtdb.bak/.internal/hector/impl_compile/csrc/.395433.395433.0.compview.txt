@@ -1,0 +1,5 @@
+{"comelab":{"timestamp_begin":1781953227.081837339, "rt":0.73, "ut":0.38, "st":0.49}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1781953226.649472812}
+{"VCS_COMP_START_TIME": 1781953226.649472812}
+{"VCS_COMP_END_TIME": 1781953227.874361925}
+{"VCS_USER_OPTIONS": "dotp4_hector_wrap_fp48 -kdb=common_elab -metadump -o ./vcst_rtdb/.internal/hector/impl_compile//simv -Mdir=./vcst_rtdb/.internal/hector/impl_compile//csrc -q -C -scm ./vcst_rtdb/.internal/hector/impl_compile//svi.xml -Xmonet -error=ELW_UNBOUND -error=SM_IGN_CDE -sverilog -assert svaext -full64 -Xvcstatic_extns=1"}

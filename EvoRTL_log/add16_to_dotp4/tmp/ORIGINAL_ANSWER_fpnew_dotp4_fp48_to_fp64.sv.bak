@@ -1,0 +1,418 @@
+// fpnew_dotp4_fp48_to_fp64.sv
+// 4-lane FP48 dot product -> FP64 scalar
+//
+// FP48 format: {1, 8, 39}  sign=1, exp=8 (bias=127), man=39
+// All for-loops unrolled for hector compatibility.
+
+`include "common_cells/registers.svh"
+
+module fpnew_dotp4_fp48_to_fp64 #(
+    parameter int unsigned NumPipeRegs = 0,
+    parameter type         TagType     = logic,
+    parameter type         AuxType     = logic,
+    localparam int unsigned EXT_REG_ENA_W = NumPipeRegs == 0 ? 1 : NumPipeRegs
+) (
+    input  logic        clk_i,
+    input  logic        rst_ni,
+
+    input  logic [47:0] a0_i, b0_i,
+    input  logic [47:0] a1_i, b1_i,
+    input  logic [47:0] a2_i, b2_i,
+    input  logic [47:0] a3_i, b3_i,
+
+    input  fpnew_pkg::roundmode_e rnd_mode_i,
+    input  TagType      tag_i,
+    input  AuxType      aux_i,
+    input  logic        mask_i,
+
+    input  logic        in_valid_i,
+    output logic        in_ready_o,
+    input  logic        flush_i,
+
+    output logic [63:0]          result_o,
+    output fpnew_pkg::status_t   status_o,
+    output logic                 extension_bit_o,
+    output TagType               tag_o,
+    output AuxType               aux_o,
+    output logic                 mask_o,
+    output logic                 out_valid_o,
+    input  logic                 out_ready_i,
+    output logic                 busy_o,
+    input  logic [EXT_REG_ENA_W-1:0] reg_ena_i,
+    output logic                 early_out_valid_o
+);
+
+    // -----------------------------------------------------------------------
+    // Constants
+    // -----------------------------------------------------------------------
+    localparam int unsigned FP48_EXP_BITS = 8;
+    localparam int unsigned FP48_MAN_BITS = 39;
+    localparam int unsigned FP48_BIAS     = 127;
+    localparam int unsigned MAN_W         = 40;   // man + implicit 1
+    localparam int unsigned PROD_W        = 80;   // 2 * MAN_W
+    localparam int unsigned ALIGN_W       = 92;   // PROD_W + 8 + 4
+    // SUM_W: width for the 4-way reduction sum. Four ALIGN_W-bit magnitudes
+    // summed (worst case all same sign) need up to ALIGN_W + 2 bits to avoid
+    // truncation/overflow (log2(4)=2 extra carry bits).
+    localparam int unsigned SUM_W         = ALIGN_W + 2;  // 94
+
+    localparam int unsigned FP64_EXP_BITS = 11;
+    localparam int unsigned FP64_MAN_BITS = 52;
+    localparam int unsigned FP64_BIAS     = 1023;
+
+    // -----------------------------------------------------------------------
+    // Stage 0: Unpack signals (lane 0..3)
+    // -----------------------------------------------------------------------
+    logic        s_a0, s_b0, s_a1, s_b1, s_a2, s_b2, s_a3, s_b3;
+    logic [7:0]  e_a0, e_b0, e_a1, e_b1, e_a2, e_b2, e_a3, e_b3;
+    logic [39:0] m_a0, m_b0, m_a1, m_b1, m_a2, m_b2, m_a3, m_b3;
+    logic        zero_a0, zero_b0, zero_a1, zero_b1;
+    logic        zero_a2, zero_b2, zero_a3, zero_b3;
+    logic        inf_a0,  inf_b0,  inf_a1,  inf_b1;
+    logic        inf_a2,  inf_b2,  inf_a3,  inf_b3;
+    logic        nan_a0,  nan_b0,  nan_a1,  nan_b1;
+    logic        nan_a2,  nan_b2,  nan_a3,  nan_b3;
+
+    always_comb begin : stage0_unpack
+        // Lane 0 A
+        s_a0    = a0_i[47];
+        e_a0    = a0_i[46:39];
+        zero_a0 = (a0_i[46:39] == 8'h00) && (a0_i[38:0] == 39'h0);
+        inf_a0  = (a0_i[46:39] == 8'hFF) && (a0_i[38:0] == 39'h0);
+        nan_a0  = (a0_i[46:39] == 8'hFF) && (a0_i[38:0] != 39'h0);
+        if (zero_a0 || nan_a0 || inf_a0) m_a0 = 40'h0;
+        else if (a0_i[46:39] == 8'h00)   m_a0 = {1'b0, a0_i[38:0]};
+        else                               m_a0 = {1'b1, a0_i[38:0]};
+
+        // Lane 0 B
+        s_b0    = b0_i[47];
+        e_b0    = b0_i[46:39];
+        zero_b0 = (b0_i[46:39] == 8'h00) && (b0_i[38:0] == 39'h0);
+        inf_b0  = (b0_i[46:39] == 8'hFF) && (b0_i[38:0] == 39'h0);
+        nan_b0  = (b0_i[46:39] == 8'hFF) && (b0_i[38:0] != 39'h0);
+        if (zero_b0 || nan_b0 || inf_b0) m_b0 = 40'h0;
+        else if (b0_i[46:39] == 8'h00)   m_b0 = {1'b0, b0_i[38:0]};
+        else                               m_b0 = {1'b1, b0_i[38:0]};
+
+        // Lane 1 A
+        s_a1    = a1_i[47];
+        e_a1    = a1_i[46:39];
+        zero_a1 = (a1_i[46:39] == 8'h00) && (a1_i[38:0] == 39'h0);
+        inf_a1  = (a1_i[46:39] == 8'hFF) && (a1_i[38:0] == 39'h0);
+        nan_a1  = (a1_i[46:39] == 8'hFF) && (a1_i[38:0] != 39'h0);
+        if (zero_a1 || nan_a1 || inf_a1) m_a1 = 40'h0;
+        else if (a1_i[46:39] == 8'h00)   m_a1 = {1'b0, a1_i[38:0]};
+        else                               m_a1 = {1'b1, a1_i[38:0]};
+
+        // Lane 1 B
+        s_b1    = b1_i[47];
+        e_b1    = b1_i[46:39];
+        zero_b1 = (b1_i[46:39] == 8'h00) && (b1_i[38:0] == 39'h0);
+        inf_b1  = (b1_i[46:39] == 8'hFF) && (b1_i[38:0] == 39'h0);
+        nan_b1  = (b1_i[46:39] == 8'hFF) && (b1_i[38:0] != 39'h0);
+        if (zero_b1 || nan_b1 || inf_b1) m_b1 = 40'h0;
+        else if (b1_i[46:39] == 8'h00)   m_b1 = {1'b0, b1_i[38:0]};
+        else                               m_b1 = {1'b1, b1_i[38:0]};
+
+        // Lane 2 A
+        s_a2    = a2_i[47];
+        e_a2    = a2_i[46:39];
+        zero_a2 = (a2_i[46:39] == 8'h00) && (a2_i[38:0] == 39'h0);
+        inf_a2  = (a2_i[46:39] == 8'hFF) && (a2_i[38:0] == 39'h0);
+        nan_a2  = (a2_i[46:39] == 8'hFF) && (a2_i[38:0] != 39'h0);
+        if (zero_a2 || nan_a2 || inf_a2) m_a2 = 40'h0;
+        else if (a2_i[46:39] == 8'h00)   m_a2 = {1'b0, a2_i[38:0]};
+        else                               m_a2 = {1'b1, a2_i[38:0]};
+
+        // Lane 2 B
+        s_b2    = b2_i[47];
+        e_b2    = b2_i[46:39];
+        zero_b2 = (b2_i[46:39] == 8'h00) && (b2_i[38:0] == 39'h0);
+        inf_b2  = (b2_i[46:39] == 8'hFF) && (b2_i[38:0] == 39'h0);
+        nan_b2  = (b2_i[46:39] == 8'hFF) && (b2_i[38:0] != 39'h0);
+        if (zero_b2 || nan_b2 || inf_b2) m_b2 = 40'h0;
+        else if (b2_i[46:39] == 8'h00)   m_b2 = {1'b0, b2_i[38:0]};
+        else                               m_b2 = {1'b1, b2_i[38:0]};
+
+        // Lane 3 A
+        s_a3    = a3_i[47];
+        e_a3    = a3_i[46:39];
+        zero_a3 = (a3_i[46:39] == 8'h00) && (a3_i[38:0] == 39'h0);
+        inf_a3  = (a3_i[46:39] == 8'hFF) && (a3_i[38:0] == 39'h0);
+        nan_a3  = (a3_i[46:39] == 8'hFF) && (a3_i[38:0] != 39'h0);
+        if (zero_a3 || nan_a3 || inf_a3) m_a3 = 40'h0;
+        else if (a3_i[46:39] == 8'h00)   m_a3 = {1'b0, a3_i[38:0]};
+        else                               m_a3 = {1'b1, a3_i[38:0]};
+
+        // Lane 3 B
+        s_b3    = b3_i[47];
+        e_b3    = b3_i[46:39];
+        zero_b3 = (b3_i[46:39] == 8'h00) && (b3_i[38:0] == 39'h0);
+        inf_b3  = (b3_i[46:39] == 8'hFF) && (b3_i[38:0] == 39'h0);
+        nan_b3  = (b3_i[46:39] == 8'hFF) && (b3_i[38:0] != 39'h0);
+        if (zero_b3 || nan_b3 || inf_b3) m_b3 = 40'h0;
+        else if (b3_i[46:39] == 8'h00)   m_b3 = {1'b0, b3_i[38:0]};
+        else                               m_b3 = {1'b1, b3_i[38:0]};
+    end
+
+    // Special case flags
+    logic any_nan, any_inf, result_nan, result_inf, result_inf_sign;
+    always_comb begin : special_cases
+        any_nan = nan_a0 | nan_b0 | nan_a1 | nan_b1 |
+                  nan_a2 | nan_b2 | nan_a3 | nan_b3 |
+                  (inf_a0 & zero_b0) | (zero_a0 & inf_b0) |
+                  (inf_a1 & zero_b1) | (zero_a1 & inf_b1) |
+                  (inf_a2 & zero_b2) | (zero_a2 & inf_b2) |
+                  (inf_a3 & zero_b3) | (zero_a3 & inf_b3);
+
+        any_inf = ((inf_a0 & ~zero_b0) | (inf_b0 & ~zero_a0) |
+                   (inf_a1 & ~zero_b1) | (inf_b1 & ~zero_a1) |
+                   (inf_a2 & ~zero_b2) | (inf_b2 & ~zero_a2) |
+                   (inf_a3 & ~zero_b3) | (inf_b3 & ~zero_a3));
+
+        result_nan      = any_nan;
+        result_inf      = any_inf & ~any_nan;
+        result_inf_sign = s_a0 ^ s_b0;  // simplified: use lane0 sign
+    end
+
+    // -----------------------------------------------------------------------
+    // Stage 1: 4x exact multiply (80-bit products)
+    // -----------------------------------------------------------------------
+    logic [PROD_W-1:0] prod0, prod1, prod2, prod3;
+    logic signed [11:0] exp_prod0, exp_prod1, exp_prod2, exp_prod3;
+    logic              prod_sign0, prod_sign1, prod_sign2, prod_sign3;
+
+    always_comb begin : stage1_multiply
+        prod0      = PROD_W'(m_a0) * PROD_W'(m_b0);
+        prod_sign0 = s_a0 ^ s_b0;
+        exp_prod0  = signed'({4'b0, e_a0}) + signed'({4'b0, e_b0}) - signed'(12'd127);
+
+        prod1      = PROD_W'(m_a1) * PROD_W'(m_b1);
+        prod_sign1 = s_a1 ^ s_b1;
+        exp_prod1  = signed'({4'b0, e_a1}) + signed'({4'b0, e_b1}) - signed'(12'd127);
+
+        prod2      = PROD_W'(m_a2) * PROD_W'(m_b2);
+        prod_sign2 = s_a2 ^ s_b2;
+        exp_prod2  = signed'({4'b0, e_a2}) + signed'({4'b0, e_b2}) - signed'(12'd127);
+
+        prod3      = PROD_W'(m_a3) * PROD_W'(m_b3);
+        prod_sign3 = s_a3 ^ s_b3;
+        exp_prod3  = signed'({4'b0, e_a3}) + signed'({4'b0, e_b3}) - signed'(12'd127);
+    end
+
+    // -----------------------------------------------------------------------
+    // Stage 2: exponent compare + alignment (fully unrolled)
+    // -----------------------------------------------------------------------
+    logic signed [11:0]  max_exp;
+    logic [ALIGN_W-1:0] aligned0, aligned1, aligned2, aligned3;
+    logic [ALIGN_W-1:0] padded0,  padded1,  padded2,  padded3;
+    logic signed [11:0] shift0, shift1, shift2, shift3;
+
+    always_comb begin : stage2_align
+        // Find max exponent
+        max_exp = exp_prod0;
+        if (exp_prod1 > max_exp) max_exp = exp_prod1;
+        if (exp_prod2 > max_exp) max_exp = exp_prod2;
+        if (exp_prod3 > max_exp) max_exp = exp_prod3;
+
+        // Compute shift amounts (signed subtraction, no int'() casts)
+        shift0 = max_exp - exp_prod0;
+        shift1 = max_exp - exp_prod1;
+        shift2 = max_exp - exp_prod2;
+        shift3 = max_exp - exp_prod3;
+
+        // Lane 0
+        padded0 = ALIGN_W'(prod0) << (ALIGN_W - PROD_W);
+        if (shift0 >= ALIGN_W || shift0 < 0 || zero_a0 || zero_b0)
+            aligned0 = '0;
+        else
+            aligned0 = padded0 >> shift0;
+
+        // Lane 1
+        padded1 = ALIGN_W'(prod1) << (ALIGN_W - PROD_W);
+        if (shift1 >= ALIGN_W || shift1 < 0 || zero_a1 || zero_b1)
+            aligned1 = '0;
+        else
+            aligned1 = padded1 >> shift1;
+
+        // Lane 2
+        padded2 = ALIGN_W'(prod2) << (ALIGN_W - PROD_W);
+        if (shift2 >= ALIGN_W || shift2 < 0 || zero_a2 || zero_b2)
+            aligned2 = '0;
+        else
+            aligned2 = padded2 >> shift2;
+
+        // Lane 3
+        padded3 = ALIGN_W'(prod3) << (ALIGN_W - PROD_W);
+        if (shift3 >= ALIGN_W || shift3 < 0 || zero_a3 || zero_b3)
+            aligned3 = '0;
+        else
+            aligned3 = padded3 >> shift3;
+    end
+
+    // -----------------------------------------------------------------------
+    // Stage 3: signed reduction using unsigned arithmetic + two's complement
+    // (matches cvfpu fpnew_fma.sv style: ~addend + inject_carry, no signed'())
+    // Uses SUM_W = ALIGN_W+2 bits to avoid overflow when all 4 lanes share
+    // the same sign (worst-case sum needs 2 extra carry bits).
+    // -----------------------------------------------------------------------
+    logic        neg0, neg1, neg2, neg3;
+    logic [SUM_W:0] ext0, ext1, ext2, ext3;     // zero-extended unsigned, SUM_W+1 bits
+    logic [SUM_W:0] tc0,  tc1,  tc2,  tc3;      // two's complement contributions
+    logic [SUM_W:0] sum_unsigned;
+
+    always_comb begin : stage3_reduce
+        neg0 = prod_sign0 && !(zero_a0 || zero_b0);
+        neg1 = prod_sign1 && !(zero_a1 || zero_b1);
+        neg2 = prod_sign2 && !(zero_a2 || zero_b2);
+        neg3 = prod_sign3 && !(zero_a3 || zero_b3);
+
+        // zero-extend aligned values (ALIGN_W bits) to SUM_W+1 bits
+        ext0 = {{(SUM_W+1-ALIGN_W){1'b0}}, aligned0};
+        ext1 = {{(SUM_W+1-ALIGN_W){1'b0}}, aligned1};
+        ext2 = {{(SUM_W+1-ALIGN_W){1'b0}}, aligned2};
+        ext3 = {{(SUM_W+1-ALIGN_W){1'b0}}, aligned3};
+
+        // two's complement: negate if needed (bitwise NOT + 1), else pass through
+        tc0 = neg0 ? (~ext0 + (SUM_W+1)'(1)) : ext0;
+        tc1 = neg1 ? (~ext1 + (SUM_W+1)'(1)) : ext1;
+        tc2 = neg2 ? (~ext2 + (SUM_W+1)'(1)) : ext2;
+        tc3 = neg3 ? (~ext3 + (SUM_W+1)'(1)) : ext3;
+
+        // unsigned addition of two's complement representations (wraps correctly)
+        sum_unsigned = tc0 + tc1 + tc2 + tc3;
+    end
+
+    // -----------------------------------------------------------------------
+    // Stage 4: sign resolve
+    // sum_unsigned[SUM_W] is the sign bit (SUM_W+1-bit two's complement)
+    // -----------------------------------------------------------------------
+    logic        final_sign;
+    logic [SUM_W-1:0] abs_sum;
+
+    always_comb begin : stage4_sign
+        final_sign = sum_unsigned[SUM_W];
+        if (final_sign) begin
+            // negate via two's complement to get magnitude
+            abs_sum = SUM_W'(~sum_unsigned + (SUM_W+1)'(1));
+        end else begin
+            abs_sum = SUM_W'(sum_unsigned);
+        end
+    end
+
+    // -----------------------------------------------------------------------
+    // Stage 5: normalize + round to FP64
+    // -----------------------------------------------------------------------
+    logic [63:0]        result_normal;
+    fpnew_pkg::status_t status_normal;
+
+    logic [$clog2(SUM_W)-1:0] lzc_result;
+    logic                       lzc_empty;
+
+    // Module-level signals (moved out of always_comb to avoid hector
+    // misinterpretation of locally-declared logic inside always_comb,
+    // same root cause as the Stage 2 'padded' issue.)
+    logic [SUM_W-1:0]   norm_mantissa;
+    logic signed [12:0] norm_exp;
+    logic [52:0]        rounded_man;
+    logic                round_bit, sticky_bit, round_up;
+
+    lzc #(
+        .WIDTH (SUM_W),
+        .MODE  (1)
+    ) i_lzc (
+        .in_i    (abs_sum),
+        .cnt_o   (lzc_result),
+        .empty_o (lzc_empty)
+    );
+
+    always_comb begin : stage5_normalize_round
+        status_normal = '0;
+        norm_mantissa = '0;
+        norm_exp      = '0;
+        rounded_man   = '0;
+        round_bit     = 1'b0;
+        sticky_bit    = 1'b0;
+        round_up      = 1'b0;
+
+        if (lzc_empty) begin
+            result_normal = {final_sign, 63'h0};
+        end else begin
+            norm_mantissa = abs_sum << lzc_result;
+            // norm_exp = max_exp + 899 - lzc
+            // (899 = 897 + 2, adjusted for SUM_W = ALIGN_W+2 widening:
+            //  the wider sum needs fewer left-shifts (smaller lzc) to
+            //  normalize, so the fixed offset grows by 2 to compensate.)
+            norm_exp      = signed'(13'(max_exp)) + 13'd899
+                            - signed'({7'b0, lzc_result});
+
+            // Extract 53-bit rounded mantissa (bit[SUM_W-2] down to bit[SUM_W-54])
+            rounded_man = norm_mantissa[SUM_W-2 : SUM_W-54];
+            round_bit   = norm_mantissa[SUM_W-54];
+            sticky_bit  = |norm_mantissa[SUM_W-55:0];
+
+            unique case (rnd_mode_i)
+                fpnew_pkg::RNE: round_up = round_bit & (sticky_bit | rounded_man[1]);
+                fpnew_pkg::RTZ: round_up = 1'b0;
+                fpnew_pkg::RDN: round_up = (round_bit | sticky_bit) &  final_sign;
+                fpnew_pkg::RUP: round_up = (round_bit | sticky_bit) & ~final_sign;
+                fpnew_pkg::RMM: round_up = round_bit;
+                default:        round_up = 1'b0;
+            endcase
+
+            // Extract true 52-bit mantissa (drop round_bit at position 0),
+            // THEN add round_up. Adding round_up to rounded_man[0] (which is
+            // round_bit itself) does NOT propagate a carry into bit[1] when
+            // sliced afterward -- it must be added after extraction.
+            rounded_man = (rounded_man >> 1) + round_up;
+            if (round_bit || sticky_bit) status_normal.NX = 1'b1;
+
+            if (norm_exp >= 13'd2047) begin
+                result_normal    = {final_sign, 11'h7FF, 52'h0};
+                status_normal.OF = 1'b1;
+                status_normal.NX = 1'b1;
+            end else if (norm_exp <= 13'd0) begin
+                result_normal    = {final_sign, 63'h0};
+                status_normal.UF = 1'b1;
+                status_normal.NX = 1'b1;
+            end else begin
+                result_normal = {final_sign, norm_exp[10:0], rounded_man[51:0]};
+            end
+        end
+    end
+
+    // -----------------------------------------------------------------------
+    // Output mux
+    // -----------------------------------------------------------------------
+    fpnew_pkg::status_t status_comb;
+    logic [63:0]        result_comb;
+
+    always_comb begin : output_mux
+        if (result_nan) begin
+            result_comb    = 64'h7FF8_0000_0000_0000;
+            status_comb    = '0;
+            status_comb.NV = 1'b1;
+        end else if (result_inf) begin
+            result_comb = {result_inf_sign, 11'h7FF, 52'h0};
+            status_comb = '0;
+        end else begin
+            result_comb = result_normal;
+            status_comb = status_normal;
+        end
+    end
+
+    // -----------------------------------------------------------------------
+    // Output
+    // -----------------------------------------------------------------------
+    assign in_ready_o        = out_ready_i;
+    assign out_valid_o       = in_valid_i;
+    assign early_out_valid_o = in_valid_i;
+    assign busy_o            = 1'b0;
+    assign result_o          = result_comb;
+    assign status_o          = status_comb;
+    assign extension_bit_o   = result_comb[63];
+    assign tag_o             = tag_i;
+    assign aux_o             = aux_i;
+    assign mask_o            = mask_i;
+
+endmodule

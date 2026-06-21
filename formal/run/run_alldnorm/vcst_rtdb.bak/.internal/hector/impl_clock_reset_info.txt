@@ -1,0 +1,2 @@
+Clock:clock::10
+Reset:resetN::1

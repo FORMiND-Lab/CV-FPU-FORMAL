@@ -1,0 +1,12 @@
+
+VLOGAN	= vlogan
+VLOGAN_OPT	= -kdb=common_elab -kdb -kdb=common_elab -kdb=common_elab -full64 -work spec -full64
+
+all :		_VCSgd_jYhGAe_1.db \
+
+
+
+_VCSgd_jYhGAe_1.db :	./vcst_rtdb/.internal/hector/verdi/spec_dummy.v 
+		${VLOGAN}  ${VLOGAN_OPT} ./vcst_rtdb/.internal/hector/verdi/spec_dummy.v
+
+

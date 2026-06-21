@@ -1,0 +1,17 @@
+
+VLOGAN	= vlogan
+VLOGAN_OPT	= -kdb=common_elab -kdb=common_elab +incdir+/eda/synopsys/vc_static/W-2024.09-SP1/hector/local +incdir+/eda/synopsys/vc_static/W-2024.09-SP1/hector/local/synfora +incdir+/home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/synfora_rtl/ -full64 -work compose -full64
+
+all :		_VCSgd_IL4dEc_1.db \
+	_VCSgd_jYhGAe_1.db \
+
+
+
+_VCSgd_IL4dEc_1.db :	/home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/mytb.v 
+		${VLOGAN}  ${VLOGAN_OPT} /home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/mytb.v
+
+
+_VCSgd_jYhGAe_1.db :	/home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/mytb.dummy.v 
+		${VLOGAN}  ${VLOGAN_OPT} /home/eda/cosim_ref/formal/run/run_625/vcst_rtdb/.internal/hector/mytb.dummy.v
+
+

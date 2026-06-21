@@ -1,0 +1,27 @@
+2026-06-20 11:00:17:1781953217592 | INFO  | Process Limits
+	 Virual Memory -> no limit
+	 Time Limit -> no limit
+	 Stack Size -> no limit
+	 Data Segment -> no limit
+	 File Size -> no limit
+	 Lock Limit -> no limit
+	 CPU Time Limit -> no limit
+	 RSS  -> no limit
+	 Threads  -> no limit
+Available Cores : 128
+SystemInfo : totalram=386081 freeram=342332 sharedram=18.2539 bufferram=3158.08 totalswap=8192 freeswap=8192 procs= 6755
+Executable Args: /eda/synopsys/vc_static/W-2024.09-SP1/linux64/vcst/bin/svi,-mode64,-file,../../tcl/command_script_dotp4_2lane.tcl,-server,-client,formind-labroot,-session,vcst_rtdb,-fmode,DPV,-new_verdi_comm,-new_verdi_comm,-x,,-y,,-pathmap,/tmp/specify_pathmap.txt394693formind-lab
+
+2026-06-20 11:00:17:1781953217605 | INFO  | Share License key => -7438933282597774113 for master run  Old Key => -7438933282597774113
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: check_cdc cmdPtr: 0x4fd10000
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: check_glitch cmdPtr: 0x4fd12000
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: check_hazard cmdPtr: 0x4fd12490
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: check_rdc cmdPtr: 0x4fd1a000
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: finish_distributed_run cmdPtr: 0x69de6000
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: sync_active_scenarios cmdPtr: 0x6abfb7e8
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: write_abstract_model cmdPtr: 0x6aa21000
+2026-06-20 11:00:17:1781953217709 | INFO  | registerSyncPoint: write_constr_abstract_model cmdPtr: 0x4fd11800
+2026-06-20 11:00:17:1781953217709 | INFO  | Trigger point for reading scenarioSpecific/common files: check_rdc
+2026-06-20 11:00:17:1781953217709 | INFO  | Trigger point for reading scenarioSpecific/common files: check_glitch
+2026-06-20 11:00:17:1781953217709 | INFO  | Trigger point for reading scenarioSpecific/common files: check_hazard
+2026-06-20 11:00:17:1781953217709 | INFO  | Trigger point for reading scenarioSpecific/common files: check_cdc
